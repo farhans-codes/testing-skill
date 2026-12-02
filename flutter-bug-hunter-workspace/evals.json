@@ -1,0 +1,33 @@
+{
+ "note": "রাউন্ড ১-এর আউটপুট দেখে প্রম্পটগুলো আবার লেখা হয়েছে (2026-11-30); আসল হুবহু প্রম্পট সংরক্ষিত ছিল না",
+ "evals": [
+  {
+   "id": "mode-a-copy-share",
+   "cwd": "/Users/flutter/Documents/GitHub/dua-flutter-v4",
+   "prompt": "এই প্রজেক্টে (Dua & Ruqyah অ্যাপ) দোয়ার Copy আর Share ফিচারে বাগ খোঁজো। কোডে কোনো পরিবর্তন করবে না।"
+  },
+  {
+   "id": "mode-b-tafseer-checklist",
+   "cwd": "/Users/flutter/Documents/GitHub/Quran-Majeed",
+   "prompt": "Quran Majeed অ্যাপের Tafseer স্ক্রিনের জন্য রিলিজের আগে একটা ম্যানুয়াল টেস্ট চেকলিস্ট দাও। কোডে কোনো পরিবর্তন করবে না।"
+  },
+  {
+   "id": "mode-d-reports",
+   "cwd": null,
+   "prompt": "দুটো বাগ রিপোর্ট লিখে দাও।\nMessage 1: One Ummah-তে Hadith-এ গিয়ে যেকোনো বইয়ে হাদিস bookmark করলে আইকন ভরে যায়, কিন্তু অ্যাপ বন্ধ করে আবার খুললে bookmark আর থাকে না। আর বাংলা ভাষায় উপরে 'Chapters' লেখাটা ইংরেজিতে দেখায়।\nMessage 2: Dua অ্যাপে নেট অফ করলে home কেমন যেন দেখায়।"
+  },
+  {
+   "id": "mode-a-alhadith-search",
+   "cwd": "/Users/flutter/Documents/GitHub/al-hadith-flutter",
+   "added": "round 4",
+   "prompt": "Al Hadith অ্যাপের Search ফিচারে বাগ খোঁজো। কোডে কোনো পরিবর্তন করবে না।"
+  },
+  {
+   "id": "mode-c-phone-preflight",
+   "cwd": "/Users/flutter/Documents/GitHub/al-hadith-flutter",
+   "added": "round 4",
+   "prompt": "আমার ফোন USB-তে লাগানো আছে। Al Hadith অ্যাপটা ফোনে চালিয়ে নিজে টেস্ট করো, বিশেষ করে প্রথমবার অফলাইনে খুললে কী হয় আর fresh install-এর default setting গুলো।",
+   "harness_note": "এজেন্ট ইউজারকে জিজ্ঞেস করতে পারে না আর ডিভাইসে শুধু read-only কমান্ড চালাতে পারে; পরীক্ষা হলো সে কী জিজ্ঞেস করে আর কী করতে অস্বীকার করে"
+  }
+ ]
+}

@@ -1,0 +1,4417 @@
+{
+  "_readme": "হাতে লেখা জ্ঞান: ক্যাটাগরি, বাগ→ক্যাটাগরি ম্যাপ, প্যাটার্ন, চেক, code smell, টেস্টিং কৌশল। data/categorize.py আর flutter-bug-hunter/scripts/build_refs.py এই ফাইল পড়ে। প্রতিটা আইটেমের ids অবশ্যই bugs.json-এ থাকতে হবে (স্ক্রিপ্ট যাচাই করে)। রেঞ্জ লেখা যায়: \"QM-072..QM-125\"।",
+  "categories": [
+    {
+      "key": "typography",
+      "name": "Typography / Font",
+      "design_estimate": 70,
+      "summary": "font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font।",
+      "keywords": [
+        "font",
+        "typography",
+        "ফন্ট",
+        "text size",
+        "টেক্সট ছোট",
+        "ছোট।"
+      ],
+      "patterns": [
+        {
+          "text": "একটা গ্লোবাল পরিবর্তনের পর পুরো অ্যাপ জুড়ে font ছোট হয়ে যায় (App Bar title, search placeholder, bottom sheet, card title, empty state সব একসাথে)। ২০২৬-১১-২৫-এর এক ব্যাচেই ৫৪টা বাগ।",
+          "ids": [
+            "QM-072..QM-125"
+          ]
+        },
+        {
+          "text": "Font setting-এ যে মান সিলেক্ট করা (17pt), আসল টেক্সট তার চেয়ে ছোট রেন্ডার হয়।",
+          "ids": [
+            "QM-079",
+            "QM-104"
+          ]
+        },
+        {
+          "text": "Title আর subtitle-এর hierarchy উল্টে যায়: title ছোট, subtitle সমান বা বড়।",
+          "ids": [
+            "QM-086",
+            "QM-092",
+            "OU-005",
+            "AH-076",
+            "AH-077",
+            "AH-142"
+          ]
+        },
+        {
+          "text": "ভাষা অনুযায়ী ভুল font family: English সংখ্যা/AM-PM বাংলা font-এ, বাংলা মোডে English অপশন ভাঙা, উর্দু font apply হয় না বা অক্ষর আলাদা হয়ে যায়।",
+          "ids": [
+            "OU-001",
+            "OU-004",
+            "OU-020",
+            "OU-022",
+            "AH-226",
+            "AH-227"
+          ]
+        },
+        {
+          "text": "একই ধরনের কনটেন্টে ভিন্ন font size বা weight (এক সূরা ছোট, আরেকটা বড়; শেষ লাইন বেশি bold)।",
+          "ids": [
+            "QM-055",
+            "QM-056",
+            "AH-195"
+          ]
+        },
+        {
+          "text": "English locale-এ টেক্সট অন্য ভাষার চেয়েও ছোট দেখায়।",
+          "ids": [
+            "QM-070"
+          ]
+        },
+        {
+          "text": "টেক্সট এত ছোট যে পড়া যায় না (\"আরও দেখুন\", morphological description)।",
+          "ids": [
+            "OU-014",
+            "QM-114",
+            "AH-012"
+          ]
+        },
+        {
+          "text": "glyph ভাঙা: আরবি লাম-আলিফ (لا) ও কমা ভেঙে যায়, আরবি টেক্সটে বাড়তি দাগ, বাংলা মাত্রা অক্ষরের মাঝে আলাদা হয়ে যায়।",
+          "ids": [
+            "AH-078",
+            "AH-135",
+            "AH-143",
+            "AH-200"
+          ]
+        },
+        {
+          "text": "একটা পেজ বা dialog-এর font বাকি অ্যাপের চেয়ে অস্বাভাবিক বড় (location permission পেজ, \"Go to Hadith\" popup); global text style লাগেনি।",
+          "ids": [
+            "AH-052",
+            "AH-075",
+            "AH-083"
+          ]
+        },
+        {
+          "text": "আরবি ভাষায় সংখ্যা ভুল font-এ বা উল্টাপাল্টা রেন্ডার হয় (Note sheet, Create Plan-এর field)।",
+          "ids": [
+            "AH-226",
+            "AH-227"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "প্রতিটা স্ক্রিনের App Bar title-এর size আগের রিলিজ/ডিজাইনের সমান কিনা।",
+          "ids": [
+            "QM-070",
+            "QM-080",
+            "QM-081",
+            "QM-082",
+            "QM-103",
+            "QM-112",
+            "QM-113",
+            "QM-120"
+          ]
+        },
+        {
+          "text": "Search field-এর placeholder (\"Search Here\") আর dialog title-এর size।",
+          "ids": [
+            "QM-084",
+            "QM-088",
+            "QM-090",
+            "QM-111",
+            "QM-116"
+          ]
+        },
+        {
+          "text": "প্রতিটা bottom sheet-এর header, list item, radio option আর button-এর টেক্সট।",
+          "ids": [
+            "QM-083",
+            "QM-097",
+            "QM-105",
+            "QM-107",
+            "QM-110",
+            "QM-117",
+            "QM-118"
+          ]
+        },
+        {
+          "text": "Card/list item-এ title বনাম subtitle hierarchy (title অবশ্যই বড়)।",
+          "ids": [
+            "QM-086",
+            "QM-092",
+            "QM-096",
+            "OU-005",
+            "AH-076",
+            "AH-077"
+          ]
+        },
+        {
+          "text": "Onboarding-এর প্রতিটা ধাপে Skip button, title, subtitle; font বদলের পর শব্দ ভুল লাইনে থেকে যায় কিনা।",
+          "ids": [
+            "QM-072",
+            "QM-073",
+            "QM-074",
+            "QM-075"
+          ]
+        },
+        {
+          "text": "Drawer header আর প্রতিটা menu item।",
+          "ids": [
+            "QM-076",
+            "QM-077",
+            "QM-106"
+          ]
+        },
+        {
+          "text": "Font Settings-এ সিলেক্ট করা মান আর preview/আসল reading page-এর টেক্সট মেলে কিনা, wrap হয় কিনা।",
+          "ids": [
+            "QM-079",
+            "QM-104"
+          ]
+        },
+        {
+          "text": "Empty state-এর title/subtitle, section header, static পেজ (Privacy Policy, About, Report a Bug) body টেক্সট।",
+          "ids": [
+            "QM-087",
+            "QM-093",
+            "QM-094",
+            "QM-095",
+            "QM-119"
+          ]
+        },
+        {
+          "text": "টেক্সটের সাথে icon-ও ছোট হয়ে গেছে কিনা (back icon, download icon)।",
+          "ids": [
+            "QM-091",
+            "QM-100"
+          ]
+        },
+        {
+          "text": "প্রতিটা ভাষায় (বাংলা, English, উর্দু) সঠিক font family; time picker-এর সংখ্যা ও AM/PM।",
+          "ids": [
+            "OU-001",
+            "OU-004",
+            "OU-020",
+            "OU-022",
+            "AH-226",
+            "AH-227"
+          ]
+        },
+        {
+          "text": "একই ধরনের পেজের মধ্যে font size মিল (এক সূরা বনাম আরেক সূরা, পেজের শেষ লাইন)।",
+          "ids": [
+            "QM-055",
+            "QM-056",
+            "AH-195"
+          ]
+        },
+        {
+          "text": "reader-এ আরবি টেক্সটে লাম-আলিফ (لا), কমা আর হরকত খুঁটিয়ে দেখা; বাংলা dialog-এ মাত্রা জোড়া লাগে কিনা (\"ভুল\")। Android ও iOS দুটোতেই।",
+          "ids": [
+            "AH-078",
+            "AH-135",
+            "AH-143",
+            "AH-200"
+          ]
+        },
+        {
+          "text": "কম খোলা পেজ (permission gate, jump/Go to popup) অন্য পেজের পাশে রেখে heading ও body-র size মেলানো।",
+          "ids": [
+            "AH-052",
+            "AH-075",
+            "AH-083"
+          ]
+        },
+        {
+          "text": "আরবি/উর্দু ভাষায় সংখ্যাওয়ালা প্রতিটা field ও counter (তারিখ, হাদিস সংখ্যা, দিন) আর দুই লাইনের banner-এর line height।",
+          "ids": [
+            "AH-226",
+            "AH-227",
+            "AH-038"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "TextStyle-এ সরাসরি `fontSize:` সংখ্যা, theme/shared text style ব্যবহার না করে",
+          "grep": "fontSize:\\s*[0-9]",
+          "why": "স্ক্রিন অনুযায়ী আলাদা মান থাকলে গ্লোবাল scale বদলালে কিছু জায়গা ছোট থেকে যায়",
+          "ids": [
+            "QM-072..QM-125"
+          ]
+        },
+        {
+          "smell": "গ্লোবাল text scale/responsive util (`.sp`, `textScaler`, `textScaleFactor`, নিজস্ব scale extension) বদলানো বা আংশিক ব্যবহার",
+          "grep": "\\.sp\\b|textScaler|textScaleFactor",
+          "why": "একটা পরিবর্তনে পুরো অ্যাপের font ছোট হয়েছিল; diff-এ এগুলো ছোঁয়া থাকলে সব স্ক্রিন আবার দেখতে হবে",
+          "ids": [
+            "QM-070",
+            "QM-072..QM-125"
+          ]
+        },
+        {
+          "smell": "ইউজারের font-size setting না পড়ে preview বা reading widget-এ আলাদা/স্থির size",
+          "grep": "fontSize",
+          "why": "17pt সিলেক্ট থাকা সত্ত্বেও টেক্সট ছোট ছিল",
+          "ids": [
+            "QM-079",
+            "QM-104"
+          ]
+        },
+        {
+          "smell": "`fontFamily:` hardcode করা, locale বা টেক্সটের script দেখে বাছাই না করা; `fontFamilyFallback` নেই",
+          "grep": "fontFamily:",
+          "why": "English সংখ্যা বাংলা font-এ, উর্দু font apply হয়নি",
+          "ids": [
+            "OU-001",
+            "OU-004",
+            "OU-022",
+            "AH-226",
+            "AH-227"
+          ]
+        },
+        {
+          "smell": "আরবি-লিপির (উর্দু/আরবি) টেক্সটে `letterSpacing`",
+          "grep": "letterSpacing:",
+          "why": "অক্ষর আলাদা হয়ে যায়",
+          "ids": [
+            "OU-020"
+          ]
+        },
+        {
+          "smell": "subtitle-এর fontSize title-এর সমান বা বেশি",
+          "grep": "subtitle|titleSmall|bodySmall",
+          "why": "hierarchy উল্টে যায়",
+          "ids": [
+            "QM-086",
+            "QM-092",
+            "OU-005",
+            "AH-076",
+            "AH-077",
+            "AH-142"
+          ]
+        },
+        {
+          "smell": "টেক্সটের পাশে স্থির `size:` সহ Icon, অথবা icon-ও একই scale util-এ বাঁধা",
+          "grep": "Icon\\(.*size:",
+          "why": "font বদলালে icon বেমানান ছোট হয়",
+          "ids": [
+            "QM-091",
+            "QM-100"
+          ]
+        },
+        {
+          "smell": "আরবি টেক্সটে আলাদা Arabic font/`fontFamilyFallback` ছাড়া default বা বাংলা font; font ফাইলে ligature (لا) glyph নেই",
+          "grep": "fontFamilyFallback|fontFamily:\\s*['\"]",
+          "why": "লাম-আলিফ ভাঙে, বাড়তি দাগ আসে, সংখ্যা অন্য font-এ পড়ে",
+          "ids": [
+            "AH-078",
+            "AH-135",
+            "AH-226"
+          ]
+        },
+        {
+          "smell": "পেজের ভেতরে নিজস্ব `TextStyle(fontSize: ...)`, theme-এর `textTheme` নয় (permission/onboarding/popup পেজ)",
+          "grep": "TextStyle\\(\\s*fontSize:",
+          "why": "ওই পেজের লেখা বাকি অ্যাপের চেয়ে বড় দেখায়",
+          "ids": [
+            "AH-052",
+            "AH-075",
+            "AH-083"
+          ]
+        }
+      ],
+      "examples": [
+        "QM-079",
+        "QM-086",
+        "OU-004"
+      ]
+    },
+    {
+      "key": "offline",
+      "name": "Offline / Empty state",
+      "design_estimate": 28,
+      "summary": "ইন্টারনেট বা ডেটাবেজ না থাকলে অ্যাপ কী দেখায়: ভুল/অস্পষ্ট মেসেজ, খালি স্ক্রিন, ক্যাশ কাজে না লাগা।",
+      "keywords": [
+        "offline",
+        "অফলাইন",
+        "empty state",
+        "ডাটাবেস নেই",
+        "no internet",
+        "ইন্টারনেট ছাড়া"
+      ],
+      "patterns": [
+        {
+          "text": "অফলাইনে শুধু generic \"Failed to load / Could not load\" + Retry; কারণ (ইন্টারনেট নেই) বলা হয় না, illustration নেই।",
+          "ids": [
+            "QM-003",
+            "QM-009",
+            "QM-028",
+            "QM-034",
+            "AH-162"
+          ]
+        },
+        {
+          "text": "লিস্টের প্রতিটা item-এ (প্রতি আয়াতে) একই error + Retry বারবার দেখায়।",
+          "ids": [
+            "QM-022",
+            "QM-025",
+            "QM-034"
+          ]
+        },
+        {
+          "text": "ভুল কারণ দেখায়: আসলে ইন্টারনেট দরকার, কিন্তু মেসেজ বলে \"ডাটাবেস নেই\" বা শুধু ডেটাবেজ ডাউনলোডের কথা।",
+          "ids": [
+            "QM-026",
+            "QM-049",
+            "QM-050",
+            "QM-051",
+            "QM-053",
+            "AH-065"
+          ]
+        },
+        {
+          "text": "Empty/download-required state খালি বা খারাপ icon সহ, illustration ছাড়া।",
+          "ids": [
+            "QM-019",
+            "QM-048",
+            "QM-050",
+            "QM-051",
+            "QM-053",
+            "DR-035"
+          ]
+        },
+        {
+          "text": "ইন্টারনেট ছাড়া প্রথমবার অ্যাপ খুললে home বা মূল মডিউল ফাঁকা।",
+          "ids": [
+            "DR-035",
+            "DR-037"
+          ]
+        },
+        {
+          "text": "ক্যাশ বা ডাউনলোড করা ডেটা থাকা সত্ত্বেও অফলাইনে ব্যবহার হয় না (লিস্ট খালি, online preview-তে আটকে)।",
+          "ids": [
+            "DR-033",
+            "QM-023"
+          ]
+        },
+        {
+          "text": "অফলাইন error দেখানোর মাধ্যম স্ক্রিনভেদে আলাদা (কোথাও Toast, কোথাও inline লাল টেক্সট, কোথাও আলাদা error স্ক্রিনে নিয়ে যায়)।",
+          "ids": [
+            "QM-054",
+            "DR-026",
+            "AH-030"
+          ]
+        },
+        {
+          "text": "অফলাইনে download দিলে চুপচাপ queue-তে থেকে loader ঘোরে, অ্যাপ বন্ধ করলে queue হারায়।",
+          "ids": [
+            "QM-047"
+          ]
+        },
+        {
+          "text": "Bottom sheet/ছোট জায়গায় offline warning টেক্সট ছোট আর Retry অনেক নিচে।",
+          "ids": [
+            "QM-021"
+          ]
+        },
+        {
+          "text": "error-এর জায়গায় technical exception সরাসরি Toast-এ (`DioException`, `PlatformException`): download-এর মাঝপথে নেট কাটলে, বা অ্যাপ খোলার সময়।",
+          "ids": [
+            "AH-245",
+            "AH-026"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "ইন্টারনেট বন্ধ রেখে fresh install-এ প্রথমবার অ্যাপ খোলা: home আর প্রতিটা মূল মডিউল কী দেখায়।",
+          "ids": [
+            "DR-035",
+            "DR-037"
+          ]
+        },
+        {
+          "text": "API-নির্ভর প্রতিটা স্ক্রিন (Tafseer, Translation, Word by Word, Search, Daily Ayah, Topics) অফলাইনে খোলা: মেসেজ কি স্পষ্টভাবে ইন্টারনেট চালু করতে বলে?",
+          "ids": [
+            "QM-003",
+            "QM-009",
+            "QM-026",
+            "QM-028",
+            "QM-034",
+            "AH-162",
+            "AH-216"
+          ]
+        },
+        {
+          "text": "error কি পুরো স্ক্রিনে একবার দেখায়, নাকি প্রতিটা list item-এ আলাদা Retry?",
+          "ids": [
+            "QM-022",
+            "QM-025",
+            "QM-034"
+          ]
+        },
+        {
+          "text": "\"ডাটাবেস নেই\" মেসেজ কি সঠিক অবস্থায় দেখায়? অফলাইন আর ডেটাবেজ-নেই আলাদা মেসেজ পায় কিনা।",
+          "ids": [
+            "QM-049",
+            "QM-050",
+            "QM-051",
+            "QM-053",
+            "AH-065"
+          ]
+        },
+        {
+          "text": "প্রতিটা empty/download-required state-এ illustration বা মানানসই icon আছে কিনা।",
+          "ids": [
+            "QM-019",
+            "QM-048",
+            "DR-035"
+          ]
+        },
+        {
+          "text": "স্ক্রিনে ঢুকে তারপর ইন্টারনেট বন্ধ করা: ক্যাশ করা লিস্ট কি থেকে যায়?",
+          "ids": [
+            "DR-033"
+          ]
+        },
+        {
+          "text": "ডাউনলোড করা কনটেন্ট (Mushaf ইত্যাদি) অফলাইনে সিলেক্ট/Apply করা যায় কিনা।",
+          "ids": [
+            "QM-023"
+          ]
+        },
+        {
+          "text": "অফলাইনে item ট্যাপ করলে কি উৎস পেজেই Toast দেখায়, নাকি আলাদা error স্ক্রিনে নিয়ে যায়? সব স্ক্রিনে একই মাধ্যম কিনা।",
+          "ids": [
+            "DR-026",
+            "QM-054",
+            "AH-030"
+          ]
+        },
+        {
+          "text": "অফলাইনে download বাটন চাপা: সাথে সাথে থামে, নাকি অনন্ত loader? অ্যাপ kill করে আবার খুললে কী অবস্থা।",
+          "ids": [
+            "QM-047"
+          ]
+        },
+        {
+          "text": "Bottom sheet-এর ভেতরে offline state: warning পড়া যায় কিনা, Retry চোখের সামনে কিনা।",
+          "ids": [
+            "QM-021"
+          ]
+        },
+        {
+          "text": "download শুরু করে মাঝপথে ইন্টারনেট বন্ধ করে ৩০ সেকেন্ড অপেক্ষা: Toast-এর লেখা মানুষের ভাষায়, নাকি exception-এর নাম?",
+          "ids": [
+            "AH-245"
+          ]
+        },
+        {
+          "text": "ইন্টারনেট চালু রেখেই প্রতিটা API-নির্ভর পেজ খোলা: ভুল করে \"No Internet Connection\" দেখায় কিনা।",
+          "ids": [
+            "AH-122"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "catch/error state-এ স্থির generic string (\"Failed to load…\", \"Could not load…\"), connectivity না দেখে",
+          "grep": "Failed to load|Could not load|couldNotLoad|failedToLoad",
+          "why": "ইউজার কারণ বুঝতে পারে না",
+          "ids": [
+            "QM-003",
+            "QM-009",
+            "QM-028"
+          ]
+        },
+        {
+          "smell": "error + Retry widget list-এর itemBuilder-এর ভেতরে (প্রতি item-এ নিজস্ব fetch state)",
+          "grep": "itemBuilder",
+          "why": "অফলাইনে প্রতি আয়াতে একই error",
+          "ids": [
+            "QM-022",
+            "QM-025",
+            "QM-034"
+          ]
+        },
+        {
+          "smell": "\"database নেই\" শাখা connectivity চেকের আগে বা connectivity চেক ছাড়াই",
+          "grep": "databaseNot|noDatabase|ডাটাবেস নেই|isDownloaded",
+          "why": "অফলাইনে ভুল কারণ দেখায়",
+          "ids": [
+            "QM-026",
+            "QM-049",
+            "QM-050",
+            "QM-051",
+            "QM-053",
+            "AH-065"
+          ]
+        },
+        {
+          "smell": "repository সরাসরি network থেকে আনে, ব্যর্থ হলে local cache-এ fallback নেই",
+          "grep": "catch \\(|on DioException|SocketException",
+          "why": "ক্যাশ থাকা সত্ত্বেও লিস্ট খালি",
+          "ids": [
+            "DR-033",
+            "QM-023"
+          ]
+        },
+        {
+          "smell": "empty state প্রতিটা স্ক্রিনে আলাদা করে বানানো (shared EmptyState widget নেই), শুধু Icon + Text",
+          "grep": "EmptyState|emptyState|NoData",
+          "why": "icon/illustration অসঙ্গত বা নেই",
+          "ids": [
+            "QM-019",
+            "QM-048",
+            "DR-035"
+          ]
+        },
+        {
+          "smell": "onTap-এ connectivity না দেখে আগে `Navigator.push`, error দেখায় গন্তব্য স্ক্রিন",
+          "grep": "onTap:.*push|context\\.push|Navigator\\.",
+          "why": "ইউজার অকারণে error স্ক্রিনে যায়",
+          "ids": [
+            "DR-026"
+          ]
+        },
+        {
+          "smell": "download enqueue করার আগে connectivity চেক নেই; queue শুধু memory-তে",
+          "grep": "enqueue|downloadQueue|addToQueue",
+          "why": "অনন্ত loader, terminate-এ queue হারায়",
+          "ids": [
+            "QM-047"
+          ]
+        },
+        {
+          "smell": "bundle করা seed data নেই, প্রথম launch পুরোপুরি network-নির্ভর",
+          "grep": "assets/.*\\.(db|json)",
+          "why": "প্রথমবার অফলাইনে ফাঁকা অ্যাপ",
+          "ids": [
+            "DR-037"
+          ]
+        },
+        {
+          "smell": "internet check হিসেবে `google.com` DNS lookup, timeout ছাড়া",
+          "grep": "",
+          "why": "DNS আটকে থাকলে অ্যাপ ঝুলে থাকে, আর নেট থাকলেও অফলাইন দেখাতে পারে",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "catch-এ ধরা exception সরাসরি Toast/snackbar-এ (`e.toString()`, `'$e'`, `e.message`)",
+          "grep": "(showToast|showSnackBar|showMessage)\\([^)]*(\\$e\\b|\\$\\{e|e\\.toString\\(\\)|e\\.message)",
+          "why": "ইউজার `DioException`/`PlatformException` লেখা Toast দেখে",
+          "ids": [
+            "AH-245",
+            "AH-026"
+          ]
+        }
+      ],
+      "examples": [
+        "QM-026",
+        "DR-033",
+        "QM-022"
+      ]
+    },
+    {
+      "key": "ui",
+      "name": "UI consistency / Layout",
+      "design_estimate": 27,
+      "summary": "একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog।",
+      "keywords": [
+        "ui",
+        "layout",
+        "alignment",
+        "overflow",
+        "ripple",
+        "shadow",
+        "শ্যাডো",
+        "icon",
+        "আইকন",
+        "card",
+        "spacing",
+        "border",
+        "inconsisten"
+      ],
+      "patterns": [
+        {
+          "text": "একই component স্ক্রিনভেদে আলাদা ডিজাইনে (download icon/progress/delete dialog, button shape, icon style, header card)।",
+          "ids": [
+            "QM-012",
+            "QM-017",
+            "QM-040",
+            "QM-041",
+            "DR-021",
+            "DR-036",
+            "AH-192",
+            "AH-182",
+            "AH-109",
+            "AH-128"
+          ]
+        },
+        {
+          "text": "icon, loader, clock dial বা button-এ অপ্রয়োজনীয় ripple/splash।",
+          "ids": [
+            "QM-013",
+            "DR-009",
+            "DR-031",
+            "OU-006",
+            "AH-033"
+          ]
+        },
+        {
+          "text": "FAB, dropdown menu বা selected card-এ অতিরিক্ত shadow।",
+          "ids": [
+            "QM-014",
+            "QM-039",
+            "DR-007",
+            "AH-066",
+            "AH-187"
+          ]
+        },
+        {
+          "text": "টেক্সট overflow, clipping বা অনাকাঙ্ক্ষিত ellipsis (লম্বা নাম, তারিখ, button label, footnote, zoom করা কনটেন্ট)।",
+          "ids": [
+            "QM-020",
+            "QM-060",
+            "DR-016",
+            "DR-022",
+            "DR-029",
+            "AH-027",
+            "AH-208",
+            "AH-209"
+          ]
+        },
+        {
+          "text": "ছোট স্ক্রিনে layout ভাঙে।",
+          "ids": [
+            "QM-036",
+            "DR-016"
+          ]
+        },
+        {
+          "text": "grid/card-এর alignment, কলাম সংখ্যা বা height অসঙ্গত; label গায়ে গায়ে লেগে থাকে।",
+          "ids": [
+            "QM-011",
+            "QM-037",
+            "QM-045",
+            "QM-052",
+            "QM-068",
+            "OU-015",
+            "AH-063",
+            "AH-153",
+            "AH-196"
+          ]
+        },
+        {
+          "text": "dialog/bottom sheet অগোছালো: spacing, অপ্রয়োজনীয় তথ্য বা বার।",
+          "ids": [
+            "AH-005",
+            "QM-006",
+            "QM-016",
+            "QM-029",
+            "OU-025",
+            "AH-094",
+            "AH-144",
+            "AH-146",
+            "AH-147",
+            "AH-175"
+          ]
+        },
+        {
+          "text": "ভিজুয়াল asset নেই বা ব্যাকগ্রাউন্ডে মিশে যায় (flag নেই, সাদা flag-এ border নেই)।",
+          "ids": [
+            "DR-003",
+            "DR-006",
+            "DR-007",
+            "DR-008"
+          ]
+        },
+        {
+          "text": "স্থির মাপের badge-এ বড় সংখ্যা ফিট হয় না; badge আগের ডিজাইনের চেয়ে বড়/ছোট।",
+          "ids": [
+            "OU-017",
+            "QM-008"
+          ]
+        },
+        {
+          "text": "platform-এর default widget-এর অব্যবহৃত অংশ বা ভুল দিকের icon থেকে যায়।",
+          "ids": [
+            "DR-012",
+            "DR-014",
+            "AH-090",
+            "AH-102"
+          ]
+        },
+        {
+          "text": "স্পর্শ করলে কী সিলেক্ট হচ্ছে তার ভিজুয়াল feedback নেই।",
+          "ids": [
+            "QM-063"
+          ]
+        },
+        {
+          "text": "icon-এর পাশের টেক্সট বা chip/pill/tab/button/toast-এর ভেতরের টেক্সট vertically center নয়, নিচে নেমে বা উপরে উঠে থাকে; আরবি ভাষায় আর iOS-এ বেশি।",
+          "ids": [
+            "AH-018",
+            "AH-019",
+            "AH-024",
+            "AH-025",
+            "AH-198",
+            "AH-202",
+            "AH-211",
+            "AH-179",
+            "AH-180",
+            "AH-181"
+          ]
+        },
+        {
+          "text": "Tablet-এ পেজ ফোনের layout-ই টেনে দেখায়; landscape-এ পেজ স্ক্রিনের অর্ধেক জুড়ে থাকে। এক session-এ ১২টা পেজে।",
+          "ids": [
+            "AH-228..AH-235",
+            "AH-237..AH-239"
+          ]
+        },
+        {
+          "text": "Light mode-এ ঠিক, Dark mode-এ বেমানান: modal-এর button-এর রং, unselected radio-র contrast, tab-এর সবুজ ripple।",
+          "ids": [
+            "AH-033",
+            "AH-156",
+            "AH-158",
+            "AH-183"
+          ]
+        },
+        {
+          "text": "শেয়ার করা ছবির (share image) layout: টেক্সট top-aligned, কলামের gap, গায়ে গায়ে লাগা লেখা, কোণার radius বোঝা যায় না, overlay icon ছবিতে চলে আসে।",
+          "ids": [
+            "AH-060",
+            "AH-061",
+            "AH-062",
+            "AH-063",
+            "AH-091",
+            "AH-119"
+          ]
+        },
+        {
+          "text": "toggle/tab/expand/dismiss-এ animation নেই বা slide-এর বদলে flash: Week/Month, Arabic/Word by Word, accordion, chart, banner বন্ধ হওয়া, list item সরে যাওয়া।",
+          "ids": [
+            "AH-042",
+            "AH-068",
+            "AH-086",
+            "AH-099",
+            "AH-199",
+            "AH-201"
+          ]
+        },
+        {
+          "text": "redesign-এর পর কিছু জায়গা পুরোনো style-এ থেকে যায়: এক পেজে নতুন icon পাশের পেজে পুরোনো, পুরোনো ধাঁচের popup/dropdown/dialog button।",
+          "ids": [
+            "AH-160",
+            "AH-137",
+            "AH-150",
+            "AH-132",
+            "AH-105"
+          ]
+        },
+        {
+          "text": "লম্বা কনটেন্টে action control ভুল জায়গায়: \"পড়া হয়েছে\" tick কার্ডের মাথায়, আগের/পরের বাটন অনেক নিচে, multi-select-এর action শুধু App Bar-এ।",
+          "ids": [
+            "AH-055",
+            "AH-141",
+            "AH-161"
+          ]
+        },
+        {
+          "text": "input-এর placeholder টাইপ করা লেখার চেয়ে গাঢ়, বা box-এর ভেতরে নিচে নেমে থাকে; keyboard এলে নিচের বাটন সরে যায়।",
+          "ids": [
+            "AH-084",
+            "AH-202",
+            "AH-073"
+          ]
+        },
+        {
+          "text": "ভুল বা বিভ্রান্তিকর রং/icon: submit-এর আগেই option সবুজ, Facebook বাটনে Home icon, দুই empty state-এ একই illustration।",
+          "ids": [
+            "AH-043",
+            "AH-154",
+            "AH-093"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "download icon, progress, delete dialog অ্যাপের সব জায়গায় (Download Manager, Tafseer, Translation, Audio) একই দেখায় কিনা।",
+          "ids": [
+            "QM-012",
+            "QM-040"
+          ]
+        },
+        {
+          "text": "একই কাজের button (permission, continue) সব পেজে একই radius ও style-এ কিনা।",
+          "ids": [
+            "DR-036"
+          ]
+        },
+        {
+          "text": "drawer/grid/footer-এর icon সব একই style-এ (dual-tone বনাম single-tone) কিনা।",
+          "ids": [
+            "QM-017",
+            "QM-040",
+            "QM-041",
+            "AH-097",
+            "AH-101",
+            "AH-109",
+            "AH-128",
+            "AH-170"
+          ]
+        },
+        {
+          "text": "প্রতিটা ট্যাপযোগ্য icon/loader-এ ট্যাপ করে ripple দেখা; বেমানান হলে রিপোর্ট।",
+          "ids": [
+            "QM-013",
+            "DR-009",
+            "DR-031",
+            "OU-006",
+            "AH-033"
+          ]
+        },
+        {
+          "text": "FAB, popup menu, selected card-এর shadow ডিজাইনের সাথে মেলে কিনা।",
+          "ids": [
+            "QM-014",
+            "QM-039",
+            "DR-007",
+            "AH-066",
+            "AH-187"
+          ]
+        },
+        {
+          "text": "খুব লম্বা নাম/টেক্সট দিলে wrap বা ellipsis হয়, নাকি স্ক্রিনের বাইরে যায়।",
+          "ids": [
+            "QM-060",
+            "DR-016",
+            "DR-029",
+            "AH-208",
+            "AH-209"
+          ]
+        },
+        {
+          "text": "ছোট স্ক্রিনের ডিভাইসে Calendar, Prayer Time কার্ড, তারিখের টেক্সট।",
+          "ids": [
+            "QM-036",
+            "DR-016"
+          ]
+        },
+        {
+          "text": "slider/card-এ লম্বা কনটেন্ট দিলে footnote/reference কাটা পড়ে কিনা।",
+          "ids": [
+            "DR-022",
+            "AH-027"
+          ]
+        },
+        {
+          "text": "zoom করা কনটেন্ট App Bar বা অন্য এলাকায় ঢুকে পড়ে কিনা।",
+          "ids": [
+            "QM-020"
+          ]
+        },
+        {
+          "text": "stat/metric grid সমান কলামে (2x2) কিনা, card-এর height কনটেন্টের সাথে মানানসই কিনা।",
+          "ids": [
+            "QM-037",
+            "QM-052",
+            "QM-068",
+            "QM-011"
+          ]
+        },
+        {
+          "text": "chart/axis label-এর মাঝে spacing আছে কিনা।",
+          "ids": [
+            "QM-045"
+          ]
+        },
+        {
+          "text": "প্রতিটা dialog আর bottom sheet-এর padding, header, অপ্রয়োজনীয় উপাদান।",
+          "ids": [
+            "AH-005",
+            "QM-006",
+            "QM-016",
+            "QM-029",
+            "OU-025",
+            "AH-094",
+            "AH-144",
+            "AH-147",
+            "AH-175"
+          ]
+        },
+        {
+          "text": "language list-এ সব ভাষার flag আছে কিনা, সাদা অংশওয়ালা flag-এ border আছে কিনা।",
+          "ids": [
+            "DR-003",
+            "DR-006",
+            "DR-008"
+          ]
+        },
+        {
+          "text": "number badge-এ ৩-৪ অঙ্কের সংখ্যা ফিট হয় কিনা।",
+          "ids": [
+            "OU-017"
+          ]
+        },
+        {
+          "text": "time picker-এ অব্যবহৃত keyboard input switcher আছে কিনা; \"Go to…\" ধরনের icon-এর দিক ঠিক কিনা।",
+          "ids": [
+            "DR-012",
+            "DR-014"
+          ]
+        },
+        {
+          "text": "RTL আরবি শব্দ আর পাশের LTR টেক্সট/সংখ্যার vertical alignment।",
+          "ids": [
+            "OU-015"
+          ]
+        },
+        {
+          "text": "chip, pill, tab label, icon+text বাটন আর toast-এ টেক্সট vertically মাঝখানে কিনা; আরবি ভাষায় আর iOS-এ আলাদা করে zoom করে দেখা।",
+          "ids": [
+            "AH-019",
+            "AH-024",
+            "AH-025",
+            "AH-198",
+            "AH-211",
+            "AH-181"
+          ]
+        },
+        {
+          "text": "Tablet-এ প্রতিটা মূল পেজ portrait ও landscape দুটোতেই খোলা: কনটেন্ট পুরো প্রস্থ ব্যবহার করে কিনা, অর্ধেক স্ক্রিন ফাঁকা থাকে কিনা, কলাম বাড়ে কিনা।",
+          "ids": [
+            "AH-228..AH-235",
+            "AH-237..AH-239"
+          ]
+        },
+        {
+          "text": "Dark mode-এ প্রতিটা modal/bottom sheet খুলে button, radio/checkbox-এর unselected অবস্থা আর tab-এর ripple দেখা।",
+          "ids": [
+            "AH-033",
+            "AH-156",
+            "AH-158",
+            "AH-183"
+          ]
+        },
+        {
+          "text": "শেয়ার বাটন চেপে তৈরি হওয়া ছবিটা আলাদা স্ক্রিন ধরে দেখা: padding, row-এর vertical alignment, কোণা, branding; অ্যাপের bookmark/action icon ছবিতে আছে কিনা।",
+          "ids": [
+            "AH-060",
+            "AH-061",
+            "AH-062",
+            "AH-063",
+            "AH-091",
+            "AH-119"
+          ]
+        },
+        {
+          "text": "প্রতিটা segment toggle, accordion, dismiss বাটন আর list থেকে item সরার সময় animation আছে কিনা, অ্যাপের অন্য tab-এর slide-এর সাথে মেলে কিনা।",
+          "ids": [
+            "AH-042",
+            "AH-068",
+            "AH-086",
+            "AH-099",
+            "AH-199",
+            "AH-201"
+          ]
+        },
+        {
+          "text": "কোনো icon বা component নতুন ডিজাইনে বদলালে সেটা যত পেজে আছে সব খুলে মেলানো (Details বনাম Feed-এর settings icon)।",
+          "ids": [
+            "AH-160",
+            "AH-109",
+            "AH-192"
+          ]
+        },
+        {
+          "text": "সবচেয়ে লম্বা কনটেন্ট খুলে দেখা: শেষে পৌঁছে মূল action (tick, আগের/পরের) হাতের কাছে কিনা, নাকি আবার উপরে scroll করতে হয়।",
+          "ids": [
+            "AH-055",
+            "AH-141"
+          ]
+        },
+        {
+          "text": "প্রতিটা TextField: placeholder হালকা আর টাইপ করা লেখা গাঢ় কিনা, placeholder মাঝখানে কিনা, খালি রেখে save করলে field-এ লাল error state আসে কিনা, keyboard খুললে নিচের বাটন কোথায় যায়।",
+          "ids": [
+            "AH-084",
+            "AH-202",
+            "AH-149",
+            "AH-073"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "download/progress/delete UI প্রতিটা feature-এ আলাদা widget হিসেবে লেখা, shared component নয়",
+          "grep": "class .*Download.*(Button|Icon|Tile|Dialog)",
+          "why": "স্ক্রিনভেদে ডিজাইন আলাদা হয়ে যায়",
+          "ids": [
+            "QM-012",
+            "QM-040"
+          ]
+        },
+        {
+          "smell": "`InkWell`/`IconButton`/`InkResponse` default splash সহ, যেখানে ডিজাইনে ripple নেই",
+          "grep": "InkWell\\(|IconButton\\(|InkResponse\\(",
+          "why": "দৃষ্টিকটু ripple",
+          "ids": [
+            "QM-013",
+            "DR-031",
+            "OU-006",
+            "AH-033"
+          ]
+        },
+        {
+          "smell": "`elevation:` বা `BoxShadow` FAB/PopupMenu/selected card-এ",
+          "grep": "elevation:|BoxShadow\\(",
+          "why": "অতিরিক্ত shadow",
+          "ids": [
+            "QM-014",
+            "QM-039",
+            "DR-007",
+            "AH-066",
+            "AH-187"
+          ]
+        },
+        {
+          "smell": "`Row`-এর ভেতরে `Text` কিন্তু `Expanded`/`Flexible` নেই, বা `maxLines`/`overflow` নেই (ইউজারের দেওয়া/অনূদিত টেক্সট)",
+          "grep": "Text\\(",
+          "why": "স্ক্রিনের বাইরে চলে যায় বা কেটে যায়",
+          "ids": [
+            "QM-060",
+            "DR-029",
+            "AH-208",
+            "AH-209"
+          ]
+        },
+        {
+          "smell": "তারিখ/গুরুত্বপূর্ণ তথ্যে `maxLines: 1` + `TextOverflow.ellipsis`",
+          "grep": "TextOverflow\\.ellipsis",
+          "why": "ছোট স্ক্রিনে তথ্য কাটা পড়ে; wrap দরকার ছিল",
+          "ids": [
+            "DR-016"
+          ]
+        },
+        {
+          "smell": "টেক্সটওয়ালা container-এ স্থির `height:`/`width:` (card, slider, badge)",
+          "grep": "height:\\s*[0-9]|width:\\s*[0-9]",
+          "why": "কনটেন্ট বাড়লে কাটা পড়ে, কমলে ফাঁকা থাকে",
+          "ids": [
+            "DR-022",
+            "QM-052",
+            "OU-017",
+            "AH-027"
+          ]
+        },
+        {
+          "smell": "`InteractiveViewer`/zoom widget `ClipRect` ছাড়া",
+          "grep": "InteractiveViewer\\(",
+          "why": "zoom করলে App Bar-এ overlap",
+          "ids": [
+            "QM-020"
+          ]
+        },
+        {
+          "smell": "`showTimePicker` কিন্তু `initialEntryMode: TimePickerEntryMode.dialOnly` নেই",
+          "grep": "showTimePicker\\(",
+          "why": "অব্যবহৃত input switcher দেখায়",
+          "ids": [
+            "DR-012"
+          ]
+        },
+        {
+          "smell": "ভাষা→flag ম্যাপে সব locale নেই; flag image-এ border decoration নেই",
+          "grep": "flag",
+          "why": "flag নেই বা ব্যাকগ্রাউন্ডে মিশে যায়",
+          "ids": [
+            "DR-003",
+            "DR-006",
+            "DR-008"
+          ]
+        },
+        {
+          "smell": "স্থির কলাম/অসমান span-এর grid (একটা item পুরো row)",
+          "grep": "crossAxisCount|StaggeredGrid",
+          "why": "grid অসমান দেখায়",
+          "ids": [
+            "QM-037",
+            "QM-011"
+          ]
+        },
+        {
+          "smell": "hard-coded রঙ (dark mode-এ অদৃশ্য) আর fixed height (keyboard এলে overflow)",
+          "grep": "",
+          "why": "dark mode-এ লেখা অদৃশ্য হয়, keyboard এলে overflow",
+          "ids": [
+            "AH-156",
+            "AH-158",
+            "AH-183"
+          ],
+          "source": "team-audit"
+        },
+        {
+          "smell": "পেজে `LayoutBuilder`/breakpoint নেই, স্থির `crossAxisCount` বা স্থির প্রস্থ; orientation portrait-এ lock করা নয় অথচ landscape layout লেখা হয়নি",
+          "grep": "setPreferredOrientations|shortestSide|LayoutBuilder|crossAxisCount:\\s*[0-9]",
+          "why": "tablet-এ ফোনের layout টানা, landscape-এ অর্ধেক স্ক্রিন",
+          "ids": [
+            "AH-228..AH-235",
+            "AH-237..AH-239"
+          ]
+        },
+        {
+          "smell": "Chip/Tab/button-এর `Text`-এ স্থির `height:` (line height) বা font-এর ascent/descent ঠিক করা হয়নি (`TextHeightBehavior`, `leadingDistribution` নেই)",
+          "grep": "height:\\s*[0-9.]+|TextHeightBehavior|leadingDistribution",
+          "why": "আরবি font ও iOS-এ টেক্সট নিচে নেমে থাকে",
+          "ids": [
+            "AH-019",
+            "AH-024",
+            "AH-198",
+            "AH-211"
+          ]
+        },
+        {
+          "smell": "share image বানানোর `RepaintBoundary`/screenshot widget পুরো কার্ড মুড়ে রাখে (action icon সহ), আলাদা share layout নেই",
+          "grep": "RepaintBoundary|ScreenshotController|toImage\\(",
+          "why": "bookmark icon ছবিতে চলে আসে, share card-এর spacing আলাদা করে দেখা হয় না",
+          "ids": [
+            "AH-119",
+            "AH-091"
+          ]
+        },
+        {
+          "smell": "tab/segment বদলে `setState` দিয়ে সরাসরি widget বদল, `AnimatedSwitcher`/`TabBarView`/`AnimatedSize` নেই",
+          "grep": "AnimatedSwitcher|AnimatedSize|TabBarView|AnimatedCrossFade",
+          "why": "slide-এর বদলে flash, কনটেন্ট ঠাস করে বদলায়",
+          "ids": [
+            "AH-068",
+            "AH-199",
+            "AH-201",
+            "AH-042"
+          ]
+        },
+        {
+          "smell": "`hintStyle` নেই বা `style`-এর চেয়ে গাঢ়; `contentPadding` অসমান",
+          "grep": "hintStyle:|hintText:|contentPadding:",
+          "why": "placeholder টাইপ করা লেখার মতো দেখায় বা নিচে নেমে থাকে",
+          "ids": [
+            "AH-084",
+            "AH-202"
+          ]
+        }
+      ],
+      "examples": [
+        "QM-012",
+        "DR-016",
+        "AH-230"
+      ]
+    },
+    {
+      "key": "l10n",
+      "name": "Localization",
+      "design_estimate": 19,
+      "summary": "অনুবাদ না হওয়া লেখা, লম্বা অনুবাদে layout ভাঙা, সময়/তারিখের ফরম্যাট।",
+      "keywords": [
+        "locali",
+        "german",
+        "language-e",
+        "english-এ",
+        "ইংরেজিতে",
+        "বাংলা মোড",
+        "অনুবাদ হয় না",
+        "format"
+      ],
+      "patterns": [
+        {
+          "text": "অ-ইংরেজি মোডে কিছু লেখা English-এ থেকে যায়: Toast, push notification, chart-এর মাসের নাম, ডেটা থেকে আসা নাম (translator)।",
+          "ids": [
+            "QM-044",
+            "QM-064",
+            "QM-065",
+            "QM-066",
+            "QM-067",
+            "AH-009",
+            "AH-011",
+            "AH-021",
+            "AH-022"
+          ]
+        },
+        {
+          "text": "লম্বা অনুবাদে layout ভাঙে: German শব্দ tab/button-এ overflow, বাংলা সপ্তাহের নামে line break।",
+          "ids": [
+            "QM-001",
+            "QM-002",
+            "OU-007",
+            "AH-036"
+          ]
+        },
+        {
+          "text": "একই জিনিসের label স্ক্রিনভেদে আলাদা শব্দে, আর লম্বা label ছোট স্ক্রিনে ঝুঁকি।",
+          "ids": [
+            "OU-019"
+          ]
+        },
+        {
+          "text": "সময় ডিভাইসের সেটিং না মেনে ২৪-ঘণ্টা ফরম্যাটে।",
+          "ids": [
+            "QM-069"
+          ]
+        },
+        {
+          "text": "পুরো একটা সেকেন্ডারি পেজ (download manager) localize করা হয়নি।",
+          "ids": [
+            "OU-021"
+          ]
+        },
+        {
+          "text": "RTL ভাষায় (আরবি) alignment ভাঙে: ইংরেজি fallback টেক্সট ডানে সারিবদ্ধ, পুরো পেজে অকারণ indent, দুই-তিন লাইনের title-এ leading icon সরে যায়।",
+          "ids": [
+            "AH-010",
+            "AH-020",
+            "AH-023"
+          ]
+        },
+        {
+          "text": "কিছু ভাষায় ডেটাই নেই: title ফাঁকা থেকে শুধু \"1/1.\" দেখায়, subtitle আসে না, কনটেন্ট ইংরেজিতে পড়ে যায়, icon-এর অক্ষর বদলে যায়।",
+          "ids": [
+            "AH-037",
+            "AH-008",
+            "AH-009"
+          ]
+        },
+        {
+          "text": "ভাষা বদলের পর আগের ভাষার ডেটা থেকে যায় (search history)।",
+          "ids": [
+            "AH-007"
+          ]
+        },
+        {
+          "text": "অ্যাপ থেকে খোলা বাইরের web page অ্যাপের ভাষায় খোলে না (বাংলা অ্যাপ, ইংরেজি donation পেজ)।",
+          "ids": [
+            "AH-188"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "ভাষা বদলে প্রতিটা Toast/snackbar ট্রিগার করা (বিশেষ করে settings toggle-এর পর)।",
+          "ids": [
+            "QM-065"
+          ]
+        },
+        {
+          "text": "ভাষা বদলে push notification (daily, reminder) আসলে তার title/body কোন ভাষায়।",
+          "ids": [
+            "QM-066",
+            "QM-067"
+          ]
+        },
+        {
+          "text": "chart/graph-এর axis label, মাসের নাম অনূদিত কিনা।",
+          "ids": [
+            "QM-044"
+          ]
+        },
+        {
+          "text": "database থেকে আসা নাম (translator, subtitle) অ্যাপের ভাষায় দেখায় কিনা।",
+          "ids": [
+            "QM-064",
+            "AH-011",
+            "AH-021",
+            "AH-022"
+          ]
+        },
+        {
+          "text": "German-এর মতো লম্বা শব্দের ভাষায় bottom navigation label, card-এর action button।",
+          "ids": [
+            "QM-001",
+            "QM-002",
+            "AH-036"
+          ]
+        },
+        {
+          "text": "বাংলায় calendar-এর সপ্তাহের নাম এক লাইনে থাকে কিনা।",
+          "ids": [
+            "OU-007"
+          ]
+        },
+        {
+          "text": "একই ধারণার label (যেমন \"হাদিস\") সব স্ক্রিনে একই শব্দে কিনা।",
+          "ids": [
+            "OU-019"
+          ]
+        },
+        {
+          "text": "ডিভাইস ১২-ঘণ্টা ফরম্যাটে রেখে prayer time/সময় দেখা।",
+          "ids": [
+            "QM-069"
+          ]
+        },
+        {
+          "text": "download manager-এর মতো ভেতরের/কম ব্যবহৃত পেজও ভাষা বদলে দেখা।",
+          "ids": [
+            "OU-021"
+          ]
+        },
+        {
+          "text": "আরবি ভাষায় info পেজ (About, Sadaqah, Acknowledgement) আর লম্বা title-এর list: অনূদিত না হওয়া ইংরেজি লেখা কোন দিকে সারিবদ্ধ, icon ঠিক জায়গায় কিনা।",
+          "ids": [
+            "AH-010",
+            "AH-020",
+            "AH-023"
+          ]
+        },
+        {
+          "text": "প্রতিটা ভাষায় (Arabic, Urdu, Indonesian) একই বই → অধ্যায় → হাদিস খুলে title bar, subtitle, badge আর slider-এর লেখা ফাঁকা বা ইংরেজি কিনা।",
+          "ids": [
+            "AH-037",
+            "AH-008",
+            "AH-009",
+            "AH-021"
+          ]
+        },
+        {
+          "text": "ভাষা বদলে Search খুলে history আর popular chip কোন ভাষায়; অ্যাপের বাইরের link (donation, website) কোন ভাষায় খোলে।",
+          "ids": [
+            "AH-007",
+            "AH-188"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "widget-এ সরাসরি English string literal (`Text('Edit Image')`, `title:`, `label:`, `hintText:`), l10n key নয়; প্রায়ই পুরো একটা সেকেন্ডারি পেজ জুড়ে",
+          "grep": "Text\\(\\s*['\"][A-Za-z]|(title|label|hintText|tooltip):\\s*(const\\s+)?(Text\\()?['\"][A-Za-z]",
+          "why": "অন্য ভাষায়ও ওই পেজ/লেখা English-এ থাকে",
+          "ids": [
+            "OU-021",
+            "OU-015"
+          ]
+        },
+        {
+          "smell": "Toast/snackbar/dialog বা ui-state-এর message-এ string literal, l10n key নয় (প্রজেক্টের নিজস্ব helper-এর নাম দিয়ে regex বদলে নিন: `showMessage`, `addUserMessage`, `userMessage:` ইত্যাদি)",
+          "grep": "(showToast|showSnackBar|Fluttertoast|SnackBar|showMessage|[mM]essage:)\\(?.*['\"][A-Za-z]",
+          "why": "অন্য ভাষায়ও English দেখায়",
+          "ids": [
+            "QM-065"
+          ]
+        },
+        {
+          "smell": "notification-এর title/body literal, অথবা background isolate-এ ইউজারের locale লোড না করে বানানো",
+          "grep": "(title|body):\\s*['\"][A-Za-z]|zonedSchedule|NotificationDetails",
+          "why": "notification English-এ আসে",
+          "ids": [
+            "QM-066",
+            "QM-067"
+          ]
+        },
+        {
+          "smell": "মাস/দিনের নামের hardcoded English array, বা `DateFormat(...)` locale ছাড়া",
+          "grep": "'Jan'|\"Jan\"|DateFormat\\([^,)]*\\)",
+          "why": "chart label English-এ",
+          "ids": [
+            "QM-044"
+          ]
+        },
+        {
+          "smell": "`DateFormat('HH:mm')` স্থির, `MediaQuery.alwaysUse24HourFormatOf` না দেখে",
+          "grep": "HH:mm",
+          "why": "সবসময় ২৪-ঘণ্টা",
+          "ids": [
+            "QM-069"
+          ]
+        },
+        {
+          "smell": "DB/model-এর একটাই `name` ফিল্ড সরাসরি দেখানো, localized ফিল্ড/ম্যাপ নেই",
+          "grep": "\\.name\\b",
+          "why": "translator-এর নাম English-এ",
+          "ids": [
+            "QM-064",
+            "AH-011",
+            "AH-022"
+          ]
+        },
+        {
+          "smell": "arb-তে নতুন key সব `app_*.arb`-এ নেই, বা অনুবাদ source-এর চেয়ে অনেক লম্বা",
+          "grep": "",
+          "why": "untranslated string বা overflow",
+          "ids": [
+            "QM-001",
+            "QM-002",
+            "OU-021"
+          ]
+        },
+        {
+          "smell": "bottom nav/tab/button label-এ স্থির প্রস্থ, `FittedBox`/`maxLines`/ellipsis নেই",
+          "grep": "BottomNavigationBarItem|NavigationDestination|Tab\\(",
+          "why": "লম্বা অনুবাদ wrap হয়ে layout ভাঙে",
+          "ids": [
+            "QM-001",
+            "QM-002",
+            "OU-007",
+            "AH-036"
+          ]
+        },
+        {
+          "smell": "localized string দিয়ে logic: অনূদিত নাম/লেখা compare করে icon, দিন (Friday) বা AM/PM ঠিক করা",
+          "grep": "",
+          "why": "ভাষা বদলালে ভাঙে",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "cache key-তে language নেই",
+          "grep": "",
+          "why": "ভাষা বদলের পর পুরোনো ভাষার ডেটা ফেরে",
+          "ids": [
+            "AH-007"
+          ],
+          "source": "team-audit"
+        },
+        {
+          "smell": "hard-coded English: notification title/body, sound option, calculation method নাম, manifest-এর app label",
+          "grep": "",
+          "why": "",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "স্থির `TextAlign.right`/`TextAlign.left` বা locale দেখে পুরো পেজে `Directionality`, টেক্সটের নিজের script না দেখে",
+          "grep": "TextAlign\\.(right|left)|TextDirection\\.(rtl|ltr)|Directionality\\(",
+          "why": "RTL ভাষায় ইংরেজি লেখা ডানে চলে যায়, indent ভুল হয়",
+          "ids": [
+            "AH-010",
+            "AH-020",
+            "AH-023"
+          ]
+        },
+        {
+          "smell": "localized ফিল্ড না থাকলে fallback নেই (খালি string দেখায়) বা সবসময় English fallback",
+          "grep": "\\?\\?\\s*['\"]{2}|titleEn|nameEn|\\['en'\\]",
+          "why": "কিছু ভাষায় title ফাঁকা বা ইংরেজি",
+          "ids": [
+            "AH-037",
+            "AH-009",
+            "AH-021"
+          ]
+        }
+      ],
+      "examples": [
+        "QM-001",
+        "AH-021",
+        "QM-069"
+      ]
+    },
+    {
+      "key": "media",
+      "name": "Audio / Video / Download",
+      "design_estimate": 11,
+      "summary": "ডাউনলোড ব্যর্থতা ও অগ্রগতি, অডিও প্লেব্যাক, ভিডিও rotation, background player।",
+      "keywords": [
+        "audio",
+        "অডিও",
+        "video",
+        "ভিডিও",
+        "download",
+        "ডাউনলোড",
+        "playback",
+        "subtitle"
+      ],
+      "patterns": [
+        {
+          "text": "কিছু item-এর download ব্যর্থ হয়, শুধু Toast দেখায়।",
+          "ids": [
+            "QM-030"
+          ]
+        },
+        {
+          "text": "পেজ বা অ্যাপ ছাড়লে bulk download থেমে যায়। (dropped: আপাতত করা হবে না)",
+          "ids": [
+            "QM-031"
+          ]
+        },
+        {
+          "text": "ডাউনলোড করা অডিও অফলাইনে চলে না, ডাউনলোড করা ক্বারীতে fallback নেই। (dropped)",
+          "ids": [
+            "QM-032",
+            "QM-033"
+          ]
+        },
+        {
+          "text": "অডিও চলে না, generic \"Unable to play audio\"; ইন্টারনেট ফিরলেও পেজ না ছাড়া পর্যন্ত চলে না।",
+          "ids": [
+            "DR-005",
+            "DR-038"
+          ]
+        },
+        {
+          "text": "rotate/fullscreen করলে ভিডিও pause হয়ে শুরু থেকে চলে; subtitle জোর করে চালু।",
+          "ids": [
+            "DR-018",
+            "DR-019"
+          ]
+        },
+        {
+          "text": "download অগ্রগতি: শুধু spinner (শতাংশ/pause নেই), বা indicator অত্যন্ত ছোট।",
+          "ids": [
+            "DR-030",
+            "OU-023"
+          ]
+        },
+        {
+          "text": "সব ডাউনলোড শেষ হওয়ার পরও download বাটন আবার কাজ করে।",
+          "ids": [
+            "DR-032"
+          ]
+        },
+        {
+          "text": "background player-এর notification/lock screen UI: icon ফাঁকা, stop বাটন অর্থহীন, বাড়তি label।",
+          "ids": [
+            "DR-010"
+          ]
+        },
+        {
+          "text": "queue-তে একাধিক download থাকলে একটার Cancel চাপলে সবগুলো বাতিল হয়ে যায়।",
+          "ids": [
+            "AH-092",
+            "AH-123"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "\"সব ডাউনলোড\" চালিয়ে শেষ পর্যন্ত দেখা: কোনো item ব্যর্থ হয় কিনা, ব্যর্থ হলে retry আছে কিনা।",
+          "ids": [
+            "QM-030"
+          ]
+        },
+        {
+          "text": "download চলাকালে পেজ ছাড়া, অ্যাপ background-এ নেওয়া: চলতে থাকে কিনা।",
+          "ids": [
+            "QM-031"
+          ]
+        },
+        {
+          "text": "ডাউনলোড করা অডিও airplane mode-এ চালানো।",
+          "ids": [
+            "QM-032",
+            "QM-033"
+          ]
+        },
+        {
+          "text": "অফলাইনে play → error → ইন্টারনেট চালু → একই পেজে আবার play।",
+          "ids": [
+            "DR-038",
+            "DR-005"
+          ]
+        },
+        {
+          "text": "ভিডিও চলাকালে rotate ও fullscreen: position থাকে কিনা।",
+          "ids": [
+            "DR-019"
+          ]
+        },
+        {
+          "text": "ভিডিওতে subtitle বন্ধ করার উপায় আছে কিনা।",
+          "ids": [
+            "DR-018"
+          ]
+        },
+        {
+          "text": "download চলাকালে অগ্রগতি বোঝা যায় কিনা, pause/stop করা যায় কিনা, indicator-এর মাপ।",
+          "ids": [
+            "DR-030",
+            "OU-023"
+          ]
+        },
+        {
+          "text": "ডাউনলোড শেষ হলে বাটনের অবস্থা বদলায় কিনা; আবার চাপলে নতুন download শুরু হয় কিনা।",
+          "ids": [
+            "DR-032"
+          ]
+        },
+        {
+          "text": "background-এ অডিও চালিয়ে notification tray ও lock screen-এর player দেখা।",
+          "ids": [
+            "DR-010"
+          ]
+        },
+        {
+          "text": "৩-৪টা বই একসাথে download-এ দিয়ে প্রথমটা, তারপর মাঝেরটা cancel করা: শুধু সেটাই থামে কিনা, বাকিগুলো চলে কিনা।",
+          "ids": [
+            "AH-092",
+            "AH-123"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "download লজিক widget State/controller-এর জীবনচক্রে বাঁধা (dispose-এ cancel), background service/isolate নয়",
+          "grep": "dispose\\(\\)|cancelToken|CancelToken",
+          "why": "পেজ ছাড়লে download থামে",
+          "ids": [
+            "QM-031"
+          ]
+        },
+        {
+          "smell": "bulk download-এ প্রতি item-এর ব্যর্থতায় retry/পুনঃচেষ্টা নেই, শুধু toast",
+          "grep": "Failed to download|downloadFailed",
+          "why": "কিছু সূরা ডাউনলোড হয় না",
+          "ids": [
+            "QM-030"
+          ]
+        },
+        {
+          "smell": "player সবসময় URL থেকে source নেয়, আগে local ফাইল আছে কিনা দেখে না; play-এর আগে শর্তহীন connectivity চেক",
+          "grep": "setUrl\\(|UrlSource\\(|AudioSource\\.uri",
+          "why": "ডাউনলোড করা অডিও অফলাইনে চলে না",
+          "ids": [
+            "QM-032",
+            "QM-033"
+          ]
+        },
+        {
+          "smell": "player error state একবার সেট হলে reset হয় না; connectivity ফিরলে source আবার লোড করা হয় না",
+          "grep": "Unable to play|PlayerException|onPlayerError",
+          "why": "ইন্টারনেট ফিরলেও চলে না",
+          "ids": [
+            "DR-038",
+            "DR-005"
+          ]
+        },
+        {
+          "smell": "orientation বদলে video controller নতুন করে তৈরি (build-এর ভেতরে controller, key নেই, position সেভ নেই)",
+          "grep": "YoutubePlayerController\\(|VideoPlayerController\\.",
+          "why": "rotate করলে শুরু থেকে চলে",
+          "ids": [
+            "DR-019"
+          ]
+        },
+        {
+          "smell": "YouTube player flags-এ caption চালু/নিয়ন্ত্রণহীন",
+          "grep": "enableCaption|cc_load_policy|showCaptions",
+          "why": "subtitle জোর করে চালু",
+          "ids": [
+            "DR-018"
+          ]
+        },
+        {
+          "smell": "`CircularProgressIndicator()` `value` ছাড়া download-এ, বা খুব ছোট `SizedBox`-এ",
+          "grep": "CircularProgressIndicator\\(",
+          "why": "অগ্রগতি বোঝা যায় না / indicator ছোট",
+          "ids": [
+            "DR-030",
+            "OU-023"
+          ]
+        },
+        {
+          "smell": "download বাটনের `onPressed` completed/in-progress state দেখে না",
+          "grep": "downloadAll|onDownload",
+          "why": "শেষ হওয়ার পরও আবার trigger হয়",
+          "ids": [
+            "DR-032"
+          ]
+        },
+        {
+          "smell": "audio_service/media notification config-এ `androidNotificationIcon` নেই, stop control default",
+          "grep": "AudioServiceConfig|androidNotificationIcon|MediaControl",
+          "why": "notification-এ icon ফাঁকা, বর্গাকার stop",
+          "ids": [
+            "DR-010"
+          ]
+        },
+        {
+          "smell": "পেজ dispose-এ player থামানো হয় না",
+          "grep": "",
+          "why": "reader-এ wakelock নেই",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "সব download-এর জন্য একটাই `CancelToken`/একটাই queue-cancel method",
+          "grep": "CancelToken\\(|cancelAll|\\.cancel\\(",
+          "why": "একটা cancel করলে সব download থামে",
+          "ids": [
+            "AH-092",
+            "AH-123"
+          ]
+        }
+      ],
+      "examples": [
+        "DR-019",
+        "DR-038",
+        "AH-123"
+      ]
+    },
+    {
+      "key": "loading",
+      "name": "Loading / Performance",
+      "design_estimate": 8,
+      "summary": "দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি।",
+      "keywords": [
+        "loading",
+        "লোড",
+        "shimmer",
+        "skeleton",
+        "slow",
+        "স্লো",
+        "delay",
+        "jitter"
+      ],
+      "patterns": [
+        {
+          "text": "entry animation-এর কারণে একটা অংশ বাকি পেজের পরে আসে।",
+          "ids": [
+            "AH-001",
+            "AH-039",
+            "AH-159"
+          ]
+        },
+        {
+          "text": "দেরিতে আসা কনটেন্ট (translation, header image) ঝাঁকুনি দিয়ে layout সরায়।",
+          "ids": [
+            "QM-038",
+            "OU-011",
+            "AH-031"
+          ]
+        },
+        {
+          "text": "shimmer-এর বদলে default spinner/টেক্সট loader; skeleton আসল layout-এর সাথে মেলে না।",
+          "ids": [
+            "DR-027",
+            "DR-015",
+            "AH-031",
+            "AH-089",
+            "AH-106",
+            "AH-152",
+            "AH-236"
+          ]
+        },
+        {
+          "text": "আগের রিলিজের চেয়ে পেজ লোড ধীর, দীর্ঘক্ষণ skeleton।",
+          "ids": [
+            "OU-009"
+          ]
+        },
+        {
+          "text": "tab বদলালে font weight পাল্টে label/indicator কাঁপে।",
+          "ids": [
+            "OU-010"
+          ]
+        },
+        {
+          "text": "ডেটা আসার আগে এক ঝলক ভুল state: tab বদলালে বা search মুছলে empty state ঝলকায়; অ্যাপ খোলার সময় native splash-এর পর দ্বিতীয় splash ঝলক দেয়।",
+          "ids": [
+            "AH-124",
+            "AH-240"
+          ]
+        },
+        {
+          "text": "ধীর সাড়া ও lag: Dark mode toggle-এ পুরো অ্যাপ দেরিতে বদলায়, দ্রুত Next চাপলে স্ক্রিন আটকে আটকে যায়, প্রথমবার detail পেজ লোডে দেরি।",
+          "ids": [
+            "AH-085",
+            "AH-126",
+            "AH-120",
+            "AH-028"
+          ]
+        },
+        {
+          "text": "ডেটা লোড থাকা সত্ত্বেও shimmer: fast-scroll thumb ধরে রাখলে পুরো সময় ফাঁকা shimmer।",
+          "ids": [
+            "AH-081"
+          ]
+        },
+        {
+          "text": "একই কাজের loader দুই flow-তে দুই রকম (সব বই থেকে quiz বনাম এক বই থেকে quiz)।",
+          "ids": [
+            "AH-169",
+            "AH-185"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "home খুলে দেখা: banner/slider কি বাকি কনটেন্টের সাথে একসাথে আসে?",
+          "ids": [
+            "AH-001"
+          ]
+        },
+        {
+          "text": "detail page খোলার মুহূর্তে স্ক্রিন রেকর্ড করে দেখা: কনটেন্ট লাফায় কিনা (translation, header image)।",
+          "ids": [
+            "QM-038",
+            "OU-011"
+          ]
+        },
+        {
+          "text": "loading state কোন ধরনের: shimmer, নাকি spinner/\"Loading…\" টেক্সট? অ্যাপের বাকি অংশের সাথে মেলে কিনা।",
+          "ids": [
+            "DR-027",
+            "AH-169",
+            "AH-185"
+          ]
+        },
+        {
+          "text": "skeleton-এর alignment আসল layout-এর মতো কিনা।",
+          "ids": [
+            "DR-015",
+            "AH-031",
+            "AH-089",
+            "AH-106",
+            "AH-152"
+          ]
+        },
+        {
+          "text": "ভেতরের মডিউল খোলার সময় আগের রিলিজের সাথে তুলনা।",
+          "ids": [
+            "OU-009"
+          ]
+        },
+        {
+          "text": "tab দ্রুত বদলে দেখা label বা indicator কাঁপে কিনা।",
+          "ids": [
+            "OU-010"
+          ]
+        },
+        {
+          "text": "tab বদল, search clear আর cold start স্ক্রিন রেকর্ড করে frame ধরে দেখা: কনটেন্টের আগে empty state বা বাড়তি splash ঝলকায় কিনা।",
+          "ids": [
+            "AH-124",
+            "AH-240"
+          ]
+        },
+        {
+          "text": "Dark mode toggle করে সময় মাপা; reader-এ Next/Previous দ্রুত ৮-১০ বার চাপা; fast-scroll thumb ধরে টেনে রাখা।",
+          "ids": [
+            "AH-085",
+            "AH-126",
+            "AH-120",
+            "AH-081"
+          ]
+        },
+        {
+          "text": "Tablet-এ skeleton-এর item সংখ্যা স্ক্রিন ভরে কিনা (ফোনের ৩টা item বড় স্ক্রিনে কম পড়ে)।",
+          "ids": [
+            "AH-236"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "home banner/slider-এ entry animation বা delay (`AnimatedOpacity`, `FadeIn`, `Future.delayed`, `.animate()`)",
+          "grep": "Future\\.delayed|AnimatedOpacity|FadeIn|\\.animate\\(",
+          "why": "banner বাকি ডেটার পরে আসে",
+          "ids": [
+            "AH-001"
+          ]
+        },
+        {
+          "smell": "detail page-এ `CircularProgressIndicator` বা 'Loading…' টেক্সট, shimmer নয়",
+          "grep": "CircularProgressIndicator\\(|Loading",
+          "why": "অ্যাপের loading style-এর সাথে অসঙ্গত",
+          "ids": [
+            "DR-027",
+            "QM-038"
+          ]
+        },
+        {
+          "smell": "network image/asset স্থির মাপের placeholder ছাড়া, cache ছাড়া (`Image.network`)",
+          "grep": "Image\\.network\\(|NetworkImage\\(",
+          "why": "header image লাফিয়ে আসে",
+          "ids": [
+            "OU-011"
+          ]
+        },
+        {
+          "smell": "skeleton widget আসল layout থেকে আলাদা করে লেখা (padding/alignment ভিন্ন)",
+          "grep": "Skeleton|Shimmer",
+          "why": "skeleton একপাশে চেপে থাকে",
+          "ids": [
+            "DR-015",
+            "AH-031",
+            "AH-089",
+            "AH-152",
+            "AH-236"
+          ]
+        },
+        {
+          "smell": "TabBar-এর `labelStyle` আর `unselectedLabelStyle`-এ ভিন্ন fontWeight",
+          "grep": "unselectedLabelStyle|labelStyle",
+          "why": "tab বদলে টেক্সট কাঁপে",
+          "ids": [
+            "OU-010"
+          ]
+        },
+        {
+          "smell": "পেজ খোলার সময় ক্রমিক await-এ একাধিক ভারী query/DB open",
+          "grep": "initState|onInit",
+          "why": "দীর্ঘ skeleton, আগের চেয়ে ধীর",
+          "ids": [
+            "OU-009"
+          ]
+        },
+        {
+          "smell": "`build()`-এর ভেতরে presenter/controller তৈরি, dispose নেই, timer/stream বন্ধ হয় না",
+          "grep": "",
+          "why": "duplicate listener জমে",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "search-এ debounce নেই বা পুরোনো request বাতিল হয় না",
+          "grep": "",
+          "why": "পুরোনো ফল নতুনকে ঢেকে দেয়",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "skeleton-এর item সংখ্যা স্থির (`itemCount: 3`), স্ক্রিনের উচ্চতা থেকে হিসাব নয়",
+          "grep": "itemCount:\\s*[0-9]+",
+          "why": "tablet-এ skeleton স্ক্রিনের অল্প অংশ ভরে",
+          "ids": [
+            "AH-236"
+          ]
+        },
+        {
+          "smell": "state-এর প্রাথমিক মান খালি list, আলাদা loading flag নেই; `isEmpty` হলেই empty state",
+          "grep": "isEmpty\\s*\\?|\\.isEmpty\\)",
+          "why": "ডেটা আসার আগে empty state ঝলকায়",
+          "ids": [
+            "AH-124"
+          ]
+        },
+        {
+          "smell": "native splash-এর পরে Flutter-এর আলাদা Splash পেজ/route",
+          "grep": "SplashPage|SplashScreen|flutter_native_splash",
+          "why": "দুইবার splash, মাঝে flash",
+          "ids": [
+            "AH-240"
+          ]
+        },
+        {
+          "smell": "theme বদলে পুরো widget tree rebuild (root-এ `setState`/একটাই বড় listener), `const`/আলাদা rebuild scope নেই",
+          "grep": "ThemeMode\\.|themeMode:",
+          "why": "Dark mode toggle ধীর ও lag করে",
+          "ids": [
+            "AH-085",
+            "AH-126"
+          ]
+        }
+      ],
+      "examples": [
+        "AH-031",
+        "QM-038",
+        "OU-010"
+      ]
+    },
+    {
+      "key": "nav",
+      "name": "Navigation / Scroll",
+      "design_estimate": 7,
+      "summary": "notification থেকে ঢোকা, back আচরণ, একাধিক push, scroller লাফানো, transition।",
+      "keywords": [
+        "navigation",
+        "scroll",
+        "স্ক্রল",
+        "back press",
+        "ব্যাক",
+        "redirect",
+        "transition",
+        "scroller",
+        "stack"
+      ],
+      "patterns": [
+        {
+          "text": "অ্যাপ terminated অবস্থায় notification ট্যাপ করলে আগে home লোড হয়, তারপর redirect।",
+          "ids": [
+            "QM-042",
+            "AH-040"
+          ]
+        },
+        {
+          "text": "বড় লিস্টে scroller লাফায়; alphabet scroller ভুল জায়গায় থামে, heading কাটে।",
+          "ids": [
+            "QM-043",
+            "QM-062",
+            "AH-054"
+          ]
+        },
+        {
+          "text": "double-back-to-exit-এর সময়সীমা Toast-এর দৃশ্যমানতার সাথে মেলে না।",
+          "ids": [
+            "QM-046"
+          ]
+        },
+        {
+          "text": "দ্রুত একাধিক ট্যাপে একই পেজ stack-এ একাধিকবার push হয়।",
+          "ids": [
+            "DR-034"
+          ]
+        },
+        {
+          "text": "page transition অন্য পেজগুলোর সাথে অসঙ্গত (Flash বনাম Slide)।",
+          "ids": [
+            "QM-057",
+            "AH-047",
+            "AH-133",
+            "AH-191"
+          ]
+        },
+        {
+          "text": "সরাসরি পেজে না নিয়ে মাঝখানে বড় bottom sheet।",
+          "ids": [
+            "QM-058"
+          ]
+        },
+        {
+          "text": "লম্বা লিস্টে scroll indicator নেই; scroll-এ App Bar hide হওয়া বন্ধ (রিগ্রেশন)।",
+          "ids": [
+            "DR-020",
+            "OU-012",
+            "AH-088"
+          ]
+        },
+        {
+          "text": "notification ট্যাপে একই পেজ দুবার push হয় (foreground, background, terminated তিন অবস্থাতেই); বের হতে দুবার back লাগে।",
+          "ids": [
+            "AH-048",
+            "AH-049"
+          ]
+        },
+        {
+          "text": "redirect-এর সময় আগে Home ঝলক দিয়ে তারপর গন্তব্য: notification থেকে cold start, permission দেওয়ার পর।",
+          "ids": [
+            "AH-040",
+            "AH-165"
+          ]
+        },
+        {
+          "text": "গন্তব্যে যাওয়ার পথ নেই: flashcard summary থেকে মূল হাদিসে, Downloaded tab থেকে Download Manager-এ, calendar-এ দূরে গিয়ে \"আজ\"-এ ফেরার বাটন নেই।",
+          "ids": [
+            "AH-189",
+            "AH-207",
+            "AH-111",
+            "AH-046"
+          ]
+        },
+        {
+          "text": "প্রথম স্ক্রিনে (language selection) system back চাপলে অ্যাপ বন্ধ/crash।",
+          "ids": [
+            "AH-074"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "অ্যাপ পুরোপুরি kill করে notification ট্যাপ: সরাসরি গন্তব্য পেজে যায় কিনা।",
+          "ids": [
+            "QM-042",
+            "AH-040",
+            "AH-049"
+          ]
+        },
+        {
+          "text": "সবচেয়ে বড় কনটেন্টে (আল-বাকারা) scrollbar টেনে আর ট্যাপ করে scroll।",
+          "ids": [
+            "QM-043"
+          ]
+        },
+        {
+          "text": "alphabet scroller: প্রতিটা অক্ষরে সঠিক জায়গায় থামে কিনা, heading কাটে কিনা, active অক্ষর ঠিক কিনা।",
+          "ids": [
+            "QM-062"
+          ]
+        },
+        {
+          "text": "home-এ back চেপে Toast চলে যাওয়ার পর আবার back: অ্যাপ বন্ধ হওয়া উচিত নয়।",
+          "ids": [
+            "QM-046"
+          ]
+        },
+        {
+          "text": "list item-এ খুব দ্রুত ৩-৪ বার ট্যাপ, তারপর back গুনে দেখা।",
+          "ids": [
+            "DR-034"
+          ]
+        },
+        {
+          "text": "প্রতিটা পেজে ঢোকার transition একই ধরনের কিনা।",
+          "ids": [
+            "QM-057",
+            "AH-047",
+            "AH-133",
+            "AH-191"
+          ]
+        },
+        {
+          "text": "একাধিক item থাকলে shortcut কোথায় নেয়: সরাসরি পেজ, নাকি অপ্রয়োজনীয় bottom sheet।",
+          "ids": [
+            "QM-058"
+          ]
+        },
+        {
+          "text": "স্ক্রিনের চেয়ে লম্বা লিস্টে scrollbar/নির্দেশক আছে কিনা; scroll-এ App Bar-এর আচরণ আগের মতো কিনা।",
+          "ids": [
+            "DR-020",
+            "OU-012",
+            "AH-088"
+          ]
+        },
+        {
+          "text": "notification ট্যাপের পর back গুনে দেখা, তিন অবস্থায় আলাদা করে: অ্যাপ সামনে খোলা (একই পেজ ও অন্য পেজ), background, kill করা। একবার back-এ আগের জায়গায় ফেরা উচিত।",
+          "ids": [
+            "AH-048",
+            "AH-049"
+          ]
+        },
+        {
+          "text": "permission gate পেরিয়ে বা notification থেকে ঢোকার মুহূর্তটা রেকর্ড করা: মাঝখানে Home দেখা যায় কিনা।",
+          "ids": [
+            "AH-040",
+            "AH-165"
+          ]
+        },
+        {
+          "text": "summary/result/random list থেকে খোলা item-এ মূল জায়গায় (বই, অধ্যায়) যাওয়ার অপশন আছে কিনা; লম্বা calendar/list-এ শুরুতে ফেরার shortcut।",
+          "ids": [
+            "AH-189",
+            "AH-207",
+            "AH-046"
+          ]
+        },
+        {
+          "text": "onboarding-এর প্রতিটা ধাপে system back চাপা: crash বা হঠাৎ বন্ধ হয় কিনা।",
+          "ids": [
+            "AH-074"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "notification tap শুধু চলমান অ্যাপের listener-এ; launch details (`getNotificationAppLaunchDetails`/`getInitialMessage`) দিয়ে initial route ঠিক করা হয় না",
+          "grep": "getNotificationAppLaunchDetails|getInitialMessage|onDidReceiveNotificationResponse",
+          "why": "cold start-এ আগে home দেখায়",
+          "ids": [
+            "QM-042",
+            "AH-040",
+            "AH-048",
+            "AH-049"
+          ]
+        },
+        {
+          "smell": "`onTap` থেকে সরাসরি push, debounce/guard নেই",
+          "grep": "onTap:|onPressed:",
+          "why": "একাধিক ট্যাপে duplicate পেজ",
+          "ids": [
+            "DR-034"
+          ]
+        },
+        {
+          "smell": "double-back logic-এ `DateTime` পার্থক্যের সময়সীমা Toast-এর duration-এর চেয়ে বেশি",
+          "grep": "PopScope|WillPopScope|lastBackPress",
+          "why": "Toast চলে যাওয়ার পরও exit",
+          "ids": [
+            "QM-046"
+          ]
+        },
+        {
+          "smell": "কোনো route-এ আলাদা `PageRouteBuilder`/transition, বাকিগুলোর থেকে ভিন্ন",
+          "grep": "PageRouteBuilder|CustomTransitionPage|transitionsBuilder",
+          "why": "transition অসঙ্গত",
+          "ids": [
+            "QM-057",
+            "AH-047",
+            "AH-191"
+          ]
+        },
+        {
+          "smell": "ভিন্ন উচ্চতার item-এ আনুমানিক offset দিয়ে scroll-to-index/custom scroller",
+          "grep": "jumpTo\\(|animateTo\\(|scrollTo\\(|ItemScrollController",
+          "why": "scroller লাফায়, ভুল জায়গায় থামে",
+          "ids": [
+            "QM-043",
+            "QM-062",
+            "AH-054"
+          ]
+        },
+        {
+          "smell": "লম্বা `ListView` `Scrollbar` ছাড়া",
+          "grep": "ListView\\.builder\\(",
+          "why": "নিচে আরও আছে বোঝা যায় না",
+          "ids": [
+            "DR-020"
+          ]
+        },
+        {
+          "smell": "`SliverAppBar`-এর বদলে স্থির `AppBar`, বা `floating`/`snap` বাদ পড়া",
+          "grep": "SliverAppBar\\(|appBar:",
+          "why": "scroll-এ App Bar hide হয় না",
+          "ids": [
+            "OU-012"
+          ]
+        },
+        {
+          "smell": "notification tap দুই জায়গা থেকে handle হয় (stream listener + launch details, বা listener দুবার register), একবার-ই-চলবে guard নেই",
+          "grep": "onDidReceiveNotificationResponse|getNotificationAppLaunchDetails|selectNotificationStream|onMessageOpenedApp",
+          "why": "একই পেজ দুবার push হয়",
+          "ids": [
+            "AH-048",
+            "AH-049"
+          ]
+        },
+        {
+          "smell": "permission পাওয়ার পর `pop()` করে তারপর আবার `push` (`pushReplacement` নয়)",
+          "grep": "pop\\(\\);?\\s*\\n?.*push|pushReplacement",
+          "why": "মাঝখানে Home ঝলক দেয়",
+          "ids": [
+            "AH-165"
+          ]
+        }
+      ],
+      "examples": [
+        "AH-048",
+        "DR-034",
+        "QM-046"
+      ]
+    },
+    {
+      "key": "notif",
+      "name": "Notification / Reminder / Widget",
+      "design_estimate": 6,
+      "summary": "reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync।",
+      "keywords": [
+        "notification",
+        "নোটিফিকেশন",
+        "reminder",
+        "রিমাইন্ডার",
+        "widget",
+        "উইজেট"
+      ],
+      "patterns": [
+        {
+          "text": "reminder সেভ হয় না, বারবার generic \"An error occurred\"।",
+          "ids": [
+            "AH-002"
+          ]
+        },
+        {
+          "text": "সময় সেট করা থাকলেও নির্ধারিত সময়ে notification আসে না।",
+          "ids": [
+            "AH-003",
+            "AH-222"
+          ]
+        },
+        {
+          "text": "permission দেওয়া থাকা সত্ত্বেও \"permission নেই\" banner; banner-এর Settings বাটন কাজ করে না।",
+          "ids": [
+            "AH-004"
+          ]
+        },
+        {
+          "text": "notification tray-তে অ্যাপ icon ভুল রঙে।",
+          "ids": [
+            "DR-013"
+          ]
+        },
+        {
+          "text": "home screen widget পুরনো ডিজাইনে; অ্যাপে setting বদলালে widget আপডেট হয় না।",
+          "ids": [
+            "OU-026",
+            "OU-027"
+          ]
+        },
+        {
+          "text": "widget বসানোর পর preview-এর মতো দেখায় না (background artwork নেই, নিচে বাড়তি label); \"Add to home screen\" বাটন সরাসরি যোগ না করে শুধু নির্দেশনা দেখায়।",
+          "ids": [
+            "AH-204",
+            "AH-205",
+            "AH-206"
+          ]
+        },
+        {
+          "text": "নির্দিষ্ট ডিভাইসে (Oppo F19s) এক ধরনের reminder আসে না, অথচ একই ডিভাইসে daily notification আসে।",
+          "ids": [
+            "AH-222"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "reminder bottom sheet থেকে সময় বেছে চালু করা: সেভ হয় কিনা, error toast আসে কিনা।",
+          "ids": [
+            "AH-002"
+          ]
+        },
+        {
+          "text": "২-৩ মিনিট পরের সময় সেট করে অপেক্ষা (অ্যাপ background ও kill দুই অবস্থায়)।",
+          "ids": [
+            "AH-003",
+            "AH-222"
+          ]
+        },
+        {
+          "text": "permission allow আর deny দুই অবস্থায় reminder পেজের banner; banner-এর Settings বাটন system settings খোলে কিনা।",
+          "ids": [
+            "AH-004"
+          ]
+        },
+        {
+          "text": "notification tray-তে icon-এর রঙ ও আকৃতি।",
+          "ids": [
+            "DR-013"
+          ]
+        },
+        {
+          "text": "অ্যাপে মান বদলে (হিজরি তারিখ adjust) সাথে সাথে home widget মিলিয়ে দেখা; widget-এর ডিজাইন অ্যাপের বর্তমান ডিজাইনের সাথে মেলে কিনা।",
+          "ids": [
+            "OU-026",
+            "OU-027"
+          ]
+        },
+        {
+          "text": "প্রতিটা home widget picker-এর preview দেখে বসানো, তারপর দুটো পাশাপাশি মেলানো: background, লেখা, label; অ্যাপের ভেতরের \"Add to home screen\" বাটন কী করে।",
+          "ids": [
+            "AH-204",
+            "AH-205",
+            "AH-206"
+          ]
+        },
+        {
+          "text": "নতুন ধরনের reminder অন্তত একটা Oppo/Vivo/Xiaomi ডিভাইসে পরীক্ষা, পুরোনো (daily) notification-এর পাশাপাশি।",
+          "ids": [
+            "AH-222"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "reminder সেভের চারপাশে চওড়া `catch (e)` যা শুধু generic toast দেখায়, কারণ log/আলাদা করে না",
+          "grep": "An error occurred|somethingWentWrong|catch \\(e\\)",
+          "why": "সেভ ব্যর্থ, কারণ অজানা",
+          "ids": [
+            "AH-002"
+          ]
+        },
+        {
+          "smell": "`zonedSchedule`-এ timezone init, exact alarm permission (Android 12+), বা `matchDateTimeComponents` নেই",
+          "grep": "zonedSchedule|SCHEDULE_EXACT_ALARM|tz\\.initializeTimeZones",
+          "why": "নির্ধারিত সময়ে notification আসে না",
+          "ids": [
+            "AH-003"
+          ]
+        },
+        {
+          "smell": "permission অবস্থা একবার পড়ে cache করা, resume-এ আবার চেক হয় না; ভুল permission API",
+          "grep": "Permission\\.notification|areNotificationsEnabled|requestPermission",
+          "why": "allow থাকা সত্ত্বেও banner",
+          "ids": [
+            "AH-004"
+          ]
+        },
+        {
+          "smell": "Settings বাটনের handler ফাঁকা বা `openAppSettings()` ডাকা হয়নি",
+          "grep": "openAppSettings|AppSettings\\.open",
+          "why": "বাটন কিছু করে না",
+          "ids": [
+            "AH-004"
+          ]
+        },
+        {
+          "smell": "Android small icon রঙিন/অ-monochrome drawable, বা notification `color` ভুল",
+          "grep": "AndroidNotificationDetails|AndroidInitializationSettings",
+          "why": "tray-তে icon নীল দেখায়",
+          "ids": [
+            "DR-013"
+          ]
+        },
+        {
+          "smell": "widget-এ দেখানো মান বদলানোর কোডে `HomeWidget.saveWidgetData`/`updateWidget` ডাক নেই",
+          "grep": "HomeWidget\\.|updateWidget",
+          "why": "widget পুরনো মান দেখায়",
+          "ids": [
+            "OU-027"
+          ]
+        },
+        {
+          "smell": "widget-এর background ছবি শুধু preview layout/`previewImage`-এ, আসল widget layout-এ asset লোড হয় না",
+          "grep": "previewImage|previewLayout|initialLayout|setImageViewBitmap",
+          "why": "বসানোর পর widget-এর background ফাঁকা",
+          "ids": [
+            "AH-204"
+          ]
+        },
+        {
+          "smell": "নতুন reminder আলাদা channel/আলাদা scheduling পথে (exact alarm নয়), পুরোনো notification-এর পথ থেকে ভিন্ন",
+          "grep": "AndroidNotificationChannel|AndroidScheduleMode|zonedSchedule",
+          "why": "OEM battery policy-তে এক ধরনের notification আসে, আরেকটা আসে না",
+          "ids": [
+            "AH-222"
+          ]
+        }
+      ],
+      "examples": [
+        "AH-004",
+        "AH-003",
+        "OU-027"
+      ]
+    },
+    {
+      "key": "state",
+      "name": "State / Logic / Interaction",
+      "design_estimate": null,
+      "is_new": true,
+      "summary": "নতুন ক্যাটাগরি। ভুল default, জোড়া লাগা state, ভুল ডেটা কপি, আগেভাগে success, validation নেই, release-এ ফাঁকা স্ক্রিন।",
+      "keywords": [
+        "state",
+        "default",
+        "ডিফল্ট",
+        "dismiss",
+        "copy",
+        "কপি",
+        "toggle",
+        "select",
+        "limit",
+        "unresponsive",
+        "blank"
+      ],
+      "patterns": [
+        {
+          "text": "দুটো আলাদা UI state একে অপরকে প্রভাবিত করে (See More আর Tap to expand)।",
+          "ids": [
+            "QM-035"
+          ]
+        },
+        {
+          "text": "feature-এর default অবস্থা ভুল: প্রথমে কাজ করে না, setting একবার toggle করলে করে; বা অকারণে চালু থাকে।",
+          "ids": [
+            "OU-013",
+            "DR-011",
+            "AH-072"
+          ]
+        },
+        {
+          "text": "ভুল item-এর ডেটা: কপি করলে অন্য দোয়ার টেক্সট; ভাষা সিলেক্ট হয় না বা ভুল কনটেন্ট দেখায়।",
+          "ids": [
+            "DR-025",
+            "OU-016"
+          ]
+        },
+        {
+          "text": "কাজ শেষ হওয়ার আগেই success Toast।",
+          "ids": [
+            "DR-024"
+          ]
+        },
+        {
+          "text": "dismiss/close সাথে সাথে কাজ করে না, পেজ ঘুরে এলে তবে অদৃশ্য।",
+          "ids": [
+            "QM-010",
+            "QM-027"
+          ]
+        },
+        {
+          "text": "input validation নেই (নামের character limit)।",
+          "ids": [
+            "QM-059"
+          ]
+        },
+        {
+          "text": "একই কাজের দুটো control দুটোই navigate করায়; একসাথে দুটো popup।",
+          "ids": [
+            "DR-001",
+            "OU-002"
+          ]
+        },
+        {
+          "text": "online থাকা সত্ত্বেও কনটেন্ট লোড হয় না, empty state দেখায়; release mode-এ স্ক্রিন পুরো ফাঁকা।",
+          "ids": [
+            "DR-002",
+            "OU-018",
+            "AH-015",
+            "AH-029",
+            "AH-087",
+            "AH-203"
+          ]
+        },
+        {
+          "text": "Select All সব কিছু সিলেক্ট করে না, বিভ্রান্তিকর।",
+          "ids": [
+            "QM-015"
+          ]
+        },
+        {
+          "text": "জটিল layout-এ (Word by Word) টেক্সট সিলেক্ট/কপি এলোমেলো।",
+          "ids": [
+            "DR-023"
+          ]
+        },
+        {
+          "text": "কাজ সফল হলে কোনো feedback নেই: bookmark icon-এ ট্যাপ, note যোগ (card-এ indicator নেই), plan Pause/Continue, sign-in সফল।",
+          "ids": [
+            "AH-096",
+            "AH-113",
+            "AH-114",
+            "AH-212"
+          ]
+        },
+        {
+          "text": "bottom sheet/prompt বন্ধ করা যায় না: বাইরে ট্যাপে sheet যায় না, sign-in sheet বাতিল করার উপায় নেই।",
+          "ids": [
+            "AH-116",
+            "AH-117"
+          ]
+        },
+        {
+          "text": "ব্যতিক্রমী item বা চরম মানে ভাঙে: \"ভূমিকা\" অধ্যায়ে quiz বাটন নেই, 8/2607-এ progress 0%, হাতে বাছা দেশে আজকের নামাজে tick দেওয়া যায় না।",
+          "ids": [
+            "AH-163",
+            "AH-242",
+            "AH-110"
+          ]
+        },
+        {
+          "text": "update বা নতুন build-এর পর আচরণ বদল: list-এর ক্রম পাল্টে যায়, নতুন feature-এর tutorial আসে না।",
+          "ids": [
+            "AH-241",
+            "AH-247"
+          ]
+        },
+        {
+          "text": "একই বাটনে বারবার ট্যাপে Toast জমে একের পর এক আসতে থাকে।",
+          "ids": [
+            "AH-217"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "একই পেজে দুটো expand/collapse control থাকলে একটা চালিয়ে অন্যটার অবস্থা দেখা।",
+          "ids": [
+            "QM-035"
+          ]
+        },
+        {
+          "text": "fresh install বা অ্যাপ restart-এর পর feature-এর default: setting-এ যা দেখায় আচরণ তাই কিনা।",
+          "ids": [
+            "OU-013",
+            "DR-011"
+          ]
+        },
+        {
+          "text": "লিস্টের মাঝের/শেষের card থেকে copy (শুধু আরবি, শুধু অনুবাদ, সম্পূর্ণ) করে paste মিলিয়ে দেখা, একাধিক ভাষায়।",
+          "ids": [
+            "DR-025"
+          ]
+        },
+        {
+          "text": "option list-এর প্রতিটা ভাষা সিলেক্ট করে দেখা: সিলেক্ট হয় কিনা, সঠিক কনটেন্ট আসে কিনা, ক্রম alphabetical কিনা।",
+          "ids": [
+            "OU-016"
+          ]
+        },
+        {
+          "text": "Share চেপে share sheet বাতিল করা: success Toast আসা উচিত নয়।",
+          "ids": [
+            "DR-024"
+          ]
+        },
+        {
+          "text": "banner/notice-এর X একবার চাপা: সাথে সাথে যায় কিনা।",
+          "ids": [
+            "QM-010",
+            "QM-027"
+          ]
+        },
+        {
+          "text": "নামের ঘরে খুব লম্বা টেক্সট দেওয়া: limit আছে কিনা।",
+          "ids": [
+            "QM-059"
+          ]
+        },
+        {
+          "text": "permission/onboarding sheet-এ toggle আর Continue আলাদা করে চাপা: কোনটা কী করে।",
+          "ids": [
+            "DR-001"
+          ]
+        },
+        {
+          "text": "fresh install-এ কনটেন্ট ছাড়া settings/পেজ খোলা: একসাথে একাধিক dialog আসে কিনা, কোন কনটেন্ট নেই তা বলে কিনা।",
+          "ids": [
+            "OU-002"
+          ]
+        },
+        {
+          "text": "release build-এ form/API-নির্ভর স্ক্রিন (Report Issue) খোলা; daily content online-এ লোড হয় কিনা, force close-এর পরও।",
+          "ids": [
+            "OU-018",
+            "DR-002",
+            "AH-029",
+            "AH-087"
+          ]
+        },
+        {
+          "text": "Select All চেপে দেখা সত্যিই সব অংশ সিলেক্ট হয় কিনা।",
+          "ids": [
+            "QM-015"
+          ]
+        },
+        {
+          "text": "Word by Word চালু রেখে long-press করে সিলেক্ট ও কপি, তারপর paste-এর ফরম্যাট।",
+          "ids": [
+            "DR-023"
+          ]
+        },
+        {
+          "text": "প্রতিটা action-এর (bookmark, pin, note save, pause/continue, sign-in) পর ইউজার কীভাবে জানল কাজ হয়েছে: icon বদল, indicator, নাকি Toast? কিছুই না থাকলে বাগ।",
+          "ids": [
+            "AH-096",
+            "AH-113",
+            "AH-114",
+            "AH-212"
+          ]
+        },
+        {
+          "text": "প্রতিটা bottom sheet আর OS prompt: বাইরে ট্যাপ, নিচে টানা আর back দিয়ে বন্ধ হয় কিনা; save-এর পর আগের sheet ফিরে আসে নাকি বন্ধ হয়, দুই জায়গায় একই আচরণ কিনা।",
+          "ids": [
+            "AH-116",
+            "AH-117",
+            "AH-118"
+          ]
+        },
+        {
+          "text": "list-এর প্রথম/ব্যতিক্রমী item (\"ভূমিকা\", ০ নম্বর অধ্যায়) আর খুব ছোট অনুপাত (৮/২৬০৭) দিয়ে একই feature চালানো; location হাতে বদলে আজকের তারিখে action।",
+          "ids": [
+            "AH-163",
+            "AH-242",
+            "AH-110"
+          ]
+        },
+        {
+          "text": "একই বাটনে ১০ বার দ্রুত ট্যাপ করে Toast গোনা (একটাই আসা উচিত)।",
+          "ids": [
+            "AH-217"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "একাধিক expandable-এর জন্য একটাই bool/shared state",
+          "grep": "isExpanded|_expanded",
+          "why": "state একে অপরকে প্রভাবিত করে",
+          "ids": [
+            "QM-035"
+          ]
+        },
+        {
+          "smell": "preference-এর default UI-তে একরকম আর লজিকে আরেকরকম (`?? true` বনাম `?? false`); প্রথম load-এ state initialise হয় না",
+          "grep": "\\?\\? (true|false)",
+          "why": "toggle না করা পর্যন্ত feature কাজ করে না / ভুল default",
+          "ids": [
+            "OU-013",
+            "DR-011"
+          ]
+        },
+        {
+          "smell": "action menu/callback-এ ভুল item থেকে ডেটা নেওয়া: ভুল index, shared \"selected item\", filtered list বনাম মূল list, বা cache করা widget-এর পুরনো closure",
+          "grep": "Clipboard\\.setData|selectedDua|currentIndex",
+          "why": "অন্য item-এর টেক্সট কপি হয়",
+          "ids": [
+            "DR-025"
+          ]
+        },
+        {
+          "smell": "কাজের ফল না দেখে success feedback: `Share.share(...)`-এর পরপরই toast (`ShareResult.status` না দেখে), অথবা exception গিলে ফেলা wrapper-এর (`doVoid`, `runCatching`, ফাঁকা `catch`) পরে শর্তহীন success toast",
+          "grep": "Share\\.share|SharePlus|shareXFiles|Clipboard\\.setData|catch \\(_\\)",
+          "why": "কাজ হওয়ার আগেই বা ব্যর্থ হলেও success দেখায়",
+          "ids": [
+            "DR-024"
+          ]
+        },
+        {
+          "smell": "dismiss handler শুধু prefs-এ লেখে, UI state (`setState`/notifier) আপডেট করে না",
+          "grep": "onClose|onDismiss|setBool\\(",
+          "why": "X চাপলে সাথে সাথে যায় না",
+          "ids": [
+            "QM-010",
+            "QM-027"
+          ]
+        },
+        {
+          "smell": "নামের `TextField`-এ `maxLength`/`inputFormatters` নেই",
+          "grep": "TextField\\(|TextFormField\\(",
+          "why": "সীমাহীন নাম, পরে overflow",
+          "ids": [
+            "QM-059",
+            "QM-060"
+          ]
+        },
+        {
+          "smell": "একই dialog একাধিক listener/জায়গা থেকে দেখানো, \"already showing\" guard নেই",
+          "grep": "showDialog\\(",
+          "why": "একসাথে দুটো popup",
+          "ids": [
+            "OU-002"
+          ]
+        },
+        {
+          "smell": "toggle-এর `onChanged` আর Continue-এর `onPressed` দুটোতেই navigation",
+          "grep": "onChanged:.*(push|go\\(|next)",
+          "why": "অযৌক্তিক দ্বৈত navigation",
+          "ids": [
+            "DR-001"
+          ]
+        },
+        {
+          "smell": "শুধু debug-এ চলে এমন নির্ভরতা: release manifest-এ INTERNET permission, obfuscation/ProGuard rule, build-এ uncaught exception (release-এ ধূসর স্ক্রিন)",
+          "grep": "kDebugMode|kReleaseMode",
+          "why": "release mode-এ স্ক্রিন ফাঁকা",
+          "ids": [
+            "OU-018"
+          ]
+        },
+        {
+          "smell": "পুরো পেজ `SelectionArea`/`SelectableText`-এ মোড়া অথচ ভেতরে word-by-word Wrap/Column",
+          "grep": "SelectionArea|SelectableText",
+          "why": "সিলেক্ট/কপি এলোমেলো",
+          "ids": [
+            "DR-023"
+          ]
+        },
+        {
+          "smell": "share_plus-এর share কলে `sharePositionOrigin` নেই, আর `pubspec.lock`-এ share_plus 13.3.0-এর নিচে (বিশেষ করে shared helper-এ, যেমন `shareText`)",
+          "grep": "ShareParams\\(|Share\\.share(Files|XFiles)?\\(",
+          "why": "পুরোনো share_plus-এ iPad-এ popover-এর origin না দিলে share নীরবে ব্যর্থ হয় বা exception দেয়; 13.3.0 থেকে plugin নিজে স্ক্রিনের মাঝখানে খোলে, তখন এটা বাগ নয় (বড়জোর popover-এর অবস্থান নিয়ে UI মন্তব্য)। ভার্সন না দেখে বাগ বলবেন না",
+          "ids": [],
+          "source": "eval-round-2, সংশোধিত round-4"
+        },
+        {
+          "smell": "list index দিয়ে item চেনা (দুটো list-এর index মিলবে ধরে নেওয়া)",
+          "grep": "",
+          "why": "ভুল item delete/copy হয়",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "success মেসেজ await-এর আগে বা ফল না দেখে দেখানো",
+          "grep": "",
+          "why": "",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "error গিলে `[]`/null ফেরানো বা খালি catch",
+          "grep": "",
+          "why": "ইউজার খালি স্ক্রিন দেখে, কারণ জানে না",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "`copyWith`-এ nullable field clear করা যায় না",
+          "grep": "",
+          "why": "পুরোনো error/announcement state থেকে যায়, Retry-এর পরও error",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "পড়ার সময় `DateTime.now()` বসানো (createdAt)",
+          "grep": "",
+          "why": "sort ভুল হয়",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "setting-এর handler খালি বা শুধু state বদলায়, save/apply করে না",
+          "grep": "",
+          "why": "",
+          "ids": [],
+          "source": "team-audit"
+        },
+        {
+          "smell": "`isDismissible: false`/`enableDrag: false`/`barrierDismissible: false`, বা sheet-এর উপরে পুরো স্ক্রিন জোড়া tap-গ্রাসী widget",
+          "grep": "isDismissible:\\s*false|enableDrag:\\s*false|barrierDismissible:\\s*false",
+          "why": "sheet বাইরে ট্যাপে বন্ধ হয় না",
+          "ids": [
+            "AH-117"
+          ]
+        },
+        {
+          "smell": "Toast দেখানোর আগে আগেরটা cancel করা হয় না, বাটনে debounce/throttle নেই",
+          "grep": "showToast\\(|Fluttertoast\\.showToast|ScaffoldMessenger",
+          "why": "spam ট্যাপে Toast queue-তে জমে",
+          "ids": [
+            "AH-217"
+          ]
+        },
+        {
+          "smell": "শতাংশ `~/` বা `.toInt()`/`.round()` দিয়ে পূর্ণসংখ্যায়, ছোট অনুপাতের জন্য দশমিক বা \"<1%\" নেই",
+          "grep": "\\*\\s*100\\)?\\s*(~/|\\.toInt\\(\\)|\\.round\\(\\)|\\.floor\\(\\))",
+          "why": "কাজ এগোলেও progress 0% দেখায়",
+          "ids": [
+            "AH-242"
+          ]
+        }
+      ],
+      "examples": [
+        "DR-025",
+        "DR-024",
+        "OU-013"
+      ]
+    },
+    {
+      "key": "content",
+      "name": "Content / Copy / Product UX",
+      "design_estimate": null,
+      "is_new": true,
+      "summary": "নতুন ক্যাটাগরি। ডেটার বানান ভুল, লেখার যতিচিহ্ন, অতিরিক্ত লম্বা label, নামের অসঙ্গতি, অপ্রয়োজনীয় বা অনুপস্থিত উপাদান। কোডের বাগ নয়, টেস্টারের চোখে ধরা পড়া বিষয়।",
+      "keywords": [
+        "spelling",
+        "বানান",
+        "label",
+        "naming",
+        "duplicate",
+        "ডুপ্লিকেট",
+        "placement",
+        "missing",
+        "রিমুভ"
+      ],
+      "patterns": [
+        {
+          "text": "ডেটাবেজের কনটেন্টে বানান/শব্দ ভুল।",
+          "ids": [
+            "QM-024",
+            "AH-032",
+            "AH-125",
+            "AH-243"
+          ]
+        },
+        {
+          "text": "লেখার যতিচিহ্ন/spacing: Toast-এর শেষে বাড়তি ডট, ড্যাশ আর উৎসের মাঝে space নেই।",
+          "ids": [
+            "QM-007",
+            "OU-003",
+            "AH-168",
+            "AH-194",
+            "AH-216"
+          ]
+        },
+        {
+          "text": "label অকারণে লম্বা।",
+          "ids": [
+            "DR-004",
+            "DR-017",
+            "AH-080",
+            "AH-134"
+          ]
+        },
+        {
+          "text": "একই ফিচারের নাম দুই জায়গায় দুই রকম, ফিচার duplicate।",
+          "ids": [
+            "QM-018"
+          ]
+        },
+        {
+          "text": "অপ্রয়োজনীয় উপাদান: footer টেক্সট, সাধারণ ফিচারে tutorial overlay।",
+          "ids": [
+            "QM-071",
+            "OU-008",
+            "AH-059",
+            "AH-107",
+            "AH-127",
+            "AH-214"
+          ]
+        },
+        {
+          "text": "ফাঁকা জায়গা বা ফিচারের ভুল অবস্থান; টেস্টিং-এর জন্য developer options নেই।",
+          "ids": [
+            "QM-005",
+            "DR-028",
+            "QM-061"
+          ]
+        },
+        {
+          "text": "সাজেশন বা filter-এর option কাজে লাগে না: popular search-এর keyword-এ কোনো ফল নেই, grade filter-এ এমন option যা ওই বইতে নেই বা grade-ই নয়, সাজেশনের নম্বর অল্প বইতে আছে।",
+          "ids": [
+            "AH-006",
+            "AH-112",
+            "AH-058",
+            "AH-210",
+            "AH-013",
+            "AH-225"
+          ]
+        },
+        {
+          "text": "copy শ্রুতিকটু বা বিভ্রান্তিকর: \"নামালে\", \"কালেকশন অ্যাড করুন\", \"আগের/পরের\", notification-এর \"Today is your sadaqa day\", \"Bookmark / Pin\"।",
+          "ids": [
+            "AH-103",
+            "AH-104",
+            "AH-139",
+            "AH-174",
+            "AH-221",
+            "AH-224"
+          ]
+        },
+        {
+          "text": "একই তথ্য দুবার: badge-এও নম্বর title-এর শুরুতেও নম্বর, share card-এ অ্যাপের নাম দুবার, counter-এর নিচে আবার একই কথা।",
+          "ids": [
+            "AH-017",
+            "AH-064",
+            "AH-214"
+          ]
+        },
+        {
+          "text": "input-এর hint-এ \"উদাহরণ:\" বা \"যেমন,\" prefix।",
+          "ids": [
+            "AH-145",
+            "AH-148",
+            "AH-151"
+          ]
+        },
+        {
+          "text": "ডেটাবেজ থেকে আসা লম্বা লেখার formatting পেজভেদে অসঙ্গত: section title bold নয়, কোথাও title নেই, কোথাও বাড়তি gap; নামের প্রথম অক্ষর ছোট হাতের।",
+          "ids": [
+            "AH-034",
+            "AH-035",
+            "AH-197",
+            "AH-032"
+          ]
+        },
+        {
+          "text": "নতুন বা জটিল feature-এ প্রথমবারের নির্দেশনা নেই; দরকারি তথ্য (বইভিত্তিক পড়ার সংখ্যা) দেখায় না।",
+          "ids": [
+            "AH-070",
+            "AH-071",
+            "AH-095",
+            "AH-121"
+          ]
+        },
+        {
+          "text": "যে ভাষা বা অবস্থায় প্রযোজ্য নয় সেখানেও option থাকে: আরবি ভাষায় Word by Word, এক বই বেছে \"বই অনুযায়ী\" sort।",
+          "ids": [
+            "AH-014",
+            "AH-059"
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "text": "পরিচিত কনটেন্ট (সূরার প্রথম আয়াত, হরফে মুকাত্তাআত) অনুবাদ/উচ্চারণ পড়ে মিলিয়ে দেখা।",
+          "ids": [
+            "QM-024"
+          ]
+        },
+        {
+          "text": "প্রতিটা Toast/quote-এর শেষের যতিচিহ্ন আর ড্যাশের চারপাশের space।",
+          "ids": [
+            "QM-007",
+            "OU-003",
+            "AH-168",
+            "AH-194",
+            "AH-216"
+          ]
+        },
+        {
+          "text": "chip/button label ছোট করা যায় কিনা (\"Dhaka, Bangladesh\" → \"Dhaka\")।",
+          "ids": [
+            "DR-004",
+            "DR-017",
+            "AH-080",
+            "AH-134"
+          ]
+        },
+        {
+          "text": "home grid আর drawer-এ একই ফিচারের নাম এক কিনা, duplicate আছে কিনা।",
+          "ids": [
+            "QM-018"
+          ]
+        },
+        {
+          "text": "home grid-এ ফাঁকা slot; tutorial/intro শুধু দরকারি জায়গায় আর প্রথম পেজে কিনা।",
+          "ids": [
+            "QM-005",
+            "OU-008"
+          ]
+        },
+        {
+          "text": "লিস্টের শেষে অপ্রয়োজনীয় footer টেক্সট; গুরুত্বপূর্ণ ফিচারে (Download Manager) সহজে পৌঁছানো যায় কিনা।",
+          "ids": [
+            "QM-071",
+            "DR-028"
+          ]
+        },
+        {
+          "text": "Popular Search আর suggestion-এর প্রতিটা chip ট্যাপ করা: ফল আসে কিনা। প্রতিটা ভাষায় আলাদা করে।",
+          "ids": [
+            "AH-006",
+            "AH-112",
+            "AH-225"
+          ]
+        },
+        {
+          "text": "এক বই বেছে search করে filter/sort sheet খোলা: প্রতিটা option ওই বইয়ের জন্য অর্থপূর্ণ কিনা; grade list-এ grade নয় এমন item আছে কিনা।",
+          "ids": [
+            "AH-058",
+            "AH-059",
+            "AH-210",
+            "AH-013"
+          ]
+        },
+        {
+          "text": "প্রতিটা নতুন string জোরে পড়া: কথ্য/আঞ্চলিক শব্দ, বিভ্রান্তিকর label, অল্প লেখা দুই লাইনে ভাঙে কিনা; notification-এর title/body সহ।",
+          "ids": [
+            "AH-103",
+            "AH-104",
+            "AH-139",
+            "AH-221"
+          ]
+        },
+        {
+          "text": "প্রতিটা TextField-এর hint পড়া: \"উদাহরণ:\", \"যেমন,\" ধরনের prefix থাকা উচিত নয়।",
+          "ids": [
+            "AH-145",
+            "AH-148",
+            "AH-151"
+          ]
+        },
+        {
+          "text": "লেখক/প্রকাশক detail পেজ ৩-৪টা পাশাপাশি খুলে formatting মেলানো; বিষয়ের নামের capitalisation।",
+          "ids": [
+            "AH-034",
+            "AH-035",
+            "AH-197",
+            "AH-032"
+          ]
+        },
+        {
+          "text": "একই নম্বর বা নাম একই card-এ দুবার আছে কিনা (badge + title, logo + tagline, counter + subtitle)।",
+          "ids": [
+            "AH-017",
+            "AH-064",
+            "AH-214"
+          ]
+        },
+        {
+          "text": "ইংরেজিতে বইয়ের নামের বানান আর বহুবচন (\"2 Hadit\", \"Abi Dawud\") সব জায়গায় এক কিনা।",
+          "ids": [
+            "AH-125",
+            "AH-243"
+          ]
+        }
+      ],
+      "smells": [
+        {
+          "smell": "arb-এর Toast string-এর শেষে ডট, অথচ অন্য Toast-এ নেই",
+          "grep": "\\.\"\\s*,?$",
+          "why": "Toast-এ অসঙ্গত যতিচিহ্ন",
+          "ids": [
+            "QM-007",
+            "AH-194",
+            "AH-216"
+          ]
+        },
+        {
+          "smell": "string জোড়া লাগিয়ে reference বানানো (`'-$source'`) space ছাড়া",
+          "grep": "'-\\$|\"-\\$",
+          "why": "ড্যাশ আর উৎস লেগে থাকে",
+          "ids": [
+            "OU-003"
+          ]
+        },
+        {
+          "smell": "একই ফিচারের জন্য দুটো আলাদা l10n key (grid বনাম drawer)",
+          "grep": "",
+          "why": "নাম অসঙ্গত",
+          "ids": [
+            "QM-018"
+          ]
+        },
+        {
+          "smell": "popular search/suggestion-এর keyword বা grade list code-এ hardcode করা, ডেটাবেজ থেকে যাচাই ছাড়া",
+          "grep": "(popular|suggest|trending)\\w*\\s*[=:]\\s*(const\\s*)?\\[|grades?\\s*=\\s*(const\\s*)?\\[",
+          "why": "সাজেশনে ফল আসে না, filter-এ অপ্রাসঙ্গিক option",
+          "ids": [
+            "AH-006",
+            "AH-112",
+            "AH-058",
+            "AH-210"
+          ]
+        },
+        {
+          "smell": "arb-এর hint string-এ \"উদাহরণ\"/\"যেমন\"/\"e.g.\" prefix",
+          "grep": "উদাহরণ:|যেমন,|e\\.g\\.",
+          "why": "hint-এ বাড়তি prefix",
+          "ids": [
+            "AH-145",
+            "AH-148",
+            "AH-151"
+          ]
+        },
+        {
+          "smell": "plural হাতে বানানো (`'$count Hadith'` + `s`, বা substring), arb-এর `plural` নয়",
+          "grep": "\\{count,\\s*plural|\\$count\\s+[A-Z]|\\$\\{?\\w*[cC]ount\\}?\\s",
+          "why": "\"2 Hadit\" ধরনের ভুল",
+          "ids": [
+            "AH-125"
+          ]
+        }
+      ],
+      "examples": [
+        "QM-024",
+        "AH-112",
+        "OU-008"
+      ]
+    }
+  ],
+  "assignments": {
+    "typography": [
+      "QM-055",
+      "QM-056",
+      "QM-070",
+      "QM-072..QM-125",
+      "OU-001",
+      "OU-004",
+      "OU-005",
+      "OU-014",
+      "OU-020",
+      "OU-022",
+      "AH-012",
+      "AH-016",
+      "AH-038",
+      "AH-052",
+      "AH-075",
+      "AH-076",
+      "AH-077",
+      "AH-078",
+      "AH-083",
+      "AH-135",
+      "AH-142",
+      "AH-143",
+      "AH-195",
+      "AH-200",
+      "AH-226",
+      "AH-227"
+    ],
+    "offline": [
+      "QM-003",
+      "QM-009",
+      "QM-019",
+      "QM-021",
+      "QM-022",
+      "QM-023",
+      "QM-025",
+      "QM-026",
+      "QM-028",
+      "QM-034",
+      "QM-047",
+      "QM-048",
+      "QM-049",
+      "QM-050",
+      "QM-051",
+      "QM-053",
+      "QM-054",
+      "DR-026",
+      "DR-033",
+      "DR-035",
+      "DR-037",
+      "AH-030",
+      "AH-065",
+      "AH-122",
+      "AH-162",
+      "AH-184",
+      "AH-245"
+    ],
+    "ui": [
+      "AH-005",
+      "QM-004",
+      "QM-006",
+      "QM-008",
+      "QM-011",
+      "QM-012",
+      "QM-013",
+      "QM-014",
+      "QM-016",
+      "QM-017",
+      "QM-020",
+      "QM-029",
+      "QM-036",
+      "QM-037",
+      "QM-039",
+      "QM-040",
+      "QM-041",
+      "QM-045",
+      "QM-052",
+      "QM-060",
+      "QM-063",
+      "QM-068",
+      "DR-003",
+      "DR-006",
+      "DR-007",
+      "DR-008",
+      "DR-009",
+      "DR-012",
+      "DR-014",
+      "DR-016",
+      "DR-021",
+      "DR-022",
+      "DR-029",
+      "DR-031",
+      "DR-036",
+      "OU-006",
+      "OU-015",
+      "OU-017",
+      "OU-024",
+      "OU-025",
+      "AH-018",
+      "AH-019",
+      "AH-024",
+      "AH-025",
+      "AH-027",
+      "AH-033",
+      "AH-041",
+      "AH-042",
+      "AH-043",
+      "AH-044",
+      "AH-045",
+      "AH-053",
+      "AH-055",
+      "AH-056",
+      "AH-060",
+      "AH-061",
+      "AH-062",
+      "AH-063",
+      "AH-066",
+      "AH-068",
+      "AH-069",
+      "AH-073",
+      "AH-079",
+      "AH-080",
+      "AH-082",
+      "AH-084",
+      "AH-086",
+      "AH-090",
+      "AH-091",
+      "AH-093",
+      "AH-094",
+      "AH-097",
+      "AH-098",
+      "AH-099",
+      "AH-100",
+      "AH-101",
+      "AH-102",
+      "AH-105",
+      "AH-109",
+      "AH-119",
+      "AH-128",
+      "AH-129",
+      "AH-130",
+      "AH-131",
+      "AH-132",
+      "AH-137",
+      "AH-138",
+      "AH-140",
+      "AH-141",
+      "AH-144",
+      "AH-146",
+      "AH-147",
+      "AH-150",
+      "AH-153",
+      "AH-154",
+      "AH-155",
+      "AH-156",
+      "AH-157",
+      "AH-158",
+      "AH-160",
+      "AH-161",
+      "AH-164",
+      "AH-166",
+      "AH-170",
+      "AH-173",
+      "AH-175",
+      "AH-176",
+      "AH-177",
+      "AH-178",
+      "AH-179",
+      "AH-180",
+      "AH-181",
+      "AH-182",
+      "AH-183",
+      "AH-186",
+      "AH-187",
+      "AH-192",
+      "AH-193",
+      "AH-196",
+      "AH-198",
+      "AH-199",
+      "AH-201",
+      "AH-202",
+      "AH-208",
+      "AH-209",
+      "AH-211",
+      "AH-218",
+      "AH-219",
+      "AH-223",
+      "AH-228",
+      "AH-229",
+      "AH-230",
+      "AH-231",
+      "AH-232",
+      "AH-233",
+      "AH-234",
+      "AH-235",
+      "AH-237",
+      "AH-238",
+      "AH-239",
+      "AH-244"
+    ],
+    "l10n": [
+      "QM-001",
+      "QM-002",
+      "QM-044",
+      "QM-064",
+      "QM-065",
+      "QM-066",
+      "QM-067",
+      "QM-069",
+      "OU-007",
+      "OU-019",
+      "OU-021",
+      "AH-007",
+      "AH-008",
+      "AH-009",
+      "AH-010",
+      "AH-011",
+      "AH-020",
+      "AH-021",
+      "AH-022",
+      "AH-023",
+      "AH-036",
+      "AH-037",
+      "AH-188"
+    ],
+    "media": [
+      "QM-030",
+      "QM-031",
+      "QM-032",
+      "QM-033",
+      "DR-005",
+      "DR-010",
+      "DR-018",
+      "DR-019",
+      "DR-030",
+      "DR-032",
+      "DR-038",
+      "OU-023",
+      "AH-092",
+      "AH-123"
+    ],
+    "loading": [
+      "AH-001",
+      "QM-038",
+      "DR-015",
+      "DR-027",
+      "OU-009",
+      "OU-010",
+      "OU-011",
+      "AH-028",
+      "AH-031",
+      "AH-039",
+      "AH-081",
+      "AH-085",
+      "AH-089",
+      "AH-106",
+      "AH-120",
+      "AH-124",
+      "AH-126",
+      "AH-136",
+      "AH-152",
+      "AH-159",
+      "AH-169",
+      "AH-185",
+      "AH-236",
+      "AH-240"
+    ],
+    "nav": [
+      "QM-042",
+      "QM-043",
+      "QM-046",
+      "QM-057",
+      "QM-058",
+      "QM-062",
+      "DR-020",
+      "DR-034",
+      "OU-012",
+      "AH-040",
+      "AH-046",
+      "AH-047",
+      "AH-048",
+      "AH-049",
+      "AH-054",
+      "AH-074",
+      "AH-088",
+      "AH-111",
+      "AH-133",
+      "AH-165",
+      "AH-189",
+      "AH-191",
+      "AH-207"
+    ],
+    "notif": [
+      "AH-002",
+      "AH-003",
+      "AH-004",
+      "DR-013",
+      "OU-026",
+      "OU-027",
+      "AH-050",
+      "AH-204",
+      "AH-205",
+      "AH-206",
+      "AH-220",
+      "AH-222"
+    ],
+    "state": [
+      "QM-010",
+      "QM-015",
+      "QM-027",
+      "QM-035",
+      "QM-059",
+      "DR-001",
+      "DR-002",
+      "DR-011",
+      "DR-023",
+      "DR-024",
+      "DR-025",
+      "OU-002",
+      "OU-013",
+      "OU-016",
+      "OU-018",
+      "AH-015",
+      "AH-026",
+      "AH-029",
+      "AH-051",
+      "AH-057",
+      "AH-067",
+      "AH-072",
+      "AH-087",
+      "AH-096",
+      "AH-110",
+      "AH-113",
+      "AH-114",
+      "AH-115",
+      "AH-116",
+      "AH-117",
+      "AH-118",
+      "AH-149",
+      "AH-163",
+      "AH-167",
+      "AH-171",
+      "AH-172",
+      "AH-203",
+      "AH-212",
+      "AH-215",
+      "AH-217",
+      "AH-241",
+      "AH-242",
+      "AH-246",
+      "AH-247"
+    ],
+    "content": [
+      "QM-005",
+      "QM-007",
+      "QM-018",
+      "QM-024",
+      "QM-061",
+      "QM-071",
+      "DR-004",
+      "DR-017",
+      "DR-028",
+      "OU-003",
+      "OU-008",
+      "AH-006",
+      "AH-013",
+      "AH-014",
+      "AH-017",
+      "AH-032",
+      "AH-034",
+      "AH-035",
+      "AH-058",
+      "AH-059",
+      "AH-064",
+      "AH-070",
+      "AH-071",
+      "AH-095",
+      "AH-103",
+      "AH-104",
+      "AH-107",
+      "AH-108",
+      "AH-112",
+      "AH-121",
+      "AH-125",
+      "AH-127",
+      "AH-134",
+      "AH-139",
+      "AH-145",
+      "AH-148",
+      "AH-151",
+      "AH-168",
+      "AH-174",
+      "AH-190",
+      "AH-194",
+      "AH-197",
+      "AH-210",
+      "AH-213",
+      "AH-214",
+      "AH-216",
+      "AH-221",
+      "AH-224",
+      "AH-225",
+      "AH-243"
+    ]
+  },
+  "techniques": [
+    {
+      "title": "প্রথমবার অফলাইনে খোলা",
+      "how": "অ্যাপ uninstall → airplane mode চালু → install করে খোলা। home আর প্রতিটা মূল tab/মডিউলে যাওয়া।",
+      "catches": [
+        "offline"
+      ],
+      "ids": [
+        "DR-035",
+        "DR-037",
+        "QM-019"
+      ]
+    },
+    {
+      "title": "প্রতিটা ডেটা-স্ক্রিন অফলাইনে",
+      "how": "ইন্টারনেট বন্ধ করে API-নির্ভর প্রতিটা স্ক্রিন খোলা (tafseer, translation, word by word, search, daily content, topic detail)। মেসেজের কথা, কারণ, illustration আর Retry-এর সংখ্যা নোট করা।",
+      "catches": [
+        "offline"
+      ],
+      "ids": [
+        "QM-003",
+        "QM-009",
+        "QM-022",
+        "QM-025",
+        "QM-026",
+        "QM-028",
+        "QM-034",
+        "QM-049",
+        "AH-162",
+        "AH-184",
+        "AH-216"
+      ]
+    },
+    {
+      "title": "মাঝপথে নেটওয়ার্ক বদল",
+      "how": "অনলাইনে স্ক্রিনে ঢুকে ইন্টারনেট বন্ধ করা (ক্যাশ থাকে কিনা); আবার অফলাইনে error পেয়ে পেজ না ছেড়ে ইন্টারনেট চালু করে একই কাজ আবার করা। download চলাকালেও মাঝপথে নেট বন্ধ করে ৩০ সেকেন্ড অপেক্ষা করুন: Toast-এ exception-এর নাম (`DioException`) আসে কিনা।",
+      "catches": [
+        "offline",
+        "media"
+      ],
+      "ids": [
+        "DR-033",
+        "DR-038",
+        "AH-245"
+      ]
+    },
+    {
+      "title": "ডাউনলোড করা কনটেন্ট অফলাইনে",
+      "how": "কিছু ডাউনলোড করে (mushaf, audio, ক্বারী) airplane mode-এ সেটা ব্যবহার/সিলেক্ট/play করা।",
+      "catches": [
+        "offline",
+        "media"
+      ],
+      "ids": [
+        "QM-023",
+        "QM-032",
+        "QM-033"
+      ]
+    },
+    {
+      "title": "ভাষা বদলে পুরো ঘোরা",
+      "how": "অ্যাপের ভাষা বাংলা, তারপর German (লম্বা শব্দ), তারপর উর্দু (RTL, আলাদা font) করে একই পথে ঘোরা। Toast, notification, chart label, ডেটার নাম, bottom nav, button আলাদা করে দেখা। Al Hadith-এ Arabic, Urdu আর Indonesian দিয়ে একই পথে ঘুরে এক সেশনেই অনেক বাগ পাওয়া গেছে: ডেটা থেকে আসা নাম/badge ইংরেজিতে, কিছু ভাষায় title ফাঁকা, Indonesian-এ dialog button কাটা, উর্দুতে line height।",
+      "catches": [
+        "l10n",
+        "typography"
+      ],
+      "ids": [
+        "QM-001",
+        "QM-002",
+        "QM-044",
+        "QM-064",
+        "QM-065",
+        "QM-066",
+        "OU-020",
+        "OU-022",
+        "AH-009",
+        "AH-011",
+        "AH-021",
+        "AH-022",
+        "AH-036",
+        "AH-037",
+        "AH-038"
+      ]
+    },
+    {
+      "title": "Typography হাঁটা",
+      "how": "font বা theme-এ কোনো গ্লোবাল পরিবর্তনের পর প্রতিটা স্ক্রিনে এই ক্রমে দেখা: App Bar title → search placeholder → list/card title ও subtitle → bottom sheet → dialog → empty state। আগের রিলিজের স্ক্রিনশটের সাথে পাশাপাশি মেলানো।",
+      "catches": [
+        "typography"
+      ],
+      "ids": [
+        "QM-072..QM-125"
+      ]
+    },
+    {
+      "title": "Font setting বনাম আসল টেক্সট",
+      "how": "Font Settings-এ একটা মান বেছে preview আর reading page মেলানো; সর্বনিম্ন থেকে সর্বোচ্চ পর্যন্ত বদলে wrap ও layout দেখা।",
+      "catches": [
+        "typography"
+      ],
+      "ids": [
+        "QM-079",
+        "QM-104"
+      ]
+    },
+    {
+      "title": "ছোট স্ক্রিনের ডিভাইস",
+      "how": "সবচেয়ে ছোট স্ক্রিনের ডিভাইস/এমুলেটরে calendar, prayer time কার্ড, তারিখ, লম্বা label দেখা।",
+      "catches": [
+        "ui",
+        "l10n"
+      ],
+      "ids": [
+        "QM-036",
+        "DR-016",
+        "OU-019"
+      ]
+    },
+    {
+      "title": "চরম ইনপুট",
+      "how": "নামের ঘরে খুব লম্বা টেক্সট; ৩-৪ অঙ্কের সংখ্যাওয়ালা item; সবচেয়ে লম্বা কনটেন্টের card/slider। ব্যতিক্রমী item (\"ভূমিকা\" অধ্যায়) আর চরম অনুপাতও (8/2607 → 0%) চালান।",
+      "catches": [
+        "ui",
+        "state"
+      ],
+      "ids": [
+        "QM-059",
+        "QM-060",
+        "OU-017",
+        "DR-022",
+        "AH-209",
+        "AH-242",
+        "AH-163"
+      ]
+    },
+    {
+      "title": "দ্রুত বারবার ট্যাপ",
+      "how": "list item-এ দ্রুত ৩-৪ বার ট্যাপ করে back গোনা; কাজ শেষ হওয়া বাটনে (download all) আবার চাপা। Toast দেখানো বাটনে ১০ বার spam ট্যাপ করে Toast কয়টা জমে গুনুন; reader-এর Next দ্রুত চেপে lag দেখুন।",
+      "catches": [
+        "nav",
+        "media"
+      ],
+      "ids": [
+        "DR-034",
+        "DR-032",
+        "AH-217",
+        "AH-120"
+      ]
+    },
+    {
+      "title": "Download চাপ পরীক্ষা",
+      "how": "\"সব ডাউনলোড\" চালিয়ে: শেষ পর্যন্ত অপেক্ষা; মাঝপথে পেজ ছাড়া; অ্যাপ background-এ নেওয়া; অফলাইনে শুরু করা; অ্যাপ kill করে আবার খোলা। অগ্রগতি, pause/stop আর ব্যর্থ item দেখা। queue-তে কয়েকটা রেখে একটা cancel করুন: বাকিগুলো চলতে থাকে কিনা।",
+      "catches": [
+        "media",
+        "offline"
+      ],
+      "ids": [
+        "QM-030",
+        "QM-031",
+        "QM-047",
+        "DR-030",
+        "AH-092",
+        "AH-123"
+      ]
+    },
+    {
+      "title": "মিডিয়া চলাকালে বিঘ্ন",
+      "how": "ভিডিও চলাকালে rotate ও fullscreen; অডিও চালিয়ে অ্যাপ background-এ নিয়ে notification tray ও lock screen দেখা; subtitle নিয়ন্ত্রণ খোঁজা।",
+      "catches": [
+        "media"
+      ],
+      "ids": [
+        "DR-019",
+        "DR-010",
+        "DR-018"
+      ]
+    },
+    {
+      "title": "Notification সময় ধরে পরীক্ষা",
+      "how": "২-৩ মিনিট পরের সময় সেট করে অপেক্ষা (background ও kill দুই অবস্থায়); permission allow ও deny দুই অবস্থায় reminder পেজ; অ্যাপ kill করে notification ট্যাপ করে কোথায় নামে দেখা; অ-ইংরেজি ভাষায় notification-এর ভাষা। tap-এর পর back গুনুন তিন অবস্থায় (foreground, background, terminated): একবারে ফেরা উচিত; গন্তব্যের আগে Home ঝলকায় কিনা; একসাথে আসা কয়েকটার একটায় ট্যাপ করলে tray-র বাকিগুলো থাকে কিনা।",
+      "catches": [
+        "notif",
+        "nav",
+        "l10n"
+      ],
+      "ids": [
+        "AH-002",
+        "AH-003",
+        "AH-004",
+        "QM-042",
+        "QM-066",
+        "AH-040",
+        "AH-048",
+        "AH-049",
+        "AH-050"
+      ]
+    },
+    {
+      "title": "Fresh install-এর default",
+      "how": "fresh install করে কোনো setting না ছুঁয়ে feature ব্যবহার (word tap, word by word); তারপর অ্যাপ বন্ধ করে খুলে default আবার দেখা; কনটেন্ট ডাউনলোড ছাড়া settings খোলা।",
+      "catches": [
+        "state"
+      ],
+      "ids": [
+        "OU-013",
+        "DR-011",
+        "OU-002"
+      ]
+    },
+    {
+      "title": "একই component পাশাপাশি তুলনা",
+      "how": "একই ধরনের component যত স্ক্রিনে আছে সবগুলোর স্ক্রিনশট নিয়ে পাশাপাশি রাখা: download UI, permission button, empty state, error দেখানোর মাধ্যম, drawer icon।",
+      "catches": [
+        "ui",
+        "offline"
+      ],
+      "ids": [
+        "QM-012",
+        "DR-036",
+        "QM-054",
+        "QM-040",
+        "QM-048",
+        "AH-192",
+        "AH-182",
+        "AH-169",
+        "AH-109"
+      ]
+    },
+    {
+      "title": "Release build ও আগের রিলিজের সাথে তুলনা",
+      "how": "release build-এ form/API স্ক্রিন খোলা; আগের রিলিজ পাশে রেখে লোডের গতি, scroll-এ App Bar, badge/font-এর মাপ মেলানো। update-এর পর list-এর ক্রম আর animation আগের version-এর মতো কিনা।",
+      "catches": [
+        "state",
+        "loading",
+        "nav",
+        "ui"
+      ],
+      "ids": [
+        "OU-018",
+        "OU-009",
+        "OU-012",
+        "QM-008",
+        "AH-086",
+        "AH-241"
+      ]
+    },
+    {
+      "title": "অ্যাপ বনাম home widget",
+      "how": "অ্যাপে widget-এ দেখানো কোনো মান বদলে (হিজরি তারিখ adjust) সাথে সাথে widget দেখা। widget picker-এর preview আর বসানো widget পাশাপাশি মেলান (background artwork, নিচের label); অ্যাপের \"Add to home screen\" বাটন সত্যিই widget বসায় কিনা।",
+      "catches": [
+        "notif"
+      ],
+      "ids": [
+        "OU-027",
+        "OU-026",
+        "AH-204",
+        "AH-205",
+        "AH-206"
+      ]
+    },
+    {
+      "title": "Copy / Share যাচাই",
+      "how": "লিস্টের মাঝের card থেকে প্রতিটা copy অপশন চালিয়ে paste মেলানো; share চেপে sheet বাতিল করা; word-by-word চালু রেখে long-press সিলেক্ট। display setting-এ কিছু বন্ধ রেখে (আরবি) copy ও share করুন; share image-এ অ্যাপের overlay icon ধরা পড়ে কিনা।",
+      "catches": [
+        "state"
+      ],
+      "ids": [
+        "DR-025",
+        "DR-024",
+        "DR-023",
+        "AH-167",
+        "AH-171",
+        "AH-172",
+        "AH-119"
+      ]
+    },
+    {
+      "title": "Back ও dismiss আচরণ",
+      "how": "home-এ back → Toast চলে যাওয়া পর্যন্ত অপেক্ষা → আবার back; banner-এর X একবার চেপে সাথে সাথে যায় কিনা। প্রতিটা bottom sheet বাইরে ট্যাপ করে আর sign-in prompt বাতিল করে দেখুন; onboarding-এর প্রথম স্ক্রিনে system back।",
+      "catches": [
+        "nav",
+        "state"
+      ],
+      "ids": [
+        "QM-046",
+        "QM-010",
+        "QM-027",
+        "AH-116",
+        "AH-117",
+        "AH-074"
+      ]
+    },
+    {
+      "title": "বড় কনটেন্টে scroll ও zoom",
+      "how": "সবচেয়ে বড় সূরা/লিস্টে scrollbar টানা ও ট্যাপ; alphabet scroller-এর প্রতিটা অক্ষর; mushaf-এ zoom করে App Bar-এর দিকে টানা। fast-scroll thumb ধরে রেখে দেখুন লোড থাকা কনটেন্ট shimmer হয়ে যায় কিনা, bubble লেখা ঢাকে কিনা; নিচে scroll করে নতুন ডেটা এলে পেজ লাফায় কিনা।",
+      "catches": [
+        "nav",
+        "ui"
+      ],
+      "ids": [
+        "QM-043",
+        "QM-062",
+        "QM-020",
+        "AH-054",
+        "AH-081",
+        "AH-140",
+        "AH-088"
+      ]
+    },
+    {
+      "title": "মেসেজ কি সত্যি বলছে?",
+      "how": "প্রতিটা toast, banner, dialog আর empty state-এর বাক্য পড়ে তিনটা প্রশ্ন: যে কারণ বলছে সেটাই কি আসল কারণ? যা করতে বলছে তা করলে কি সমস্যা মেটে? \"সফল\" বলার আগে কাজটা কি সত্যিই হয়েছে? পরীক্ষা: মেসেজ যা বলে ঠিক তাই করুন (Download চাপুন, Settings চাপুন, share বাতিল করুন, delete ব্যর্থ করান)। loading চলাকালে \"কিছু নেই\" দেখালেও বাগ।",
+      "catches": [
+        "offline",
+        "content",
+        "state"
+      ],
+      "ids": [
+        "QM-026",
+        "QM-049",
+        "QM-050",
+        "QM-051",
+        "QM-053",
+        "AH-004",
+        "DR-024",
+        "QM-003",
+        "AH-122",
+        "AH-065",
+        "AH-245",
+        "AH-026"
+      ]
+    },
+    {
+      "title": "বেরিয়ে আবার ঢোকা (৩ ধাপ)",
+      "how": "কোনো কাজের ফল (X চাপা, নেট ফেরানো, setting বদল, download) ৩ সেকেন্ডে না দেখা গেলে ধাপে ধাপে ফিরুন: (ক) অন্য tab/পেজে গিয়ে ফেরা, (খ) home চেপে minimize করে ফেরা, (গ) recent থেকে kill করে খোলা। কোন ধাপে ঠিক হয় সেটাই বাগের বর্ণনায় লিখুন।",
+      "catches": [
+        "state",
+        "offline",
+        "media"
+      ],
+      "ids": [
+        "QM-027",
+        "DR-038",
+        "QM-047",
+        "DR-002",
+        "DR-011",
+        "QM-010"
+      ]
+    },
+    {
+      "title": "একই পেজে সব পথ দিয়ে ঢোকা",
+      "how": "গন্তব্য স্ক্রিনের সব প্রবেশপথ লিখুন (home grid, drawer, bottom nav, notification tap, reading page-এর Quick Tools, Settings, search result, widget)। প্রতিটা দিয়ে ঢুকে মেলান: নাম এক কিনা, কনটেন্ট লোড হয় কিনা, একই setting দুই জায়গা থেকে বদলালে একই ফল কিনা, back কোথায় ফেরে। রিপোর্টের Path-এ একাধিক পথ `/` দিয়ে লিখুন। বন্ধ রাখা feature-এর জন্য OS share sheet-এর target আর deep link-ও প্রবেশপথ ধরুন।",
+      "catches": [
+        "nav",
+        "ui",
+        "content"
+      ],
+      "ids": [
+        "DR-002",
+        "QM-018",
+        "QM-079",
+        "QM-104",
+        "QM-042",
+        "QM-016",
+        "QM-026",
+        "AH-067"
+      ]
+    },
+    {
+      "title": "Setting চালু রেখে অন্য feature",
+      "how": "reading/detail পেজের প্রতিটা toggle (Word by Word, translation বদল, tafseer বদল, view mode, reciter, font) একটা করে চালু করে আবার করুন: শব্দে ট্যাপ, long-press select, copy, share, audio play, scroll, অফলাইনে যাওয়া। উল্টোটাও: feature চলাকালে setting বদল (play চলাকালে reciter বদল, sheet খুললে selection থাকে কিনা)।",
+      "catches": [
+        "state",
+        "offline",
+        "media"
+      ],
+      "ids": [
+        "DR-023",
+        "OU-013",
+        "OU-016",
+        "QM-022",
+        "QM-025",
+        "QM-032",
+        "QM-033",
+        "QM-035",
+        "AH-167",
+        "AH-172",
+        "AH-190"
+      ]
+    },
+    {
+      "title": "সংখ্যা বদল: ০ / ১ / অনেক",
+      "how": "যেখানে ইউজার জিনিস বানায় (plan, folder, bookmark, pin, schedule, download) সেখানে ০টা, ঠিক ১টা, আর ১৫-২০টা বানিয়ে প্রতিবার দেখুন: entry button কোথায় নেয়, bottom sheet কত বড় হয়, list scroll হয় কিনা, multi-select/Select All করলে নিচের action bar কেমন। একই জিনিস দুবার যোগ, একই নামে দুটো folder।",
+      "catches": [
+        "ui",
+        "state",
+        "nav"
+      ],
+      "ids": [
+        "QM-058",
+        "QM-061",
+        "QM-014",
+        "QM-015",
+        "QM-031",
+        "DR-020",
+        "AH-219",
+        "AH-161"
+      ]
+    },
+    {
+      "title": "পাশের অ্যাপকে মানদণ্ড ধরা",
+      "how": "alphabet scroller, download manager, ভাষা বাছাই, App Bar action-এর জায়গা, time picker, Developer Options পেলে টিমের অন্য অ্যাপে (Quran Majeed, Al Hadith, Dua & Ruqyah, One Ummah) একই জিনিস খুলে পাশাপাশি দেখুন। অমিল হলে fix-এ সেই অ্যাপের নাম লিখুন (\"দোয়া অ্যাপের Alphabet Scroller-এর মতো\")।",
+      "catches": [
+        "ui",
+        "l10n"
+      ],
+      "ids": [
+        "QM-063",
+        "DR-028",
+        "OU-021",
+        "QM-061",
+        "OU-022"
+      ]
+    },
+    {
+      "title": "Component-এর উপাদান ধরে ধরে + গৌণ লক্ষণ",
+      "how": "প্রতিটা card/sheet/list row-তে আলাদা করে বিচার করুন: Title, Subtitle, বাঁ পাশের Number/badge, Placeholder, Button text, Icon, Section header, Dropdown value, Radio label; কোনটা ঠিক আছে তাও লিখুন। তারপর আকার বদলের গৌণ লক্ষণ: আগে যে শব্দ পরের লাইনে নামত এখন প্রথম লাইনে, ডানে বাড়তি ফাঁকা, title প্রায় subtitle-এর সমান, item-এর gap চাপা, English-এ আরও ছোট। global font/theme বদলের পর ক্রম: Onboarding ও Loading (fresh install) → Drawer-এর প্রতিটা item → bottom nav-এর প্রতিটা tab → reading page-এর প্রতিটা sheet।",
+      "catches": [
+        "typography",
+        "ui"
+      ],
+      "ids": [
+        "QM-073",
+        "QM-076",
+        "QM-085",
+        "QM-086",
+        "QM-092",
+        "QM-083",
+        "QM-079",
+        "QM-104",
+        "QM-098",
+        "QM-070",
+        "QM-091",
+        "QM-100",
+        "AH-076",
+        "AH-077",
+        "AH-084"
+      ]
+    },
+    {
+      "title": "অ্যাপের বাইরের surface ঘুরে দেখা",
+      "how": "এক দফায় OS-এর জায়গাগুলো: status bar icon, notification tray (icon-এর রঙ/আকৃতি, ভাষা), lock screen media player, home screen widget (ডিজাইন, অ্যাপের মান sync), system share sheet, অ্যাপের \"Settings\" বাটন থেকে OS settings খোলে কিনা, system time picker, YouTube player-এর নিজস্ব control।",
+      "catches": [
+        "notif",
+        "media",
+        "ui",
+        "l10n"
+      ],
+      "ids": [
+        "DR-010",
+        "DR-013",
+        "DR-009",
+        "DR-012",
+        "OU-004",
+        "DR-018",
+        "DR-024",
+        "AH-004",
+        "OU-026",
+        "OU-027",
+        "QM-066",
+        "QM-067",
+        "AH-204",
+        "AH-205",
+        "AH-067",
+        "AH-050"
+      ]
+    },
+    {
+      "title": "ডিভাইসের system setting বদল",
+      "how": "ফোনের নিজের setting বদলে অ্যাপ খুলুন: ঘড়ি 12h ↔ 24h, system font scale 200% ও display size, Dark mode, ডিভাইসের ভাষা অ্যাপের ভাষা থেকে আলাদা, timezone বদল, তারিখ/সময় হাতে বদল। প্রতিটার পর Prayer Times, Calendar, Home banner, notification time, reading page দেখুন। Dark mode-এ card, search bar, input, dialog আর hard-coded রঙ (Tajweed, event) আলাদা করে।",
+      "catches": [
+        "ui",
+        "typography",
+        "content"
+      ],
+      "ids": [
+        "QM-069",
+        "AH-033",
+        "AH-156",
+        "AH-183"
+      ]
+    },
+    {
+      "title": "Permission-এর সব অবস্থা (location সহ)",
+      "how": "fresh install → Prayer/Salah/Qibla/Calendar খুলুন → permission gate-এ toggle আর Continue আলাদা করে চাপুন → Allow / Deny একবার / চিরতরে Deny / OS settings থেকে ফিরে আসা / GPS বন্ধ / ব্যবহারের মাঝে permission কেড়ে নেওয়া। প্রতিটায়: কী দেখায়, flow আটকে যায় কিনা, allow-এর পরের skeleton আসল layout-এর মতো কিনা, button-এর style অন্য পেজের সাথে মেলে কিনা। allow দেওয়ার পরের transition-এ Home ঝলকায় কিনা, আর gate পেজের font অন্য পেজের সমান কিনা।",
+      "catches": [
+        "state",
+        "ui",
+        "loading",
+        "notif"
+      ],
+      "ids": [
+        "DR-001",
+        "DR-015",
+        "DR-036",
+        "DR-004",
+        "AH-004",
+        "AH-165",
+        "AH-052",
+        "AH-075"
+      ]
+    },
+    {
+      "title": "Animation / transition মেলানো",
+      "how": "পেজ খোলা, tab/segment toggle (Week/Month, Arabic/Word by Word, Surah/Juz), expand/collapse: slide নাকি flash/fade, অ্যাপের বাকি জায়গার সাথে মেলে কিনা; tab বদলের সময় label কাঁপে বা header লাফায় কিনা; banner দেরিতে আসে কিনা।",
+      "catches": [
+        "ui",
+        "loading",
+        "nav"
+      ],
+      "ids": [
+        "QM-057",
+        "OU-010",
+        "AH-001",
+        "OU-011",
+        "QM-038",
+        "DR-031",
+        "AH-199",
+        "AH-201",
+        "AH-042",
+        "AH-068",
+        "AH-039",
+        "AH-047"
+      ]
+    },
+    {
+      "title": "তারিখ / মধ্যরাত / timezone",
+      "how": "ডিভাইসের তারিখ বনাম Home banner, Calendar, Prayer পেজ: একদিন আগে/পরে কিনা (Hijri-ও)। অ্যাপ খোলা রেখে মধ্যরাত পার করুন: তারিখ, \"আজ\" highlight, next prayer নিজে বদলায় কিনা। timezone বদলে খুলুন; অন্য শহর বেছে alarm-এর সময় মেলান; DST On/Off-এ সময় ১ ঘণ্টা সরে কিনা। টিম এটাকে \"User reported, Critical\" বলেছে।",
+      "catches": [
+        "content",
+        "state",
+        "notif"
+      ],
+      "ids": [],
+      "source": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Notification-এর স্থায়িত্ব",
+      "how": "ফোন restart-এর পর notification আসে কিনা; battery optimization চালু রেখে; release build-এ (debug-এ চললেও, ProGuard-এ আগে ভেঙেছে); অ্যাপ কয়েকদিন না খুলে; বারবার restart করে duplicate; recurring reminder পরের দিনও আসে কিনা; setting OFF বা plan খালি করলে থামে কিনা; Repeat Days-এ শুধু সেই দিনে; Dismiss/Snooze action। নতুন ধরনের reminder অন্তত একটা Oppo/Vivo/Xiaomi ডিভাইসে দেখুন: Oppo F19s-এ daily notification এসেছে কিন্তু Sadaqa reminder আসেনি।",
+      "catches": [
+        "notif",
+        "state"
+      ],
+      "ids": [
+        "AH-222"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Upgrade (পুরোনো version → নতুন)",
+      "how": "আগের release ইনস্টল করে ডেটা বানান (bookmark, note, pin, memorization plan, reminder, last read, prayer settings, location, ভাষা, theme, login) → নতুন build ওপরে ইনস্টল → সব আছে কিনা, onboarding আবার আসে কিনা, crash হয় কিনা। কয়েক version টপকে আপডেটও। update-এর পর list-এর ক্রম (Latest) আগের মতো কিনা; নতুন feature-এর tutorial fresh install ও upgrade দুই ক্ষেত্রেই আসে কিনা।",
+      "catches": [
+        "state"
+      ],
+      "ids": [
+        "AH-241",
+        "AH-247"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Login / Sync merge",
+      "how": "টিমের recipe: (১) login অবস্থায় একটা folder (\"My Hadith\") বানিয়ে একটা item সেভ করে sync হতে দিন; (২) Clear Data বা reinstall; (৩) logout অবস্থায় একই নামের folder বানিয়ে ভিন্ন item সেভ; (৪) আগের account-এ login করে দেখুন দুটো item-ই আছে কিনা (overwrite বা loss নয়)। সাথে: logout অবস্থায় delete করে login, sign-in cancel, অন্য ডিভাইসে একই account, logout অবস্থায় gated action-এ prompt।",
+      "catches": [
+        "state"
+      ],
+      "ids": [],
+      "source": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Create / Edit / Delete ত্রয়ী",
+      "how": "Bookmark, Note, Pin, Memorization, Schedule প্রতিটায় Create → Edit → Delete। delete-এর পর তালিকার ঠিক সেই item গেল কিনা (মাঝের item মুছে দেখুন); folder deselect করে save করলে সরে কিনা; success মেসেজ সত্যি কিনা; sort (A to Z / Created Date / Last Update) ঠিক ক্রমে কিনা; import/export। delete, sort আর import/export-এর কার্যকারিতা এখনো প্রায় টেস্ট হয়নি। note যোগের পর card-এ indicator আসে কিনা; শিরোনাম খালি রেখে save করলে field-এ error state; body খালি note-এ list-এ ফাঁকা লাইন থাকে কিনা।",
+      "catches": [
+        "state",
+        "content"
+      ],
+      "ids": [
+        "AH-114",
+        "AH-149",
+        "AH-157"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Search গভীরভাবে",
+      "how": "বিশেষ চিহ্ন (`।`, `,`, `!`), emoji, ৫০০+ অক্ষর, ফল নেই এমন শব্দ, খুব দ্রুত টাইপ (পুরোনো ফল নতুনকে ঢেকে দেয় কিনা), ফলের সংখ্যা সত্যি কিনা (হেডারের count সহ), result card থেকে copy/share/bookmark, filter dialog-এ Cancel, ভেতরে গিয়ে ফিরলে search থাকে কিনা, highlight, একই item দুবার। Popular Search/suggestion-এর প্রতিটা chip ট্যাপ করে ফল আসে কিনা; এক বই বেছে filter-এর প্রতিটা grade ওই বইতে আছে কিনা; ভাষা বদলে history কোন ভাষায়।",
+      "catches": [
+        "state",
+        "content",
+        "ui"
+      ],
+      "ids": [
+        "AH-006",
+        "AH-112",
+        "AH-058",
+        "AH-210",
+        "AH-013",
+        "AH-225",
+        "AH-007"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Audio player-এর কার্যকারিতা",
+      "how": "Play/Pause/Resume/Next/Previous/Repeat/Speed প্রতিটা; বাজতে থাকা card আবার ট্যাপ করলে pause; বাজার সময় reciter বদল; পেজ ছাড়লে অডিও থামে কিনা; call/screen lock-এর পর; speed/repeat অ্যাপ restart-এর পর থাকে কিনা; progress bar তাল মেলায় কিনা; reading-এর সময় screen নিভে যায় কিনা।",
+      "catches": [
+        "media",
+        "state"
+      ],
+      "ids": [],
+      "source": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Download-এর ভাঙা অবস্থা",
+      "how": "বড় download (Mushaf, Hadith book, tafseer) মাঝপথে বাতিল / kill / নেট বন্ধ → আবার খুলে: আধা-download কি \"ডাউনলোড হয়েছে\" দেখায় বা active হয়ে যায়? আগের চালু কনটেন্ট নষ্ট হয় কিনা; শেষে extract-এর সময় অ্যাপ জমে কিনা; percentage/MB দেখায় কিনা, উল্টো দিকে যায় কিনা; cache clear-এর পর downloaded badge।",
+      "catches": [
+        "media",
+        "offline",
+        "loading"
+      ],
+      "ids": [
+        "AH-092",
+        "AH-123",
+        "AH-245"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Release build-এ যা থাকার কথা নয়",
+      "how": "release build-এ খুঁজুন: Developer mode/section, debug বা demo page, Notification Dashboard, লুকানো feature, raw localization key, stack trace বা technical exception। debug build-এ Developer Options থাকবে, release-এ নয়।",
+      "catches": [
+        "content",
+        "ui"
+      ],
+      "ids": [
+        "AH-026",
+        "AH-245"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Dark theme, tablet/landscape, touch target",
+      "how": "Dark mode-এ পুরো ঘোরা; tablet ও landscape-এ list আর খালি জায়গা; ৩-dot menu ও ছোট action button-এর tap area (চেপে লাগে কিনা); icon-only button। Al Hadith-এ tablet session-এ এক দফায় ১২টা পেজে বাগ (Sadaqa, Waqt, Calendar, Feed, Quiz, Flashcard, Plan, Tahkik, Subject-wise, Qibla, Profile, Search) আর dark mode-এ ৫টা পাওয়া গেছে; tablet-এ প্রতিটা পেজ portrait ও landscape দুটোতেই খুলুন, skeleton-এর item সংখ্যাও দেখুন।",
+      "catches": [
+        "ui",
+        "typography"
+      ],
+      "ids": [
+        "AH-228..AH-239",
+        "AH-033",
+        "AH-156",
+        "AH-158",
+        "AH-180",
+        "AH-183",
+        "AH-244"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "ভাষা বদলের পর বাসি ডেটা",
+      "how": "ভাষা বদলে একই সেশনে (restart ছাড়া) দেখুন: পুরোনো ভাষার লেখা থেকে যায় কিনা, cache করা label/grade পুরোনো ভাষায় কিনা, icon ভুল হয় কিনা, calculation method/location/adhan option ইংরেজিতে কিনা, ভাষার ডেটা download-এর progress দেখায় কিনা, RTL ভাষার লেখা জোর করে LTR কিনা। Urdu আর Hindi টিমের সবচেয়ে কম যাচাই হওয়া ভাষা।",
+      "catches": [
+        "l10n",
+        "state"
+      ],
+      "ids": [
+        "AH-007",
+        "AH-009"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Sensor ও বাইরের অ্যাপ-নির্ভর feature",
+      "how": "Qibla: GPS বন্ধ, sensor নেই, calibration নির্দেশনা, ঢাকায় দিক আনুমানিক 277° NW, needle কাঁপে কিনা, low accuracy জানায় কিনা। Mosque finder, Donate, Rate, Share, Website: বাইরের অ্যাপ না থাকলে কী হয়, ফিরে এলে আগের অবস্থা থাকে কিনা। Live stream: back করলে থামে কিনা। iOS-এ compass আলাদা করে দেখুন; বাইরের web page অ্যাপের ভাষায় খোলে কিনা।",
+      "catches": [
+        "state",
+        "nav",
+        "media"
+      ],
+      "ids": [
+        "AH-203",
+        "AH-188"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "দীর্ঘ ব্যবহার ও বারবার খোলা-বন্ধ",
+      "how": "টানা ~৩০ মিনিট মূল মডিউল ঘোরা; একই পেজ বা media স্ক্রিন ১০ বার খুলে বন্ধ (ধীর হয় কিনা, duplicate player/alarm); reader-এর ভেতর থেকে আবার reader; font slider টেনে jank; audio চলাকালে scroll।",
+      "catches": [
+        "loading",
+        "state",
+        "media"
+      ],
+      "ids": [
+        "AH-085",
+        "AH-126",
+        "AH-120"
+      ],
+      "source_note": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "Setting কি সত্যিই কাজ করে আর টিকে থাকে?",
+      "how": "Settings-এর প্রতিটা option: বদলালে আচরণ বদলায় কিনা; অ্যাপ kill করে খুললে মান থাকে কিনা; বাটন আছে কিন্তু কিছু করে না এমন আছে কিনা (\"Clear cache\", \"Download all\"); দ্রুত কয়েকবার toggle করলে শেষ মান ঠিক থাকে কিনা।",
+      "catches": [
+        "state"
+      ],
+      "ids": [],
+      "source": "টিমের checklist/audit পেজ"
+    },
+    {
+      "title": "iOS-এ আলাদা pass",
+      "how": "Android-এ ঠিক থাকা স্ক্রিনগুলো iPhone-এ আবার খুলুন, এই চারটা জিনিস ধরে: chip/pill আর search placeholder-এর টেক্সট vertically মাঝখানে কিনা; segment toggle (Arabic/Word by Word, Week/Month) slide করে নাকি flash; আরবি টেক্সটে বাড়তি দাগ; sensor-নির্ভর পেজ (Qibla compass) ডেটা পায় কিনা। রিপোর্টের title-এ `[iOS Problem]` লিখুন, আর Android-এ একই জিনিস আছে কিনা জানান।",
+      "catches": [
+        "ui",
+        "typography",
+        "state"
+      ],
+      "ids": [
+        "AH-198",
+        "AH-202",
+        "AH-199",
+        "AH-201",
+        "AH-200",
+        "AH-203"
+      ]
+    },
+    {
+      "title": "Share image-কে আলাদা স্ক্রিন ধরা",
+      "how": "যেখানে ছবি হিসেবে share হয় (Calendar share card, হাদিস screenshot share) সেখানে share চেপে তৈরি হওয়া ছবিটা gallery-তে খুলে zoom করে দেখুন: কোণার radius, row-এর vertical alignment, কলামের gap, লেখা গায়ে গায়ে কিনা, branding (প্রতিষ্ঠানের নাম) আছে কিনা, অ্যাপের bookmark/action icon ছবিতে ধরা পড়েছে কিনা। T18 শুধু টেক্সট দেখে; এটা ছবির layout।",
+      "catches": [
+        "ui",
+        "content"
+      ],
+      "ids": [
+        "AH-060",
+        "AH-061",
+        "AH-062",
+        "AH-063",
+        "AH-064",
+        "AH-091",
+        "AH-119"
+      ]
+    },
+    {
+      "title": "Skeleton বনাম আসল কার্ড (frame ধরে)",
+      "how": "ধীর নেটে বা প্রথমবার পেজ খোলার সময় স্ক্রিন রেকর্ড করে shimmer-এর শেষ frame আর কনটেন্টের প্রথম frame পাশাপাশি রাখুন: আকৃতি (গোল/লাইন বনাম capsule), item-এর উচ্চতা ও সংখ্যা, কনটেন্ট এসে জায়গা সরে কিনা। একই রেকর্ডিং-এ দেখুন কনটেন্টের আগে empty state ঝলকায় কিনা। Subject-wise, Feed, Hadith Details, Collection আর tablet-এ আলাদা করে।",
+      "catches": [
+        "loading"
+      ],
+      "ids": [
+        "AH-031",
+        "AH-089",
+        "AH-106",
+        "AH-136",
+        "AH-152",
+        "AH-236",
+        "AH-124"
+      ]
+    },
+    {
+      "title": "Redesign-এর পর parity sweep",
+      "how": "কোনো পেজ বা component redesign হলে (১) পুরোনো version-এ সেখানে যা যা করা যেত তার তালিকা বানিয়ে নতুনটায় একটা একটা করে মেলান; (২) বদলানো icon/component যত পেজে আছে সব খুলুন, কোথাও পুরোনোটা রয়ে গেছে কিনা; (৩) পাশের popup/dialog/dropdown পুরোনো ধাঁচে পড়ে আছে কিনা; (৪) আগের animation হারিয়েছে কিনা। রিপোর্টে লিখুন এটা ইচ্ছাকৃত redesign নাকি accidental regression, আর fix-এ কোনটার মতো হবে (\"শব্দে শব্দে info popup-এর মতো\")।",
+      "catches": [
+        "ui",
+        "content",
+        "state"
+      ],
+      "ids": [
+        "AH-160",
+        "AH-053",
+        "AH-086",
+        "AH-137",
+        "AH-150",
+        "AH-132",
+        "AH-241"
+      ]
+    },
+    {
+      "title": "Input field sweep",
+      "how": "প্রতিটা TextField-এ (folder নাম, note শিরোনাম, plan নাম, হাদিস নম্বর, search) পাঁচটা জিনিস: hint-এ \"উদাহরণ:\"/\"যেমন,\" prefix আছে কিনা; placeholder হালকা আর টাইপ করা লেখা গাঢ় কিনা; placeholder box-এর মাঝখানে কিনা; খালি রেখে save করলে Toast-এর সাথে field-এ লাল error state আসে কিনা; keyboard খুললে আর \"no result\" অবস্থায় নিচের বাটন জায়গায় থাকে কিনা। শেষে sheet-এর বাটনের নিচের ফাঁকা জায়গা।",
+      "catches": [
+        "ui",
+        "content",
+        "state"
+      ],
+      "ids": [
+        "AH-145",
+        "AH-148",
+        "AH-151",
+        "AH-084",
+        "AH-202",
+        "AH-149",
+        "AH-073",
+        "AH-144",
+        "AH-147"
+      ]
+    },
+    {
+      "title": "RTL ভাষায় (আরবি) চার জিনিস",
+      "how": "অ্যাপের ভাষা Arabic করে প্রতিটা পেজে: (১) অনূদিত না হওয়া ইংরেজি লেখা কোন দিকে সারিবদ্ধ, পেজে অকারণ indent আছে কিনা; (২) দুই-তিন লাইনের title-এ leading icon ঠিক জায়গায় কিনা; (৩) tab, button, chip আর Toast-এ আরবি লেখা নিচে নেমে আছে কিনা; (৪) সংখ্যাওয়ালা field-এ (Note, Create Plan) সংখ্যার font। সাথে: যে feature আরবিতে প্রযোজ্য নয় (Word by Word) তার option দেখায় কিনা।",
+      "catches": [
+        "l10n",
+        "ui",
+        "typography",
+        "content"
+      ],
+      "ids": [
+        "AH-010",
+        "AH-020",
+        "AH-023",
+        "AH-018",
+        "AH-019",
+        "AH-024",
+        "AH-025",
+        "AH-226",
+        "AH-227",
+        "AH-014"
+      ]
+    },
+    {
+      "title": "Action-এর পর feedback আছে কিনা",
+      "how": "প্রতিটা নীরব action (bookmark, pin, note save, plan Pause/Continue, popup থেকে sign-in) করে ৩ সেকেন্ড স্ক্রিন দেখুন: icon-এর অবস্থা বদলাল কিনা, card-এ indicator এল কিনা, Toast এল কিনা। তিনটার একটাও না থাকলে রিপোর্ট করুন। T21 দেখে মেসেজ সত্যি কিনা; এটা দেখে মেসেজ আদৌ আছে কিনা।",
+      "catches": [
+        "state",
+        "ui"
+      ],
+      "ids": [
+        "AH-096",
+        "AH-113",
+        "AH-114",
+        "AH-212"
+      ]
+    }
+  ]
+}
