@@ -5,16 +5,20 @@
 ### 📚 Tafseer Detail Page
 
 - [ ] **[Selected Tafseer Tab Disappears Offline]** - **Path:** Home -> Surah -> Ayah Menu (⋯) -> See Tafseer. "Read without downloading" দিয়ে একটা tafseer (যেমন Muyassar) যোগ করার পর অফলাইনে এমন সূরার tafseer খুললে যা আগে খোলা হয়নি, ওই tafseer-এর tab পুরো উধাও হয়ে যায় (৩টা tab থেকে ২টা) আর "No internet connection" দেখায় "Add More" tab-এর ভেতরে; অথচ Tafseer list-এ সেটা তখনো টিক দেওয়া, নেট ফিরলে tab ফিরে আসে। (বেছে নেওয়া tab থাকবে, তার ভেতরেই offline বার্তা আর Download-এর অপশন দেখাবে)।
-  - 🔎 প্যাটার্ন: Offline / Empty state (≈QM-009) · স্ক্রিনশট: screenshots/tafseer-01.png, tafseer-02.png · পুনরায় ঘটে: ২/২ (Al-Faatiha 1:4, Al-Baqara 2:1)
+  - 🔎 প্যাটার্ন: Offline / Empty state (≈QM-009) · পুনরায় ঘটে: ২/২ (Al-Faatiha 1:4, Al-Baqara 2:1)
+  - 📸 ![অফলাইনে Muyassar tab নেই, "Add More"-এ offline বার্তা](screenshots/tafseer-01-tab-missing-offline.jpg) ![নেট ফিরলে tab ফিরে এসেছে](screenshots/tafseer-02-tab-back-online.jpg)
 
 - [ ] **[Copy Tafseer Active on Offline Empty State]** - **Path:** Home -> Surah -> Ayah Menu (⋯) -> See Tafseer -> Floating Button -> Copy Tafseer. অফলাইনে tafseer লোড না হলেও Floating Button-এর Copy চাপা যায়, আর generic "Failed to load tafseer. Please try again." toast আসে। (কপি করার কিছু না থাকলে Copy/Share নিষ্ক্রিয় থাকবে, বা বার্তায় নেট না থাকার কথা বলবে)।
-  - 🔎 প্যাটার্ন: Offline / Empty state (QM-003, এখনো খোলা) · স্ক্রিনশট: screenshots/tafseer-03.png · পুনরায় ঘটে: একবারই
+  - 🔎 প্যাটার্ন: Offline / Empty state (QM-003, এখনো খোলা) · পুনরায় ঘটে: একবারই
+  - 📸 ![offline empty state-এ Copy-র পর generic Toast](screenshots/tafseer-03-copy-on-offline-empty.jpg)
 
 - [ ] **[Tafseer Text Hidden Under Floating Button]** - **Path:** Home -> Surah -> Ayah Menu (⋯) -> See Tafseer. লম্বা tafseer-এ (Ibn Kathir) নিচের লাইনগুলোর ডান অংশ Floating Button-এর নিচে ঢাকা পড়ে; বাটনের মেনু খুললে পেছনে scrim নেই, তাই tafseer-এর লেখা আর মেনুর label মিশে যায়। (Body-র নিচে Floating Button-এর সমান padding, মেনু খোলা অবস্থায় পেছনে scrim)।
-  - 🔎 প্যাটার্ন: UI consistency / Layout (তালিকার বাইরে) · স্ক্রিনশট: screenshots/tafseer-05.png, tafseer-06.png · পুনরায় ঘটে: ২/২
+  - 🔎 প্যাটার্ন: UI consistency / Layout (তালিকার বাইরে) · পুনরায় ঘটে: ২/২
+  - 📸 ![নিচের লাইনের ডান অংশ বাটনের নিচে](screenshots/tafseer-05-text-under-button.jpg) ![মেনু খোলা, পেছনে scrim নেই](screenshots/tafseer-06-menu-no-scrim.jpg)
 
 - [ ] **[Copy Toast Overlapped by Floating Button]** - **Path:** Home -> Surah -> Ayah Menu (⋯) -> See Tafseer -> Floating Button -> Copy Tafseer. "Tafseer copied to clipboard" toast-এর ডান অংশ Floating Button-এর নিচে ঢাকা পড়ে; Android 13+-এ system-এর নিজের clipboard preview-ও আসে, ফলে একই কাজে দুবার feedback। (Toast বাটনের উপরে বা পাশে দেখাবে; Android 13+-এ অ্যাপের নিজের toast বাদ)।
-  - 🔎 প্যাটার্ন: UI consistency / Layout (তালিকার বাইরে) · স্ক্রিনশট: screenshots/tafseer-04.png · পুনরায় ঘটে: ২/২ · অন্য প্ল্যাটফর্মে দেখা হয়নি
+  - 🔎 প্যাটার্ন: UI consistency / Layout (তালিকার বাইরে) · পুনরায় ঘটে: ২/২ · অন্য প্ল্যাটফর্মে দেখা হয়নি
+  - 📸 ![Toast-এর ডান অংশ বাটনের নিচে](screenshots/tafseer-04-toast-under-button.jpg)
 
 ### 📋 Tafseer List
 
