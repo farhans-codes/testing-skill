@@ -1,12 +1,15 @@
 ---
 name: bug-hunter
 description: >-
-  Flutter অ্যাপের QA ও বাগ খোঁজা, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। QA bug-hunting for Flutter apps. Default is a full test: review the code for user-visible bugs AND drive the running app on a simulator, emulator or USB phone, each confirming the other. Also: code review only (A), manual pre-release test checklist (B), device test only (C), writing a bug up in the team's Notion format (D). Bugs are saved to a `bug-list/` folder in the app's project. Use when the user asks to QA, bug-hunt or test an app, screen or feature, wants a test checklist, asks to test on a device, or wants a bug report written. Bangla triggers: "বাগ খোঁজো", "এই স্ক্রিন টেস্ট করো", "QA করো", "টেস্ট চেকলিস্ট দাও", "ফোনে টেস্ট করো", "বাগ রিপোর্ট লিখে দাও". Not for writing or running unit/widget tests, fixing a known bug, refactoring, general code or PR review, or non-Flutter projects. Has profiles for Quran Majeed, Dua & Ruqyah, One Ummah and Al Hadith; works for other Flutter apps too.
+  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, or a bug written in the team's Notion format. Saves bugs to `bug-list/` in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
+disable-model-invocation: true
 ---
 
-# Bug Hunter (v0.11)
+# Bug Hunter (v0.12)
 
 এই skill-এর জ্ঞান এসেছে চারটা অ্যাপে (Quran Majeed, Dua & Ruqyah, One Ummah, Al Hadith) টেস্টারদের ধরা আসল বাগ থেকে (সংখ্যা আর build তারিখ `references/bug-taxonomy.md`-এর মাথায়)। সাধারণ "best practice" চেকলিস্টের বদলে এখানে আছে আমাদের টিমে যা সত্যিই বারবার ভেঙেছে।
+
+**কখন চালাবেন:** শুধু যখন ইউজার এই skill নাম ধরে চান (`/bug-hunter`, `$bug-hunter`, বা "bug-hunter skill দিয়ে…")। সাধারণ "টেস্ট করো", unit test লেখা বা কোড রিভিউয়ের অনুরোধে নিজে থেকে এই skill ধরবেন না; বেশিরভাগ টুল frontmatter দিয়েই এটা আটকায়, এই লাইন বাকিদের জন্য।
 
 ইউজারকে উত্তর দিন বাংলায় (টেকনিক্যাল টার্ম, UI-এর লেখা আর বাগের title ইংরেজিতে)।
 

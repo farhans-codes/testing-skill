@@ -1,0 +1,6 @@
+# Codex: skill নিজে থেকে চালু হবে না; শুধু `$bug-hunter` লিখলে চলবে।
+interface:
+  display_name: "Bug Hunter"
+  short_description: "Flutter QA: code + device bug hunt, test checklist, Notion-format bug reports"
+policy:
+  allow_implicit_invocation: false
