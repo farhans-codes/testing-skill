@@ -2,8 +2,8 @@
 """bugs.json + taxonomy_rules.json থেকে skill-এর references আবার তৈরি করে।
 
 চালানো (প্রজেক্টের মূল ফোল্ডার থেকে):
-    python3 -I flutter-bug-hunter/scripts/build_refs.py
-    python3 -I flutter-bug-hunter/scripts/build_refs.py --data /অন্য/data/ফোল্ডার
+    python3 -I bug-hunter/scripts/build_refs.py
+    python3 -I bug-hunter/scripts/build_refs.py --data /অন্য/data/ফোল্ডার
 
 যা তৈরি হয় (প্রতিবার পুরোটা নতুন করে লেখা হয়, হাতে এডিট করবেন না):
     references/bug-taxonomy.md

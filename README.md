@@ -1,4 +1,4 @@
-# Testing Skill (flutter-bug-hunter)
+# Testing Skill: Bug Hunter (`bug-hunter`)
 
 আমাদের টিমের আসল বাগ থেকে শেখা একটা QA skill। Claude, Codex বা অন্য যেকোনো AI coding agent-কে এটা দিলে সে Flutter অ্যাপে বাগ খোঁজে আর টিমের Notion ফরম্যাটে লিখে দেয়।
 
@@ -54,14 +54,14 @@
 
 ## ২. Install
 
-আপনার কাছে আছে `flutter-bug-hunter.zip`। ভেতরে একটাই ফোল্ডার: `flutter-bug-hunter/`। যে AI টুল ব্যবহার করেন, সেই অংশটা দেখুন।
+আপনার কাছে আছে `bug-hunter.zip`। ভেতরে একটাই ফোল্ডার: `bug-hunter/`। যে AI টুল ব্যবহার করেন, সেই অংশটা দেখুন।
 
 ### ক. Claude Code (terminal, VS Code বা desktop অ্যাপের Code tab)
 
 zip খুলে ফোল্ডারটা `~/.claude/skills/`-এ রাখুন:
 
 ```bash
-mkdir -p ~/.claude/skills && unzip -o ~/Downloads/flutter-bug-hunter.zip -d ~/.claude/skills/
+mkdir -p ~/.claude/skills && unzip -o ~/Downloads/bug-hunter.zip -d ~/.claude/skills/
 ```
 
 তারপর Claude Code নতুন করে খুলুন। Windows-এ ফোল্ডারটা রাখুন `C:\Users\<আপনার নাম>\.claude\skills\`-এ।
@@ -70,14 +70,14 @@ mkdir -p ~/.claude/skills && unzip -o ~/Downloads/flutter-bug-hunter.zip -d ~/.c
 
 ### খ. Claude অ্যাপ (claude.ai বা desktop অ্যাপের Chat)
 
-Settings → Capabilities → Skills → **Upload skill** → `flutter-bug-hunter.zip` বেছে নিন। এখানে কোড রিভিউ আর ফোনে টেস্ট সীমিত, কারণ চ্যাট আপনার প্রজেক্ট বা ফোন ধরতে পারে না; চেকলিস্ট আর বাগ রিপোর্ট পুরো কাজ করে।
+Settings → Capabilities → Skills → **Upload skill** → `bug-hunter.zip` বেছে নিন। এখানে কোড রিভিউ আর ফোনে টেস্ট সীমিত, কারণ চ্যাট আপনার প্রজেক্ট বা ফোন ধরতে পারে না; চেকলিস্ট আর বাগ রিপোর্ট পুরো কাজ করে।
 
 ### গ. OpenAI Codex (CLI বা অ্যাপ)
 
 একই ফোল্ডার, শুধু জায়গা আলাদা:
 
 ```bash
-mkdir -p ~/.codex/skills && unzip -o ~/Downloads/flutter-bug-hunter.zip -d ~/.codex/skills/
+mkdir -p ~/.codex/skills && unzip -o ~/Downloads/bug-hunter.zip -d ~/.codex/skills/
 ```
 
 তারপর Codex নতুন করে খুলুন। শুধু একটা প্রজেক্টে চাইলে `.codex/skills/`-এ রাখুন।
@@ -86,17 +86,17 @@ mkdir -p ~/.codex/skills && unzip -o ~/Downloads/flutter-bug-hunter.zip -d ~/.co
 
 Skill-টা শুধু Markdown ফাইল, তাই যে AI ফাইল পড়তে পারে সে-ই ব্যবহার করতে পারে।
 
-1. zip খুলে `flutter-bug-hunter/` ফোল্ডারটা কোথাও রাখুন (যেমন `~/ai-skills/`)।
+1. zip খুলে `bug-hunter/` ফোল্ডারটা কোথাও রাখুন (যেমন `~/ai-skills/`)।
 2. কাজ দেওয়ার সময় বলুন:
 
 ```text
-~/ai-skills/flutter-bug-hunter/SKILL.md পড়ো আর সেই নিয়ম মেনে এই প্রজেক্টের Tafseer ফিচারে বাগ খোঁজো।
+~/ai-skills/bug-hunter/SKILL.md পড়ো আর সেই নিয়ম মেনে এই প্রজেক্টের Tafseer ফিচারে বাগ খোঁজো।
 ```
 
 প্রতিবার বলতে না চাইলে প্রজেক্টের `AGENTS.md` (বা আপনার টুলের rules ফাইলে) এই লাইনটা যোগ করুন:
 
 ```text
-QA, বাগ খোঁজা, টেস্ট চেকলিস্ট বা বাগ রিপোর্টের কাজ হলে আগে ~/ai-skills/flutter-bug-hunter/SKILL.md পড়ো আর সেটা মেনে চলো।
+QA, বাগ খোঁজা, টেস্ট চেকলিস্ট বা বাগ রিপোর্টের কাজ হলে আগে ~/ai-skills/bug-hunter/SKILL.md পড়ো আর সেটা মেনে চলো।
 ```
 
 ### ঙ. GitHub থেকে (যিনি skill আপডেট করবেন)
@@ -120,13 +120,29 @@ cd testing-skill && ./install.sh
 
 ### Install হয়েছে কিনা দেখা
 
-AI-কে জিজ্ঞেস করুন: "তোমার কাছে flutter-bug-hunter skill আছে?" বা সরাসরি বলুন "QA করো"। সে skill-এর নাম বললে বা পূর্ণ টেস্টের কথা বললে কাজ করছে।
+- **Claude Code:** বার্তার ঘরে `/bug` লিখুন; তালিকায় `bug-hunter` এলে install ঠিক আছে।
+- **Codex:** বার্তার ঘরে `$bug` লিখুন; তালিকায় `bug-hunter` এলে ঠিক আছে।
+- **অন্য AI:** জিজ্ঞেস করুন "তোমার কাছে bug-hunter skill আছে?" বা সরাসরি বলুন "QA করো"। সে skill-এর নাম বা পূর্ণ টেস্টের কথা বললে কাজ করছে।
+
+তালিকায় না এলে টুলটা পুরো বন্ধ করে আবার খুলুন। আগের নাম `flutter-bug-hunter` দিয়ে install করা থাকলে নতুন `install.sh` সেটা সরিয়ে দেয়; হাতে install করলে পুরোনো ফোল্ডারটা নিজে মুছে দিন, নইলে দুটো skill দেখাবে।
 
 ---
 
 ## ৩. ব্যবহার
 
-অ্যাপের প্রজেক্ট ফোল্ডারে AI খুলে সাধারণ ভাষায় বলুন। "skill" শব্দটা বলার দরকার নেই।
+### Skill কীভাবে চালু হয়
+
+**সাধারণ বাক্যেই চলে।** অ্যাপের প্রজেক্ট ফোল্ডারে AI খুলে স্বাভাবিকভাবে বলুন ("এই ফিচারে বাগ খোঁজো", "QA করো", "ফোনে টেস্ট করো")। skill-এর বর্ণনার সাথে মিললে AI নিজেই skill চালু করে; "skill" শব্দটা বা কোনো চিহ্ন লাগে না।
+
+**নিশ্চিত হতে চাইলে নাম ধরে ডাকুন:**
+
+| টুল | লিখুন |
+|---|---|
+| Claude Code | `/bug-hunter Tafseer ফিচারটা টেস্ট করো` |
+| Codex | `$bug-hunter Tafseer ফিচারটা টেস্ট করো` |
+| অন্য AI | `bug-hunter skill ব্যবহার করে Tafseer ফিচারটা টেস্ট করো` |
+
+নাম ধরে ডাকা ভালো যখন বাক্যটা অস্পষ্ট ("এটা একটু দেখো"), একই ধরনের অন্য skill (যেমন অন্য code review skill) ইনস্টল আছে, বা প্রথমবার ব্যবহার করছেন। নিচের উদাহরণগুলোর সামনে `/bug-hunter` বা `$bug-hunter` বসালেও একই কাজ হবে।
 
 ### পূর্ণ টেস্ট: কোড + ডিভাইস (default, সবচেয়ে নির্ভুল)
 
@@ -228,7 +244,7 @@ Install করা কপিতে কিছু বদলাবেন না; ব
 
 ```text
 testing-skill/
-├── flutter-bug-hunter/        ← skill (এটাই install হয়)
+├── bug-hunter/        ← skill (এটাই install হয়)
 │   ├── SKILL.md               ← মূল নিয়ম (হাতে লেখা)
 │   ├── references/            ← বাগের ধরন, কৌশল, অ্যাপের প্রোফাইল (বেশিরভাগ তৈরি করা)
 │   ├── examples/              ← টিমের আসল বাগের উদাহরণ
@@ -237,7 +253,7 @@ testing-skill/
 │   ├── bugs.json              ← সব বাগ
 │   ├── raw_lines.json         ← Notion-এর হুবহু লাইন
 │   └── taxonomy_rules.json    ← ধরন, চেক, কৌশল (হাতে লেখা)
-├── dist/flutter-bug-hunter.zip
+├── dist/bug-hunter.zip
 ├── install.sh
 └── make_zip.sh                ← নতুন zip বানায়
 ```
@@ -248,7 +264,7 @@ testing-skill/
 2. references নতুন করে বানান:
 
 ```bash
-python3 flutter-bug-hunter/scripts/build_refs.py
+python3 bug-hunter/scripts/build_refs.py
 ```
 
 3. নতুন zip বানান আর নিজের কম্পিউটারে বসান:
@@ -257,9 +273,9 @@ python3 flutter-bug-hunter/scripts/build_refs.py
 ./make_zip.sh && ./install.sh
 ```
 
-4. commit করে push দিন, আর নতুন `dist/flutter-bug-hunter.zip` টিমকে পাঠান।
+4. commit করে push দিন, আর নতুন `dist/bug-hunter.zip` টিমকে পাঠান।
 
-কাজের ইতিহাস আর সিদ্ধান্তগুলো `SKILL_PLAN.md` আর `SKILL_DESIGN.md`-এ; পরীক্ষার ফল `flutter-bug-hunter-workspace/`-এ।
+কাজের ইতিহাস আর সিদ্ধান্তগুলো `SKILL_PLAN.md` আর `SKILL_DESIGN.md`-এ; পরীক্ষার ফল `bug-hunter-workspace/`-এ।
 
 ---
 
@@ -267,9 +283,9 @@ python3 flutter-bug-hunter/scripts/build_refs.py
 
 | সমস্যা | সমাধান |
 |---|---|
-| AI skill চেনে না | টুলটা পুরো বন্ধ করে আবার খুলুন। ফোল্ডারটা ঠিক জায়গায় আছে কিনা দেখুন: `~/.claude/skills/flutter-bug-hunter/SKILL.md` বা `~/.codex/skills/flutter-bug-hunter/SKILL.md` |
-| zip খুলে ফোল্ডারের ভেতরে আরেকটা একই নামের ফোল্ডার | ভেতরের ফোল্ডারটাই skills-এ রাখুন; `SKILL.md` থাকতে হবে `flutter-bug-hunter/`-এর ঠিক ভেতরে |
+| AI skill চেনে না | টুলটা পুরো বন্ধ করে আবার খুলুন। ফোল্ডারটা ঠিক জায়গায় আছে কিনা দেখুন: `~/.claude/skills/bug-hunter/SKILL.md` বা `~/.codex/skills/bug-hunter/SKILL.md` |
+| zip খুলে ফোল্ডারের ভেতরে আরেকটা একই নামের ফোল্ডার | ভেতরের ফোল্ডারটাই skills-এ রাখুন; `SKILL.md` থাকতে হবে `bug-hunter/`-এর ঠিক ভেতরে |
 | `adb devices`-এ ফোন নেই বা "unauthorized" | USB debugging চালু করুন, কেবল খুলে আবার লাগান, ফোনে "Allow USB debugging" চাপুন |
 | ফোনের font বা সেটিং বদলাতে পারছে না | কিছু ফোন (যেমন Oppo) এটা আটকায়; skill সেটা "হাতে দেখুন"-এ দেবে |
 | ভুল বা অপ্রাসঙ্গিক বাগ দিচ্ছে | পরিধি ছোট করুন, অ্যাপের নাম বলুন। ভুল প্যাটার্ন পেলে maintainer-কে জানান |
-| অন্য কাজে (যেমন সাধারণ code review) skill চালু হয়ে যাচ্ছে | বলুন "flutter-bug-hunter skill ব্যবহার কোরো না" |
+| অন্য কাজে (যেমন সাধারণ code review) skill চালু হয়ে যাচ্ছে | বলুন "bug-hunter skill ব্যবহার কোরো না" |

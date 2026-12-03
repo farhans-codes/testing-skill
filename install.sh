@@ -1,5 +1,5 @@
 #!/bin/bash
-# flutter-bug-hunter skill বসায়: Claude Code (~/.claude/skills) আর Codex (~/.codex/skills)।
+# bug-hunter skill বসায়: Claude Code (~/.claude/skills) আর Codex (~/.codex/skills)।
 #
 #   ./install.sh              -> দুটোতেই কপি করে (যেটার ফোল্ডার এই কম্পিউটারে আছে)
 #   ./install.sh --claude     -> শুধু Claude Code
@@ -8,8 +8,8 @@
 #   ./install.sh --dir <path> -> অন্য কোনো AI টুলের skills ফোল্ডারে
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-SRC="$ROOT/flutter-bug-hunter"
-NAME="flutter-bug-hunter"
+SRC="$ROOT/bug-hunter"
+NAME="bug-hunter"
 MODE=copy; TARGETS=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -33,9 +33,11 @@ if [ -f "$ROOT/data/bugs.json" ] && command -v python3 >/dev/null; then
 fi
 for T in "${TARGETS[@]}"; do
   mkdir -p "$T"; DEST="$T/$NAME"
-  if [ -e "$DEST" ] && [ ! -L "$DEST" ]; then
-    mv "$DEST" "$DEST.bak.$(date +%Y%m%d%H%M%S)"   # পুরোনো কপি মুছি না, সরিয়ে রাখি
-  fi
+  BK="$(dirname "$T")/skills-backup"   # skills ফোল্ডারের বাইরে, নইলে AI পুরোনো কপিটাও skill হিসেবে পড়ে
+  for OLD in "$DEST" "$T/flutter-bug-hunter"; do   # পুরোনো নামের কপিও সরাই (আগে নাম ছিল flutter-bug-hunter)
+    if [ -L "$OLD" ]; then rm -f "$OLD"
+    elif [ -e "$OLD" ]; then mkdir -p "$BK"; mv "$OLD" "$BK/$(basename "$OLD").$(date +%Y%m%d%H%M%S)"; echo "পুরোনো কপি সরানো হলো: $BK"; fi
+  done
   rm -f "$DEST"
   if [ "$MODE" = link ]; then ln -s "$SRC" "$DEST"; echo "symlink: $DEST -> $SRC"
   else cp -R "$SRC" "$DEST"; echo "কপি হলো: $DEST"; fi

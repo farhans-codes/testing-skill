@@ -1,6 +1,6 @@
 # Quran Majeed
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-02, 437টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-03, 437টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
 বাগ: **125** (fixed 111, open 11, dropped 3)
 

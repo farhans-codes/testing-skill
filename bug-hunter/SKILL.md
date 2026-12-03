@@ -1,10 +1,10 @@
 ---
-name: flutter-bug-hunter
+name: bug-hunter
 description: >-
   Flutter অ্যাপের QA ও বাগ খোঁজা, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। QA bug-hunting for Flutter apps. Default is a full test: review the code for user-visible bugs AND drive the running app on a simulator, emulator or USB phone, each confirming the other. Also: code review only (A), manual pre-release test checklist (B), device test only (C), writing a bug up in the team's Notion format (D). Bugs are saved to a `bug-list/` folder in the app's project. Use when the user asks to QA, bug-hunt or test an app, screen or feature, wants a test checklist, asks to test on a device, or wants a bug report written. Bangla triggers: "বাগ খোঁজো", "এই স্ক্রিন টেস্ট করো", "QA করো", "টেস্ট চেকলিস্ট দাও", "ফোনে টেস্ট করো", "বাগ রিপোর্ট লিখে দাও". Not for writing or running unit/widget tests, fixing a known bug, refactoring, general code or PR review, or non-Flutter projects. Has profiles for Quran Majeed, Dua & Ruqyah, One Ummah and Al Hadith; works for other Flutter apps too.
 ---
 
-# Flutter Bug Hunter (v0.10)
+# Bug Hunter (v0.11)
 
 এই skill-এর জ্ঞান এসেছে চারটা অ্যাপে (Quran Majeed, Dua & Ruqyah, One Ummah, Al Hadith) টেস্টারদের ধরা আসল বাগ থেকে (সংখ্যা আর build তারিখ `references/bug-taxonomy.md`-এর মাথায়)। সাধারণ "best practice" চেকলিস্টের বদলে এখানে আছে আমাদের টিমে যা সত্যিই বারবার ভেঙেছে।
 
@@ -229,7 +229,7 @@ Mode A-র মতোই `bug-list/<module>.md`-এ, একই ফরম্যা
 
 **এই ফোল্ডারে জ্ঞান বদলাবেন না।** `references/` (হাতে লেখা `report-format.md` আর `device-testing.md` বাদে) আর `examples/` তৈরি হয় উৎস repo-র `data/` থেকে `scripts/build_refs.py` দিয়ে; প্রতিটা ফাইলের মাথায় build তারিখ আছে। install করা কপিতে (`~/.claude/skills/…`, `~/.codex/skills/…`) `data/` থাকে না, তাই এখানে হাতে বদলালে পরের install-এ হারায় আর টিমের কপিগুলো আলাদা হয়ে যায়।
 
-ইউজার নতুন বাগ, প্যাটার্ন বা নিয়ম skill-এ যোগ করতে বললে: উৎস repo কোথায় জিজ্ঞেস করুন (যে ফোল্ডারে `data/taxonomy_rules.json` আর এই skill পাশাপাশি আছে), সেখানে বদলে `python3 flutter-bug-hunter/scripts/build_refs.py` চালান, তারপর `install.sh` (বা নতুন zip বানিয়ে টিমকে দিন)। উৎস না পেলে ফাইল এডিট না করে প্রস্তাবটা লিখে দিন। QA-র সময় `data/` লাগে না: references-এর সারাংশ আর প্রোফাইলের বর্ণনাই যথেষ্ট।
+ইউজার নতুন বাগ, প্যাটার্ন বা নিয়ম skill-এ যোগ করতে বললে: উৎস repo কোথায় জিজ্ঞেস করুন (যে ফোল্ডারে `data/taxonomy_rules.json` আর এই skill পাশাপাশি আছে), সেখানে বদলে `python3 bug-hunter/scripts/build_refs.py` চালান, তারপর `install.sh` (বা নতুন zip বানিয়ে টিমকে দিন)। উৎস না পেলে ফাইল এডিট না করে প্রস্তাবটা লিখে দিন। QA-র সময় `data/` লাগে না: references-এর সারাংশ আর প্রোফাইলের বর্ণনাই যথেষ্ট।
 
 ## সীমাবদ্ধতা
 

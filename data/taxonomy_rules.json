@@ -1,5 +1,5 @@
 {
-  "_readme": "হাতে লেখা জ্ঞান: ক্যাটাগরি, বাগ→ক্যাটাগরি ম্যাপ, প্যাটার্ন, চেক, code smell, টেস্টিং কৌশল। data/categorize.py আর flutter-bug-hunter/scripts/build_refs.py এই ফাইল পড়ে। প্রতিটা আইটেমের ids অবশ্যই bugs.json-এ থাকতে হবে (স্ক্রিপ্ট যাচাই করে)। রেঞ্জ লেখা যায়: \"QM-072..QM-125\"।",
+  "_readme": "হাতে লেখা জ্ঞান: ক্যাটাগরি, বাগ→ক্যাটাগরি ম্যাপ, প্যাটার্ন, চেক, code smell, টেস্টিং কৌশল। data/categorize.py আর bug-hunter/scripts/build_refs.py এই ফাইল পড়ে। প্রতিটা আইটেমের ids অবশ্যই bugs.json-এ থাকতে হবে (স্ক্রিপ্ট যাচাই করে)। রেঞ্জ লেখা যায়: \"QM-072..QM-125\"।",
   "categories": [
     {
       "key": "typography",
