@@ -42,4 +42,4 @@ for T in "${TARGETS[@]}"; do
   if [ "$MODE" = link ]; then ln -s "$SRC" "$DEST"; echo "symlink: $DEST -> $SRC"
   else cp -R "$SRC" "$DEST"; echo "কপি হলো: $DEST"; fi
 done
-echo "শেষ। Claude Code / Codex নতুন করে খুলুন, তারপর বলুন: \"এই স্ক্রিন টেস্ট করো\" বা \"বাগ খোঁজো\"।"
+echo "শেষ। Claude Code / Codex নতুন করে খুলুন, তারপর লিখুন: /bug-hunter <কী টেস্ট করবেন> (Codex-এ \$bug-hunter …)।"
