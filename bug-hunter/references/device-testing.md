@@ -24,7 +24,7 @@
 **শুরুর আগে (সব ডিভাইসে):**
 1. `adb devices -l` / simulator তালিকা দেখুন। একাধিক ডিভাইস থাকলে, বা ডিভাইসটা আসল ফোন হলে, ইউজারকে model আর serial দেখিয়ে একবার নিশ্চিত হোন কোনটায় টেস্ট হবে। এরপর **প্রতিটা adb কমান্ডে `-s <serial>`**।
 2. শুরুর অবস্থা পড়ে নোট করুন, যাতে ঠিক সেখানেই ফেরানো যায়: `settings get global wifi_on`, `settings get global mobile_data`, `settings get global airplane_mode_on`, `cmd uimode night`, `settings get system font_scale`, `settings get system time_12_24`; অ্যাপের ভেতরে যে setting বদলাবেন তার আগের মান।
-3. অ্যাপের ভাষা (স্ক্রিন দেখে) আর ইনস্টল করা build-এর `versionName`/`versionCode`/`lastUpdateTime` (`dumpsys package <pkg>`) নোট করুন, repo-র `pubspec.yaml` আর branch/commit-এর সাথে মেলান; মিল না থাকলে কোডের সন্দেহ ডিভাইসে না মিলতেও পারে, ফাইলের মাথায় দুটোই লিখুন। অ্যাপ যে ভাষায় খোলা সেই ভাষাতেই টেস্ট করুন (ভাষা বদলালে শেষে ফেরান)।
+3. অ্যাপের ভাষা (স্ক্রিন দেখে) আর ইনস্টল করা build-এর `versionName`/`versionCode`/`lastUpdateTime` (`dumpsys package <pkg>`) নোট করুন, repo-র `pubspec.yaml` আর branch/commit-এর সাথে মেলান; মিল না থাকলে কোডের সন্দেহ ডিভাইসে না মিলতেও পারে, ফাইলের মাথায় দুটোই লিখুন। অ্যাপ যে ভাষা আর theme-এ খোলা, পূর্ণ টেস্ট সেখানেই; তারপর পূর্ণ টেস্টে অ্যাপের বাকি সব ভাষা আর theme-এ ম্যাট্রিক্স পাস (`inventory.md` ধাপ ৬-ক)। শুরুর ভাষা আর theme নোট করুন, শেষে ফেরান।
 4. টেস্টের অ্যাপের package জেনে নিন। **প্রতিটা ট্যাপ-ব্যাচের আগে** `dumpsys window | grep mCurrentFocus` দিয়ে দেখুন সামনে সেই অ্যাপই আছে; call, অন্য অ্যাপের notification বা share sheet সামনে এলে ট্যাপ সেখানে পড়বে, তাই না মিললে থামুন, back দিয়ে ফিরুন।
 
 **চলার সময়:**

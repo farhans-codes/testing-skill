@@ -23,6 +23,7 @@ subagent চালানোর সুবিধা থাকলে চারট�
 | **A. Navigation** | router config (GoRouter, auto_route, `routes:`), `Navigator.push*`, `Get.to*`, named routes, bottom nav, tab, drawer, deep link, notification থেকে খোলা পেজ, onboarding | সব স্ক্রিন; প্রতিটায় পৌঁছানোর পথ (Path-এর ধরনে), কোন ফাইলে |
 | **B. Controls** | প্রতিটা স্ক্রিনের ট্যাপযোগ্য সব: button, icon button, menu item, `onTap`/`onLongPress`/`onPressed`, swipe/dismiss, bottom sheet, dialog, toggle, slider, picker, search field, pull-to-refresh, empty/error state | স্ক্রিন অনুযায়ী ফিচার; প্রতিটা কী করে এক লাইনে; যেগুলো অ্যাপের বাইরে যায় (`launchUrl`, share, store) আলাদা চিহ্ন দিয়ে |
 | **C. Visibility** | feature flag, remote config, `kDebugMode`/`kReleaseMode`, comment-out করা route বা মেনু, `Platform.isIOS/isAndroid`, ভাষা বা locale অনুযায়ী লুকানো, লগইন/premium শর্ত, `Visibility`/`Offstage`/`if (…)` দিয়ে লুকানো মেনু আইটেম | প্রতিটা আইটেম: দৃশ্যমান / লুকানো / শর্তসাপেক্ষ, আর শর্তটা কী |
+| **E. ভাষা আর থিম** (A-র সাথে একই এজেন্টকে দেওয়া যায়) | `supportedLocales`, l10n ফাইল (`lib/l10n/app_*.arb` বা সমতুল্য), অ্যাপের ভেতরের ভাষা বাছাইয়ের মেনু; `ThemeMode`, `darkTheme`, অ্যাপের ভেতরের theme বাছাই (light/dark/system, আলাদা রঙের theme), RTL ভাষা | অ্যাপ যত ভাষা আর যত theme সত্যিই ইউজারকে বাছতে দেয় তার তালিকা (কোথা থেকে বদলায় সহ) |
 | **D. Background আর আন্তঃসংযোগ** | notification, alarm/reminder, download, audio service, widget, background task; কোন setting কোন স্ক্রিনের আচরণ বদলায় (font, ভাষা, দেখানো/লুকানো toggle, theme) | স্ক্রিনে সরাসরি চোখে পড়ে না এমন ফিচার, আর "setting X → স্ক্রিন Y" তালিকা |
 
 subagent-দের বলুন: অনুমান নয়, কোডে যা আছে তাই; অনিশ্চিত হলে `?` দিয়ে চিহ্ন দাও। কোনো সন্দেহ বা বাগ খোঁজা এই ধাপের কাজ নয়।
@@ -63,6 +64,20 @@ subagent-দের বলুন: অনুমান নয়, কোডে য�
 
 `bug-list/checklist.md`-এ লিখুন (ফরম্যাট নিচে)। চ্যাটে শুধু এক বার্তা: "চেকলিস্ট: ৬২টা ফিচার (৫৭ দৃশ্যমান, ৩ লুকানো, ২ বাদ)। লুকানোগুলো: …"। ডিফল্টে না থেমে টেস্ট শুরু করুন; ইউজার আগেই "চেকলিস্ট আগে দেখাও" বললে তবেই থামুন।
 
+## ধাপ ৬-ক: ভাষা × থিম ম্যাট্রিক্স (বাধ্যতামূলক)
+
+অ্যাপ যত ভাষা আর যত theme বাছতে দেয়, **সবগুলোতে** টেস্ট হবে; শুধু যে ভাষা/theme-এ অ্যাপ খোলা ছিল তাতে নয়। আমাদের বাগের বড় অংশ (অনুবাদ নেই, ইংরেজি অঙ্ক, লেখা কাটা, dark-এ পড়া যায় না) শুধু অন্য ভাষা বা theme-এ দেখা যায়।
+
+- **তালিকা:** এজেন্ট E-র ফল ফোনে মিলিয়ে নিন (ভাষার মেনুতে আসলে যা আছে)। চেকলিস্টের মাথায় লিখুন: `ভাষা: বাংলা, English, العربية, اردو · theme: light, dark`। অ্যাপে theme বাছাই না থাকলে system dark/light দুটোই theme ধরুন (`device-testing.md`-এর dark কমান্ড)।
+- **দুই স্তরে টেস্ট:**
+  1. **পূর্ণ (functional) টেস্ট** একবার, প্রধান ভাষা আর প্রধান theme-এ (যেটায় অ্যাপ খোলা ছিল): চেকলিস্টের সব আইটেম, সব কৌশল।
+  2. **ম্যাট্রিক্স পাস** বাকি প্রতিটা ভাষা × প্রতিটা theme জোড়ায়: চেকলিস্টের প্রতিটা দৃশ্যমান স্ক্রিন খুলুন (আর প্রতিটা sheet/dialog/menu যতটা নিরাপদে খোলা যায়), স্ক্রিনশট + UI dump নিন, আর দেখুন: অনুবাদ নেই বা ভুল ভাষার শব্দ, অঙ্ক ভুল ভাষায় (known-behaviors মেনে), লেখা কাটা বা overflow, RTL-এ উল্টো না হওয়া icon/padding/alignment, dark-এ পড়া যায় না এমন রঙ বা সাদা ছবি, theme না মানা অংশ (সাদা background dark-এ), ভাষাভেদে লুকানো বা নতুন ফিচার। কোনো ভাষায় আলাদা ফিচার দেখা গেলে (শুধু ওই ভাষায় আছে) সেটার পূর্ণ টেস্ট ওই ভাষাতেই।
+- **ক্রম, যাতে কম বদলাতে হয়:** এক ভাষায় সব theme শেষ করে পরের ভাষায় যান। প্রতিটা বদলের পর ফিরে Home থেকে শুরু করুন (বাসি লেখা থাকলে সেটাও বাগ: T42)।
+- **চেকলিস্টে:** প্রতিটা স্ক্রিন আইটেমে ম্যাট্রিক্সের ফল, যেমন `ভাষা×theme: বাংলা/light ✅ · বাংলা/dark 🐞 … · English/light ✅ · English/dark ✅ · العربية/light 🐞 … · العربية/dark ⏭ (কারণ)`। কোনো জোড়া বাদ গেলে কারণ লিখুন; চুপচাপ বাদ নয়।
+- **বাগে:** কোন ভাষা/theme-এ দেখা গেল তা বর্ণনার শুরুতে শর্ত হিসেবে ("Dark mode-এ…", "English ভাষায়…"), আর Path সেই ভাষায় স্ক্রিনে যে নাম দেখা যায় তাই (`report-format.md`)। একই বাগ সব ভাষায় হলে একটাই লাইন।
+- **ফেরানো:** শেষে অ্যাপকে শুরুর ভাষা আর theme-এ ফেরান আর স্ক্রিনশট দিয়ে যাচাই করুন; system dark বদলালে সেটাও ফেরান।
+- **কভারেজে** আলাদা করে বলুন: "ম্যাট্রিক্স: ৪ ভাষা × ২ theme = ৮ জোড়া, ৮টাই হয়েছে"।
+
 ## ধাপ ৭: তালিকা ধরে টেস্ট আর কভারেজ
 
 - module ধরে টেস্ট (subagent-এ ভাগ করলে প্রত্যেকে তার module-এর চেকলিস্ট অংশ পায়)। প্রতিটা আইটেমের প্রতিটা "কোন টেস্ট লাগবে" চালান।
@@ -79,10 +94,12 @@ subagent-দের বলুন: অনুমান নয়, কোডে য�
 ```markdown
 > চেকলিস্ট: 2026-12-06 · পূর্ণ টেস্ট · Oppo CPH2223 · অ্যাপ v5.1.0 · কোড main@a1b2c3d · ফোনে মিলানো: হ্যাঁ
 > মোট ৬২ · দৃশ্যমান ৫৭ · লুকানো ৩ · বাদ ২ · critic: page class ৪১ / স্ক্রিন ৪০ (১টা অব্যবহৃত)
+> ভাষা: বাংলা, English · theme: light, dark · ম্যাট্রিক্স ৪/৪ জোড়া
 
 # 🔖 Bookmark
 
 ### 📁 Bookmark Folder List — `Home -> Bookmark Tab` (lib/bookmark/folder_list.dart)
+- ভাষা×theme: বাংলা/light ✅ · বাংলা/dark ✅ · English/light 🐞 Folder Dua Count Format Inconsistent · English/dark ✅
 - [x] Folder খোলা — ✅
 - [x] নতুন folder তৈরি [খালি অবস্থা, বড় font] — 🐞 Folder Dua Count Format Inconsistent
 - [x] Import/Export sheet — 🐞 🎨 Import Export Icons Mismatched
