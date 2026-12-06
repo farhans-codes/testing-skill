@@ -43,7 +43,6 @@ Your highest priority is to preserve every bug exactly as given, without halluci
 ### 5. Fix
 
 * Input-এ বন্ধনীতে fix থাকলে সেটাও casual Bangla-য় লেখো, অর্থ না বদলে: `(…করতে হবে)।` বা `(…থাকা লাগবে)।`
-* `(verify করতে হবে)` থাকলে হুবহু রাখো।
 * Input-এ fix না থাকলে নিজে থেকে fix বানাবে না, বন্ধনীও যোগ করবে না।
 
 ### 6. Platform label
