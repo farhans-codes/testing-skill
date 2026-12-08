@@ -21,6 +21,8 @@
 
 **fresh install আসল ফোনে:** Play Store-এর build থাকলে uninstall করলে অফলাইনে আর বসানো যায় না, আর repo-র build-এর signature আলাদা। তাই fresh অবস্থার পথ হলো `pm clear <pkg>` (হ্যাঁ পেলে); installed build repo-র চেয়ে আলাদা ভার্সন হলে কোড দেখে পাওয়া সন্দেহ `সম্ভবত` ধরুন।
 
+**কোন ডিভাইস:** USB-তে আসল ফোন লাগানো থাকলে টেস্ট সেটাতেই (উপরের নিয়ম মেনে); simulator/emulator শুধু ফোন না থাকলে বা ইউজার বললে।
+
 **শুরুর আগে (সব ডিভাইসে):**
 1. `adb devices -l` / simulator তালিকা দেখুন। একাধিক ডিভাইস থাকলে, বা ডিভাইসটা আসল ফোন হলে, ইউজারকে model আর serial দেখিয়ে একবার নিশ্চিত হোন কোনটায় টেস্ট হবে। এরপর **প্রতিটা adb কমান্ডে `-s <serial>`**।
 2. শুরুর অবস্থা পড়ে নোট করুন, যাতে ঠিক সেখানেই ফেরানো যায়: `settings get global wifi_on`, `settings get global mobile_data`, `settings get global airplane_mode_on`, `cmd uimode night`, `settings get system font_scale`, `settings get system time_12_24`; অ্যাপের ভেতরে যে setting বদলাবেন তার আগের মান।
@@ -117,7 +119,7 @@
 | T44 দীর্ঘ ব্যবহার | ⚠️ | ১০ বার খোলা-বন্ধ ✅ (`dumpsys meminfo <pkg>` আগে-পরে); ৩০ মিনিট ❌। |
 | T45 setting টিকে থাকে | ✅ | বদল → back দিয়ে বের হয়ে আবার খোলা → মেলানো। process-kill লাগলে emulator-এ `am force-stop`; আসল ফোনে `হাতে দেখুন`। |
 
-| T46 iOS-এ আলাদা pass | ✅ simulator | iOS simulator-এ একই স্ক্রিন; chip/placeholder-এর vertical alignment `zoom` করে। আসল iPhone ❌। |
+| T46 iOS-এ আলাদা pass | ✅ simulator | iOS simulator-এ একই স্ক্রিন; chip/placeholder-এর vertical alignment `zoom` করে। আসল iPhone-এ `adb`-র মতো ট্যাপের কমান্ড নেই: অস্থায়ী XCUITest helper (USB, 127.0.0.1) দিয়ে ট্যাপ/সোয়াইপ করুন, রান শেষে helper মুছে শেষ বার্তায় বলুন; helper বসানো না গেলে শুধু স্ক্রিনশট, বাকিটা `হাতে দেখুন`। |
 | T47 Share image আলাদা স্ক্রিন | ⚠️ | share preview/তৈরি ছবি পর্যন্ত ✅; কাউকে পাঠানো নয়। |
 | T48 Skeleton বনাম আসল কার্ড | ⚠️ | `screenrecord` করে frame; দ্রুত লোড হলে ধরা কঠিন, তখন "হাতে দেখুন"। |
 | T49 Redesign parity sweep | ⚠️ | পুরোনো build বা স্ক্রিনশট থাকলে তবেই। |
