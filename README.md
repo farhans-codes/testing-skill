@@ -5,7 +5,7 @@
 - **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৩৭টা আসল বাগ, ১০ ধরনের বাগ, ৫২টা টেস্ট কৌশল।
 - **যেখানে চলে:** Claude Code, Claude desktop/web অ্যাপ, OpenAI Codex, আর যেকোনো AI যে ফাইল পড়তে পারে।
 - **ভাষা:** উত্তর বাংলায়, বাগের title ইংরেজিতে।
-- **সংস্করণ:** v0.22 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
+- **সংস্করণ:** v0.23 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
 
 ---
 
@@ -160,6 +160,31 @@ rm -rf ~/.claude/skills/bug-hunter ~/.codex/skills/bug-hunter ~/.claude/skills/f
 | অন্য AI | `bug-hunter skill-এর SKILL.md পড়ে Tafseer ফিচারটা টেস্ট করো` |
 
 `/bug` বা `$bug` লিখলেই তালিকায় নামটা চলে আসে। নিচের উদাহরণগুলো Claude Code-এর; Codex-এ `/` বদলে `$` লিখুন। claude.ai বা desktop অ্যাপের Chat-এ upload করা skill-এ নাম ধরে ডাকার ব্যবস্থা টুলভেদে আলাদা হতে পারে; সেখানে লিখুন "bug-hunter skill দিয়ে …"।
+
+### কমান্ড
+
+`/bug-hunter`-এর পরে নিচের একটা ইংরেজি শব্দ লিখুন, তারপর পরিধি (Codex-এ `$bug-hunter`)। বাংলায় সাধারণ ভাষায় বললেও আগের মতোই কাজ করে।
+
+| কমান্ড | যা হবে |
+|---|---|
+| `/bug-hunter full Tafseer` | পূর্ণ টেস্ট: কোড পড়া আর ফোনে চালানো একসাথে (কিছু না লিখলেও এটাই) |
+| `/bug-hunter code lib/features/tafseer` | শুধু কোড রিভিউ, ফোন লাগে না |
+| `/bug-hunter device Tafseer` | শুধু ফোনে চালিয়ে টেস্ট |
+| `/bug-hunter checklist Bookmark` | হাতে টেস্ট করার চেকলিস্ট, চ্যাটে |
+| `/bug-hunter report <বর্ণনা>` | আপনার বর্ণনা টিমের ফরম্যাটে বাগ রিপোর্ট |
+| `/bug-hunter check-fix` | এইমাত্র করা fix-এর বদলটুকুই দেখে: বাগ সারল কিনা, নতুন কিছু ভাঙল কিনা |
+| `/bug-hunter continue` | আগের রান যেখানে থেমেছিল সেখান থেকে |
+| `/bug-hunter status` | চেকলিস্ট গুনে কতটা হয়েছে |
+| `/bug-hunter learn` | রান-লগ আর Notion-এর প্রতিক্রিয়া থেকে উন্নতির প্রস্তাব |
+
+### Fix দেখা (`/bug-hunter check-fix`)
+
+যে চ্যাটে বাগ fix করলেন সেখানেই চালান। skill শুধু বদলানো অংশ দেখে: commit না-করা বদল (`git diff`), আর সেটা না থাকলে শেষ commit। নির্দিষ্ট commit বা range-ও দেওয়া যায়: `/bug-hunter check-fix abc123`, `/bug-hunter check-fix main..HEAD`।
+
+- বদলানো ফাংশন/widget পুরো পড়ে, আর সেটা যারা ব্যবহার করে (caller) তাদেরও দেখে।
+- দেখে: মূল কারণ সারল নাকি শুধু উপসর্গ ঢাকা, কিনারার অবস্থা, অন্য জায়গায় নতুন ভাঙন, সব `.arb`-এ string, অ্যাপের নিজের button/লেখার মান।
+- ফোন লাগানো থাকলে আর fix-সহ build চললে শুধু ওই স্ক্রিনগুলো চালিয়ে দেখে।
+- উত্তর চ্যাটে: প্রথম লাইনে রায় (✅ / ⚠️ / ❌), তারপর সমস্যাগুলো `file:line`-সহ। `bug-list/` বা Notion-এ কিছু যায় না, কোডও বদলায় না।
 
 ### পূর্ণ টেস্ট: কোড + ডিভাইস (default, সবচেয়ে নির্ভুল)
 

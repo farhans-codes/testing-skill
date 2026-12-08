@@ -1,11 +1,11 @@
 ---
 name: bug-hunter
 description: >-
-  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, or a bug written in the team's Notion format. Saves bugs to `bug-list/` in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
+  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, a bug written in the team's Notion format, or check-fix (review only the change just made). Commands: full, code, device, checklist, report, check-fix, continue, status, learn. Saves bugs to `bug-list/` in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
 disable-model-invocation: true
 ---
 
-# Bug Hunter (v0.22)
+# Bug Hunter (v0.23)
 
 এই skill-এর জ্ঞান এসেছে চারটা অ্যাপে (Quran Majeed, Dua & Ruqyah, One Ummah, Al Hadith) টেস্টারদের ধরা আসল বাগ থেকে (সংখ্যা আর build তারিখ `references/bug-taxonomy.md`-এর মাথায়)। সাধারণ "best practice" চেকলিস্টের বদলে এখানে আছে আমাদের টিমে যা সত্যিই বারবার ভেঙেছে।
 
@@ -23,6 +23,22 @@ references-এর প্রতিটা চেকের পাশে বাগ�
 - **বাতিল (dropped) বাগ প্রমাণ নয়:** টিম যেটা "বাগ নয়" বলেছে তার id দিয়ে নতুন বাগের পক্ষে যুক্তি দেবেন না। `কাছাকাছি:` আর `রিগ্রেশন?:` শুধু একই অ্যাপের বাগে; স্ক্রিনটা পাশের অ্যাপেও থাকলে (যেমন One Ummah-র ভেতরের Quran/Tafseer) সেই অ্যাপের প্রোফাইলের খোলা বাগও একবার দেখুন।
 - **মিল না থাকলে id বসাবেন না।** নিজের জ্ঞান বা কোড পড়ে পাওয়া জিনিস বাদ দেবেন না; সেগুলো প্রায়ই সবচেয়ে কাজের। শুধু `তালিকার বাইরে` বলে চিহ্নিত করুন, যাতে টিম বোঝে কোনটা পরীক্ষিত প্যাটার্ন আর কোনটা নতুন পর্যবেক্ষণ।
 
+## কমান্ড (ইংরেজি শব্দ)
+
+`/bug-hunter`-এর পরের প্রথম শব্দ নিচের একটা হলে সেটাই মোড; বাকি লেখা পরিধি বা বাড়তি নির্দেশ (`/bug-hunter code lib/features/tafseer`)। কমান্ড শব্দ না থাকলে আগের মতো ইউজারের কথা থেকে মোড বাছুন (নিচের টেবিল); বাংলায় বললেও চলবে।
+
+| কমান্ড | মোড |
+|---|---|
+| `full [পরিধি]` (কিছু না লিখলেও এটাই) | পূর্ণ টেস্ট (A + C) |
+| `code [পথ/ফিচার]` | A. Code Review |
+| `device [ফিচার]` | C. Device Test |
+| `checklist [স্ক্রিন]` | B. Test Checklist |
+| `report <বর্ণনা>` | D. Bug Report |
+| `check-fix [commit/range]` | Fix Check: এইমাত্র করা fix-এর বদলটুকুই দেখা |
+| `continue` | আগের রানের প্রথম অবস্থাহীন আইটেম থেকে (`inventory.md` ধাপ ৭-ক) |
+| `status` | `checklist.md` গুনে সংখ্যায় অগ্রগতি; নতুন টেস্ট নয় |
+| `learn` | Learn |
+
 ## মোড বাছাই
 
 | ইউজার যা চায় | মোড | পড়বেন |
@@ -32,6 +48,7 @@ references-এর প্রতিটা চেকের পাশে বাগ�
 | কোনো স্ক্রিন বা ফিচার হাতে টেস্ট করার তালিকা | **B. Test Checklist** | `references/test-playbook.md`, `references/bug-taxonomy.md` (শুধু বাছা ক্যাটাগরির চেক) |
 | অ্যাপ চালিয়ে নিজে টেস্ট করা (সিমুলেটর, এমুলেটর বা USB-র ফোন) | **C. Device Test** | `references/device-testing.md`, `references/test-playbook.md` |
 | পাওয়া বাগ (বর্ণনা বা স্ক্রিনশট) রিপোর্ট আকারে লেখা | **D. Bug Report** | `references/report-format.md` |
+| `/bug-hunter check-fix`: এইমাত্র করা fix বা বদলটুকু ঠিক আছে কিনা আর নতুন কিছু ভাঙল কিনা | **Fix Check** | নিচের "Fix Check" অংশ, `references/code-smells.md` (মেলা ক্যাটাগরি), অ্যাপের exception |
 | `/bug-hunter learn` বা "শেখো": আগের রান আর টিমের প্রতিক্রিয়া থেকে skill উন্নত করা | **Learn** | `references/learning.md`, `references/project-memory.md` |
 
 **বাগ সবসময় ফাইলে, টিমের ফরম্যাটে:** A, C, D যে মোডেই বাগ পান, লিখুন প্রজেক্টের `bug-list/<module>.md`-এ, `references/report-format.md`-এর হুবহু ফরম্যাটে। চ্যাটে সারাংশ; বাগ ৩টা বা কম হলে লাইনগুলোও চ্যাটে code block-এ দিন, যাতে ফাইল না খুলেই কপি করা যায়। টিম এখান থেকে সোজা Notion-এ কপি করে, তাই ফরম্যাট বদলালে তাদের হাতে ঠিক করতে হয়।
@@ -280,6 +297,32 @@ Mode A-র মতোই `bug-list/<module>.md`-এ, একই ফরম্যা
 - পর্যবেক্ষণটা ইউজারের, তাই Mode D-তে `তালিকার বাইরে` ট্যাগ বা প্যাটার্নের id লাগে না। শুধু খোলা বাগের সাথে ডুপ্লিকেট মিলিয়ে দেখুন।
 
 রিপোর্ট যায় `bug-list/<module>.md`-এ (নিয়ম `report-format.md`-এর "কোথায় লিখবেন" অংশে): একই module-এর বাগ একই ফাইলে, আলাদা `###` Section-এ; দুটো বাগের জন্য দুটো ফাইল নয়। চ্যাটে: বাগ ৩টা বা কম হলে লাইনগুলো code block-এ হুবহু, সাথে ফাইলের লিংক; বেশি হলে সারাংশ আর লিংক। Mode D-তে কোড পড়ার দরকার নেই; repo হাতে থাকলে শুধু স্ক্রিনের নাম/Path মিলিয়ে নিতে পারেন, কারণ খোঁজা Mode A-র কাজ। Notion-এ তোলা শুধু `references/notion.md`-এর নিয়মে, ইউজারের হ্যাঁ পেলে।
+
+## Fix Check: `check-fix` (শুধু এইমাত্র করা বদল)
+
+ইউজার একটা বাগ fix করার পরে এটা চালান। কাজ একটাই: **বদলানো অংশটুকু** দেখা। fix-টা সত্যিই বাগ সারায় কিনা, আর fix করতে গিয়ে নতুন কিছু ভাঙল কিনা। পুরো অ্যাপ বা পুরো ফিচার টেস্ট নয়; চেকলিস্ট, ভাষা×theme ম্যাট্রিক্স, রান-লগ আর Notion এই মোডে লাগে না।
+
+১. **কী বদলেছে বের করুন (শুধু পড়া; git-এ কিছু বদলাবেন না):** `git status --short`, `git diff`, `git diff --cached`, আর নতুন (untracked) ফাইল। working tree পরিষ্কার হলে শেষ commit (`git show HEAD`)। ইউজার commit বা range দিলে (`check-fix abc123`, `check-fix main..HEAD`) সেটাই। কিছুই না বদলালে সেটা বলে থামুন। generated ফাইল (`app_localizations*.dart`, `*.g.dart`, lock ফাইল) আলাদা করে দেখার দরকার নেই।
+২. **fix-টা কীসের:** এই চ্যাটে fix নিয়ে আগের কথা থাকলে সেখান থেকে (কোন বাগ, কী হওয়ার কথা); না থাকলে diff আর commit message থেকে অনুমান করে এক লাইনে লিখুন, আর অনুমান বলে চিহ্নিত করুন।
+৩. **পরিধি = বদলানো লাইন + যা তাদের ছোঁয়, এর বেশি নয়:**
+   - প্রতিটা বদলানো hunk-এর পুরো ফাংশন/widget পড়ুন (শুধু diff-এর লাইন নয়)।
+   - বদলানো ফাংশন, widget, provider, model field বা shared helper-এর **সব caller** grep করে দেখুন: অন্য জায়গা একই জিনিসের পুরোনো আচরণের উপর নির্ভর করত কিনা।
+   - theme, text scale, shared widget, l10n সেটআপের মতো গ্লোবাল বদল হলে Mode A ধাপ ৫-এর মতো আলাদা সতর্ক করুন আর কোন স্ক্রিন হাতে দেখতে হবে তার তালিকা দিন।
+৪. **যা যাচাই করবেন:**
+   - **বাগ সারল কি:** মূল কারণ ঠিক হয়েছে, নাকি শুধু উপসর্গ ঢাকা (🗄️ ধরনের ডেটার বাগ Flutter-এ regex/`replaceAll` দিয়ে ঢাকা হয়েছে কিনা)। একই বাগ একই কোড-পথের অন্য স্ক্রিনে থেকে গেল কিনা ("পরিবারের সবগুলো")।
+   - **কিনারার অবস্থা:** null/খালি তালিকা, ০/১/অনেক item, async-এর পরে `mounted`, ব্যর্থ হলে কী হয়, dispose/listener, দুবার চাপলে।
+   - **নতুন ভাঙন:** বদলানো শর্ত বা default অন্য caller-এ উল্টো ফল দেয় কিনা; সরানো কোড অন্য কোথাও লাগত কিনা।
+   - **Localization:** নতুন বা বদলানো string l10n key দিয়ে আসছে কিনা, আর key সব `lib/l10n/app_*.arb`-এ একই placeholder-সহ আছে কিনা।
+   - **অ্যাপের design-এর মান:** নতুন UI-তে shared button আর theme-এর লেখার size ব্যবহার হয়েছে কিনা।
+   - `code-smells.md`-এর মেলা ক্যাটাগরি শুধু বদলানো ফাইলে চালান।
+   - বদলানো কোডের সাথে সম্পর্ক নেই এমন পুরোনো বাগ খুঁজতে যাবেন না; চোখে পড়লে শেষে আলাদা এক লাইন ("fix-এর বাইরে, আগে থেকেই ছিল")।
+৫. **ডিভাইসে (থাকলে):** শুধু বদলে ছোঁয়া স্ক্রিনগুলো: বাগের মূল ধাপ আবার চালিয়ে দেখুন সেরেছে কিনা, তারপর ওই স্ক্রিনের পাশের ১-২টা কাজ। চলতি build-এ fix আছে কিনা আগে নিশ্চিত হোন (চলমান `flutter run` থাকলে hot reload/restart ইউজার করবেন; emulator/simulator-এ নিজে build করা যায়; আসল ফোনে নতুন build শুধু ইউজার বললে, `device-testing.md`)। fix-সহ build চালানো না গেলে ডিভাইসের অংশ বাদ দিন আর সেটা বলুন; পুরোনো build-এ দেখে "সারেনি" বলবেন না।
+৬. **আউটপুট চ্যাটে, ছোট:**
+   - প্রথম লাইনে রায়: `✅ fix ঠিক আছে` / `⚠️ fix কাজ করে, কিন্তু N টা সমস্যা` / `❌ বাগ সারেনি`।
+   - তারপর প্রতিটা সমস্যা এক-দুই লাইনে: কী হবে (ইউজার কী দেখবে), `file:line`, আর কী করলে ঠিক হবে। এখানে `file:line` মূল লেখাতেই থাকবে, কারণ পাঠক ডেভেলপার নিজে।
+   - শেষে: কী কী দেখা হয়েছে (ফাইল, caller কয়টা, ডিভাইসে কোন স্ক্রিন), আর কী দেখা যায়নি।
+   - fix-এর নিজের সমস্যা `bug-list/`-এ বা Notion-এ যায় না (কোডটা এখনো টিমের কাছে যায়নি)। fix-এর বাইরের পুরোনো বাগ ইউজার চাইলে তবে `bug-list/`-এ, Mode A-র নিয়মে।
+৭. কোড বদলাবেন না, commit বা stage করবেন না; ইউজার বললে তবেই সমস্যাগুলো ঠিক করুন।
 
 ## রক্ষণাবেক্ষণ
 
