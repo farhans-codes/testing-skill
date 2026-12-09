@@ -56,7 +56,7 @@
   - regex: `class .*Download.*(Button|Icon|Tile|Dialog)`
 - **`InkWell`/`IconButton`/`InkResponse` default splash সহ, যেখানে ডিজাইনে ripple নেই** → দৃষ্টিকটু ripple। (QM-013, DR-031, OU-006, AH-033)
   - regex: `InkWell\(|IconButton\(|InkResponse\(`
-- **`elevation:` বা `BoxShadow` FAB/PopupMenu/selected card-এ** → অতিরিক্ত shadow। (QM-014, QM-039, DR-007, AH-066, AH-187)
+- **`elevation:` বা `BoxShadow` FAB/PopupMenu/card-এ, যখন অ্যাপের বাকি একই জিনিসে নেই** → অতিরিক্ত shadow। (QM-014, QM-039, DR-007, AH-066, AH-187, OU-029, OU-034)
   - regex: `elevation:|BoxShadow\(`
 - **`Row`-এর ভেতরে `Text` কিন্তু `Expanded`/`Flexible` নেই, বা `maxLines`/`overflow` নেই (ইউজারের দেওয়া/অনূদিত টেক্সট)** → স্ক্রিনের বাইরে চলে যায় বা কেটে যায়। (QM-060, DR-029, AH-208, AH-209)
   - regex: `Text\(`
@@ -83,6 +83,10 @@
   - regex: `AnimatedSwitcher|AnimatedSize|TabBarView|AnimatedCrossFade`
 - **`hintStyle` নেই বা `style`-এর চেয়ে গাঢ়; `contentPadding` অসমান** → placeholder টাইপ করা লেখার মতো দেখায় বা নিচে নেমে থাকে। (AH-084, AH-202)
   - regex: `hintStyle:|hintText:|contentPadding:`
+- **পেজ, sheet বা dialog-এ theme-এর বদলে হাতে লেখা background রং** → ওই স্ক্রিনের background অ্যাপের বাকি স্ক্রিনের মতো হয় না। (OU-034, OU-039)
+  - regex: `backgroundColor:\s*(const\s+)?(Colors\.|Color\(0x)`
+- **একই ধরনের button/card/sheet-এ আলাদা আলাদা `BorderRadius.circular` মান, shared widget বা theme থেকে নয়** → এক sheet-এ button গোল, আরেকটায় চৌকো। (OU-040)
+  - regex: `BorderRadius\.circular\([0-9.]+`
 
 ## 4. Localization
 
@@ -157,6 +161,8 @@
   - regex: `SplashPage|SplashScreen|flutter_native_splash`
 - **theme বদলে পুরো widget tree rebuild (root-এ `setState`/একটাই বড় listener), `const`/আলাদা rebuild scope নেই** → Dark mode toggle ধীর ও lag করে। (AH-085, AH-126)
   - regex: `ThemeMode\.|themeMode:`
+- **এক dialog/sheet-এর `await …show()` বা `Navigator.pop`-এর ঠিক পরেই আরেকটা `show…` (পরের কয়েক লাইন পড়ে দেখুন)** → আগেরটার বন্ধ হওয়ার animation শেষ হওয়ার আগেই পরেরটা ওঠে। (OU-036)
+  - regex: `await\s+(show\w*(Dialog|Sheet)|\w+(Dialog|Sheet)\.show)\w*|Navigator\.(of\(\w+\)\.)?pop\(`
 
 ## 7. Navigation / Scroll
 

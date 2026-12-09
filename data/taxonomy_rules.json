@@ -1092,7 +1092,7 @@
           ]
         },
         {
-          "smell": "`elevation:` বা `BoxShadow` FAB/PopupMenu/selected card-এ",
+          "smell": "`elevation:` বা `BoxShadow` FAB/PopupMenu/card-এ, যখন অ্যাপের বাকি একই জিনিসে নেই",
           "grep": "elevation:|BoxShadow\\(",
           "why": "অতিরিক্ত shadow",
           "ids": [
@@ -1100,7 +1100,9 @@
             "QM-039",
             "DR-007",
             "AH-066",
-            "AH-187"
+            "AH-187",
+            "OU-029",
+            "OU-034"
           ]
         },
         {
@@ -1226,6 +1228,23 @@
           "ids": [
             "AH-084",
             "AH-202"
+          ]
+        },
+        {
+          "smell": "পেজ, sheet বা dialog-এ theme-এর বদলে হাতে লেখা background রং",
+          "why": "ওই স্ক্রিনের background অ্যাপের বাকি স্ক্রিনের মতো হয় না",
+          "grep": "backgroundColor:\\s*(const\\s+)?(Colors\\.|Color\\(0x)",
+          "ids": [
+            "OU-034",
+            "OU-039"
+          ]
+        },
+        {
+          "smell": "একই ধরনের button/card/sheet-এ আলাদা আলাদা `BorderRadius.circular` মান, shared widget বা theme থেকে নয়",
+          "why": "এক sheet-এ button গোল, আরেকটায় চৌকো",
+          "grep": "BorderRadius\\.circular\\([0-9.]+",
+          "ids": [
+            "OU-040"
           ]
         }
       ],
@@ -2030,6 +2049,14 @@
           "ids": [
             "AH-085",
             "AH-126"
+          ]
+        },
+        {
+          "smell": "এক dialog/sheet-এর `await …show()` বা `Navigator.pop`-এর ঠিক পরেই আরেকটা `show…` (পরের কয়েক লাইন পড়ে দেখুন)",
+          "why": "আগেরটার বন্ধ হওয়ার animation শেষ হওয়ার আগেই পরেরটা ওঠে",
+          "grep": "await\\s+(show\\w*(Dialog|Sheet)|\\w+(Dialog|Sheet)\\.show)\\w*|Navigator\\.(of\\(\\w+\\)\\.)?pop\\(",
+          "ids": [
+            "OU-036"
           ]
         }
       ],
