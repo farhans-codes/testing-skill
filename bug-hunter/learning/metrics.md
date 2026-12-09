@@ -40,3 +40,25 @@ skill-এর 06/12/26 পূর্ণ টেস্টের পরে হাত�
 - পাওয়া ধরন: (১) চেকলিস্ট শেষে script দিয়ে ✅ ভরা; (২) একই অ্যাপের আগের bug-hunter row-এর খোলা বাগ আবার তোলা (QM: Duplicate Reciter 03/12+06/12, Deleted Plan Keeps Reminder 03/12+06/12, Qibla Asks Location Again 03/12+06/12, Share Title Overlaps QR Caption 03/12+07/12); (৩) আসল iPhone-এ ট্যাপের টুল নেই; (৪) Notion comment পরে বদলানো যায় না; (৫) ফোন লাগানো থাকলে simulator নয়।
 - নজরে রাখুন: QM-এ জানা বাগ (মোছা প্ল্যানের reminder থেকে যায়) থাকায় টেস্ট প্ল্যানে reminder চালু না করা (১বার, QM); ইউজারের "bookmark/pin/note/login বাদ রাখার দরকার নেই" (১বার, QM, ওই ফোনের জন্য বলা); One Ummah 06/12-এর সাদা ১৩টা এখনো সাদা।
 - গৃহীত (v0.23, ইউজার "সবগুলো হ্যাঁ"): ১ `inventory.md` ৭-ক-৮ (script দিয়ে ✅ নয়), ২ `notion.md` ৩-৪ (আগের row-এর সাথে মিলানো), ৩ `device-testing.md` (ফোন থাকলে ফোনেই), ৪ `device-testing.md` T46 (আসল iPhone-এ XCUITest helper), ৫ `notion.md` (comment-এর আগে caption মিলানো)। বাতিল: নেই।
+
+## 2026-12-09 · মানুষের টেস্টের সাথে মিলানো (One Ummah, Notion "08/12/2026 - farhan")
+একই দিনের মানুষের ১৩টা বাগ বনাম skill-এর "08/12/26 - One Ummah - bug-hunter" row। ধরেছে ২, আংশিক ২, মিস ৯।
+| মানুষের বাগ | skill | কেন মিস |
+|---|---|---|
+| OU-030 Salah-র Method chip | ধরেছে | |
+| OU-038 Jump-এর দুই button-এর লেখা | ধরেছে | |
+| OU-032 Permission আর icon-এর অমিল | আংশিক (onboarding-এ "Update Failed" toast ধরেছে) | warning আর icon মিলানো হয়নি |
+| OU-040 Button-এর কোনা অসমান | আংশিক (শুধু Hadith Grade dialog) | sheet-এ sheet-এ তুলনা হয়নি |
+| OU-028 Settings-এর ad card | মিস | banner "donation link খোলে" বলে ⏭; চওড়া আর ফাঁক মাপা হয়নি |
+| OU-029 Our Apps-এর card | মিস | ✅ শুধু Back arrow-তে |
+| OU-031 Week/Month switcher | মিস | চাপলে বদলায় দেখে ✅ |
+| OU-033 Daily Reminder আসে না | মিস | switch আর সময় দেখে ✅, অপেক্ষা করা হয়নি |
+| OU-034 Notification details | মিস | permission না থাকায় পেজে যাওয়াই হয়নি |
+| OU-035 History-র empty state | মিস | খালি অবস্থা দেখা হয়েছে, সাজ মিলানো হয়নি |
+| OU-036 Hijri Adjust-এর দুই dialog | মিস | শুধু থেমে থাকা স্ক্রিনশট |
+| OU-037 Jump card-এর ফাঁকা | মিস | চাপলে খোলে দেখে ✅ |
+| OU-039 Mushaf sheet-এর স্টাইল | মিস | "sheet খোলে" দেখে ✅ |
+- মূল কারণ: চেকলিস্টের ২৩০৮ আইটেমের সবই control, চেহারার আইটেম ০।
+- এটা পুরো মিস-হার নয়: মানুষের টেস্ট ৪ মিনিটের এক ভিডিও, আর টিম এখনো বাগগুলোতে টিক বা কাটা দেয়নি। মানুষ কোন build-এ দেখেছে তা row-এ নেই।
+- গৃহীত (v0.26, ইউজার: "eta dekeh ektu skill ta upgrade kore nau"): `👁 চেহারা` আইটেম, permission-এর জন্য স্ক্রিন বাদ নয়, মিস-চেক ৭-১০, T13 আর T53, মানুষের row-এর সাথে মিলানো; ১৩টা বাগ `data/`-তে।
+- নজরে রাখুন: OU-031 আর OU-035 অংশত design-এর পছন্দ; টিম কাটলে মিস-চেক ৭-এর ওই দুই অংশ সরু করুন।
