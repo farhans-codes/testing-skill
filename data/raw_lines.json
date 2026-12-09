@@ -2622,6 +2622,84 @@
    "module": "# 🔔 Sadaqah Reminder",
    "section": "### 📄 Page: Home / Sadaqah Reminder Bottom Sheet",
    "page": "23/11/26"
+  },
+  "OU-028": {
+   "raw": "<b>\\[Ad Card Spacing & Width\\]</b> - <b>Path:</b> Home -> Main Menu -> Settings. Settings পেজের অ্যাডভার্টাইজমেন্ট কার্ডের নিচের স্পেসিং অনেক বেশি কিন্তু উপরের দিকে সমপরিমাণ গ্যাপ নেই, ফলে কার্ডগুলোর মধ্যবর্তী গ্যাপ ও অ্যাপবারের সাথে মার্জিন ইউনিফাইড মনে হচ্ছে না; এছাড়া নিচের অপশনগুলোর সাথে কার্ডটির উইডথ মিলছে না। (সবগুলো কার্ড ও অ্যাপবারের মধ্যকার মার্জিন/প্যাডিং ইউনিফাইড করতে হবে এবং অ্যাডভার্টাইজমেন্ট কার্ডের উইডথ নিচের অপশন কার্ডগুলোর সাথে সমান করতে হবে)। (00:15 - 00:30)",
+   "module": "# ⚙️ Settings",
+   "section": "### ⚙️ Settings Page",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-029": {
+   "raw": "<b>\\[Card Border & Shadow\\]</b> - <b>Path:</b> Home -> Features -> Apps. Our Apps সেকশনের প্রতিটি কার্ডে স্পষ্ট বর্ডার ও শ্যাডো দেখা যাচ্ছে, যা অ্যাপের অন্যান্য জায়গার ক্লিন ডিজাইনের সাথে মিলছে না। (কার্ড থেকে অপ্রয়োজনীয় শ্যাডো দূর করতে হবে এবং প্রয়োজন অনুযায়ী হালকা গ্রে কালারের বর্ডার দিয়ে স্টাইল কনসিস্টেন্ট করতে হবে)। (00:31 - 00:51)",
+   "module": "# 📱 Our Apps",
+   "section": "### 📱 Our Apps List",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-030": {
+   "raw": "<b>\\[Top Chips Text Overflow & Layout Breaking\\]</b> - <b>Path:</b> Home -> Salah. সালাহ পেজের টপবারে মেথড (\"Method: University of Islamic Sciences, Karachi\") এবং লোকেশন চিপের সাইজ অতিরিক্ত বড় হয়ে পুরো টেক্সট চলে আসায় ইউআই ব্রেক করেছে। (চিপের ভেতরের অতিরিক্ত লম্বা টেক্সটে Ellipsis ব্যবহার করে সাইজ অপটিমাইজ করতে হবে)। (00:58 - 01:15)",
+   "module": "# 🕌 Salah",
+   "section": "### 🕌 Salah Main Screen",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-031": {
+   "raw": "<b>\\[Week & Month Switcher Component\\]</b> - <b>Path:</b> Home -> Salah. Salah Tracking Progress-এ \"Week\" এবং \"Month\" অপশন দুটি আলাদা আলাদা বাটনের মতো হয়ে আছে। (আলাদা বাটন না রেখে দুটি অপশনকে একটি প্রোপার ট্যাব বার কম্পোনেন্টে রূপান্তর করতে হবে যেন স্মুথলি সুইচ করা যায়)। (01:16 - 01:28)",
+   "module": "# 🕌 Salah",
+   "section": "### 🕌 Salah Main Screen",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-032": {
+   "raw": "<b>\\[Notification Status Sync Issue\\]</b> - <b>Path:</b> Home -> Salah. অনবোর্ডিংয়ে পারমিশন দেওয়ার পরও নোটিফিকেশন এনেবল না হয়ে ওয়ার্নিং দেখাচ্ছে, অথচ সালাহ স্ক্রিনের লিস্টে সব প্রেয়ারের নোটিফিকেশন আইকন অন হয়ে আছে। (নোটিফিকেশনের ব্যাকএন্ড স্ট্যাটাসের সাথে ফ্রন্টএন্ড আইকন ও পারমিশন সিঙ্ক ফিক্স করতে হবে)। (01:29 - 01:58)",
+   "module": "# 🕌 Salah",
+   "section": "### 🕌 Salah Main Screen",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-033": {
+   "raw": "<b>\\[Daily Reminder Not Triggering\\]</b> - <b>Path:</b> Home -> Notification Center -> Settings. ডেইলি রিমাইন্ডার ১১:৩০-এ সেট করা থাকা সত্ত্বেও নির্ধারিত সময় পার হয়ে যাওয়ার পর কোনো নোটিফিকেশন আসছে না। (রিমাইন্ডারের নোটিফিকেশন ট্রিগার লজিক ইনভেস্টিগেট করে ফিক্স করতে হবে)। (01:59 - 02:09)",
+   "module": "# 🔔 Notification Center",
+   "section": "### ⚙️ Notification Settings",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-034": {
+   "raw": "<b>\\[Details Screen Background & Shadow\\]</b> - <b>Path:</b> Home -> Notification Center -> History -> Notification details. নোটিফিকেশন ডিটেইলস পেজের ব্যাকগ্রাউন্ড কালার অ্যাপের স্ট্যান্ডার্ড ব্যাকগ্রাউন্ড কালারের সাথে মিলছে না এবং অপ্রয়োজনীয় শ্যাডো দেখা যাচ্ছে। (ব্যাকগ্রাউন্ড কালার অ্যাপের বাকি পেজের সাথে ম্যাচ করাতে হবে এবং শ্যাডো ফিক্স করতে হবে)। (02:25 - 02:35)",
+   "module": "# 🔔 Notification Center",
+   "section": "### 📄 Notification Details",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-035": {
+   "raw": "<b>\\[History Empty State Design\\]</b> - <b>Path:</b> Home -> Notification Center -> History. নোটিফিকেশন হিস্ট্রির এম্পটি স্টেট ইউআই দেখতে অসম্পূর্ণ ও ড্রাফট মনে হচ্ছে। (একটি প্রোপার এবং সুন্দর এম্পটি স্টেট ইলাস্ট্রেশন/ডিজাইন ইমপ্লিমেন্ট করতে হবে)। (02:36 - 02:40)",
+   "module": "# 🔔 Notification Center",
+   "section": "### 📜 Notification History",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-036": {
+   "raw": "<b>\\[Modal Transition & Animation Flow\\]</b> - <b>Path:</b> Home -> Hijri Date Card -> Adjust. হিজরি ডেট অ্যাডজাস্ট করার ডায়ালগ ওপেন হওয়ার সময় আগের ডায়ালগ বা ব্যাকগ্রাউন্ড ট্রানজিশন ঠিকমতো হ্যান্ডেল হচ্ছে না; একটি পুরোপুরি বন্ধ হওয়ার আগেই আরেকটি ওভারল্যাপ হয়ে যাচ্ছে। (ডায়ালগ ওপেন ও ক্লোজের এনিমেশন ফ্লো ঠিক করতে হবে যেন আগেরটি সঠিকভাবে ক্লোজ হওয়ার পর পরের ডায়ালগটি স্মুথলি আসে)। (02:41 - 02:55)",
+   "module": "# 📅 Hijri Calendar",
+   "section": "### 🗓️ Adjust Hijri Date",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-037": {
+   "raw": "<b>\\[Jump Card Content Alignment\\]</b> - <b>Path:</b> Home -> Quran. টপ কুইক এক্সেস সেকশনে \"Jump\" কার্ডটির আইকন ও টেক্সটের নিচে অতিরিক্ত ফাঁকা জায়গা (Whitespace) রয়েছে। (আইকন এবং টেক্সট কার্ডের মাঝে মিডল অ্যালাইন করে এক্সট্রা ফাঁকা স্পেস কমাতে হবে)। (02:10 - 02:24)",
+   "module": "# 📖 Quran",
+   "section": "### 🏠 Al Quran Main Screen",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-038": {
+   "raw": "<b>\\[Button Typography Inconsistency\\]</b> - <b>Path:</b> Home -> Quran -> Jump. জাম্প বটম শীটের নিচের \"Jump to Tafseer\" এবং \"Jump to Ayah\" বাটন দুটির টেক্সট সাইজ সমান নয়। (দুটি বাটনের টেক্সট সাইজ সমান ও ইউনিফর্ম করতে হবে)। (02:56 - 03:05)",
+   "module": "# 📖 Quran",
+   "section": "### 🔍 Jump Bottom Sheet",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-039": {
+   "raw": "<b>\\[Mushaf Bottom Sheet Styling\\]</b> - <b>Path:</b> Home -> Quran -> Mushaf. মুসহাফ ভিউ বটম শীটটির কালার প্যাটার্ন এবং সার্বিক স্টাইলিং অ্যাপের অন্যান্য স্ট্যান্ডার্ড বটম শীটের ডিজাইনের সাথে মিলছে না। (বটম শীটের কালার ও স্টাইল অ্যাপের গ্লোবাল বটম শীটের সাথে কনসিস্টেন্ট করতে হবে)। (03:06 - 03:24)",
+   "module": "# 📖 Quran",
+   "section": "### 📑 Mushaf View Bottom Sheet",
+   "page": "08/12/2026 - farhan"
+  },
+  "OU-040": {
+   "raw": "<b>\\[Button Shape Inconsistency\\]</b> - <b>Path:</b> Home -> Quran. অ্যাপের বিভিন্ন ডায়ালগ ও বটম শীটে বাটনের শেপে অসঙ্গতি রয়েছে; কোথাও রাউন্ডেড বাটন (যেমন: Mushaf View), আবার কোথাও স্কয়ার বাটন (যেমন: Jump ও Bookmarks) ব্যবহার করা হয়েছে। (পুরো অ্যাপে একটি ইউনিফর্ম বাটন স্টাইল ও কর্নার রেডিয়াস মেনটেইন করতে হবে)। (03:28 - 04:00)",
+   "module": "# 📖 Quran",
+   "section": "### 🔘 Global UI Elements",
+   "page": "08/12/2026 - farhan"
   }
  },
  "unmatched": []

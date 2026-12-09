@@ -1,6 +1,6 @@
 # টেস্ট প্লেবুক (Mode B)
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-03, 437টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-09, 450টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
 প্রথম অংশ: **কৌশল** (কীভাবে টেস্ট করলে বাগ বেরোয়)। দ্বিতীয় অংশ: ক্যাটাগরি → কোন কৌশল। স্ক্রিন-নির্দিষ্ট চেকলিস্ট বানাতে কৌশলগুলো থেকে প্রাসঙ্গিকগুলো নিন, তারপর `bug-taxonomy.md`-এর চেক আইটেম দিয়ে ভরুন।
 
@@ -84,7 +84,7 @@ list item-এ দ্রুত ৩-৪ বার ট্যাপ করে back �
 
 ২-৩ মিনিট পরের সময় সেট করে অপেক্ষা (background ও kill দুই অবস্থায়); permission allow ও deny দুই অবস্থায় reminder পেজ; অ্যাপ kill করে notification ট্যাপ করে কোথায় নামে দেখা; অ-ইংরেজি ভাষায় notification-এর ভাষা। tap-এর পর back গুনুন তিন অবস্থায় (foreground, background, terminated): একবারে ফেরা উচিত; গন্তব্যের আগে Home ঝলকায় কিনা; একসাথে আসা কয়েকটার একটায় ট্যাপ করলে tray-র বাকিগুলো থাকে কিনা।
 
-ধরে: Notification / Reminder / Widget, Navigation / Scroll, Localization · আসল বাগ: AH-002…AH-004, QM-042, QM-066, AH-040, AH-048…AH-050
+ধরে: Notification / Reminder / Widget, Navigation / Scroll, Localization · আসল বাগ: AH-002…AH-004, QM-042, QM-066, AH-040, AH-048…AH-050, OU-033
 
 ### T14. Fresh install-এর default
 
@@ -192,7 +192,7 @@ fresh install → Prayer/Salah/Qibla/Calendar খুলুন → permission gat
 
 পেজ খোলা, tab/segment toggle (Week/Month, Arabic/Word by Word, Surah/Juz), expand/collapse: slide নাকি flash/fade, অ্যাপের বাকি জায়গার সাথে মেলে কিনা; tab বদলের সময় label কাঁপে বা header লাফায় কিনা; banner দেরিতে আসে কিনা।
 
-ধরে: UI consistency / Layout, Loading / Performance, Navigation / Scroll · আসল বাগ: QM-057, OU-010, AH-001, OU-011, QM-038, DR-031, AH-199, AH-201, AH-042, AH-068, AH-039, AH-047
+ধরে: UI consistency / Layout, Loading / Performance, Navigation / Scroll · আসল বাগ: QM-057, OU-010, AH-001, OU-011, QM-038, DR-031, AH-199, AH-201, AH-042, AH-068, AH-039, AH-047, OU-036
 
 ### T32. তারিখ / মধ্যরাত / timezone
 
@@ -320,13 +320,19 @@ Android-এ ঠিক থাকা স্ক্রিনগুলো iPhone-এ 
 
 ধরে: State / Logic / Interaction, UI consistency / Layout · আসল বাগ: AH-096, AH-113, AH-114, AH-212
 
+### T53. প্রতিটা স্ক্রিন শুধু চেহারার জন্য দেখা
+
+কিছু না চেপে পুরো স্ক্রিন (সবার উপর থেকে শেষ পর্যন্ত), প্রতিটা sheet আর dialog অ্যাপের নমুনা স্ক্রিনের পাশে রেখে দেখা: background, card-এর shadow/border/radius, চওড়া আর দুপাশের margin, উপর-নিচের ফাঁক, icon আর লেখার alignment, button-এর কোনা আর লেখার size, tab/switch-এর ধরন, empty state-এর সাজ।
+
+ধরে: UI consistency / Layout, Typography / Font · আসল বাগ: OU-028, OU-029, OU-031, OU-034, OU-035, OU-037…OU-040
+
 ## ক্যাটাগরি → কৌশল
 
 | ক্যাটাগরি | কৌশল |
 |---|---|
-| Typography / Font | T5, T6, T7, T27, T29, T41, T46, T51 |
+| Typography / Font | T5, T6, T7, T27, T29, T41, T46, T51, T53 |
 | Offline / Empty state | T1, T2, T3, T4, T11, T15, T21, T22, T24, T39 |
-| UI consistency / Layout | T8, T9, T15, T16, T20, T23, T25, T26, T27, T28, T29, T30, T31, T37, T40, T41, T46, T47, T49, T50, T51, T52 |
+| UI consistency / Layout | T8, T9, T15, T16, T20, T23, T25, T26, T27, T28, T29, T30, T31, T37, T40, T41, T46, T47, T49, T50, T51, T52, T53 |
 | Localization | T5, T8, T13, T26, T28, T42, T51 |
 | Audio / Video / Download | T3, T4, T10, T11, T12, T22, T24, T28, T38, T39, T43, T44 |
 | Loading / Performance | T16, T30, T31, T39, T44, T48 |

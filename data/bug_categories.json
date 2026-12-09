@@ -435,5 +435,18 @@
  "AH-244": "ui",
  "AH-245": "offline",
  "AH-246": "state",
- "AH-247": "state"
+ "AH-247": "state",
+ "OU-028": "ui",
+ "OU-029": "ui",
+ "OU-030": "ui",
+ "OU-031": "ui",
+ "OU-032": "notif",
+ "OU-033": "notif",
+ "OU-034": "ui",
+ "OU-035": "ui",
+ "OU-036": "loading",
+ "OU-037": "ui",
+ "OU-038": "typography",
+ "OU-039": "ui",
+ "OU-040": "ui"
 }

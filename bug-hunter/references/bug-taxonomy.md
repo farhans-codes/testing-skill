@@ -1,28 +1,28 @@
 # বাগ ট্যাক্সোনমি
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-03, 437টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-09, 450টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
-437টা আসল বাগ থেকে। প্রতিটা লাইনের শেষে বন্ধনীতে যে বাগ থেকে এসেছে তার id। বাছাই করা উদাহরণ `examples/real-bugs.md`-এ; প্রতিটা অ্যাপের খোলা বাগের বর্ণনা `apps/<app>.md`-এ।
+450টা আসল বাগ থেকে। প্রতিটা লাইনের শেষে বন্ধনীতে যে বাগ থেকে এসেছে তার id। বাছাই করা উদাহরণ `examples/real-bugs.md`-এ; প্রতিটা অ্যাপের খোলা বাগের বর্ণনা `apps/<app>.md`-এ।
 
 ## সূচি
 
 | # | ক্যাটাগরি | বাগ | কী নিয়ে |
 |---|---|---|---|
-| 1 | [Typography / Font](#1) | 79 | font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font। |
+| 1 | [Typography / Font](#1) | 80 | font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font। |
 | 2 | [Offline / Empty state](#2) | 27 | ইন্টারনেট বা ডেটাবেজ না থাকলে অ্যাপ কী দেখায়: ভুল/অস্পষ্ট মেসেজ, খালি স্ক্রিন, ক্যাশ কাজে না লাগা। |
-| 3 | [UI consistency / Layout](#3) | 141 | একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog। |
+| 3 | [UI consistency / Layout](#3) | 150 | একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog। |
 | 4 | [Localization](#4) | 23 | অনুবাদ না হওয়া লেখা, লম্বা অনুবাদে layout ভাঙা, সময়/তারিখের ফরম্যাট। |
 | 5 | [Audio / Video / Download](#5) | 14 | ডাউনলোড ব্যর্থতা ও অগ্রগতি, অডিও প্লেব্যাক, ভিডিও rotation, background player। |
-| 6 | [Loading / Performance](#6) | 24 | দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি। |
+| 6 | [Loading / Performance](#6) | 25 | দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি। |
 | 7 | [Navigation / Scroll](#7) | 23 | notification থেকে ঢোকা, back আচরণ, একাধিক push, scroller লাফানো, transition। |
-| 8 | [Notification / Reminder / Widget](#8) | 12 | reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync। |
+| 8 | [Notification / Reminder / Widget](#8) | 14 | reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync। |
 | 9 | [State / Logic / Interaction](#9) | 44 | নতুন ক্যাটাগরি। ভুল default, জোড়া লাগা state, ভুল ডেটা কপি, আগেভাগে success, validation নেই, release-এ ফাঁকা স্ক্রিন। |
 | 10 | [Content / Copy / Product UX](#10) | 50 | নতুন ক্যাটাগরি। ডেটার বানান ভুল, লেখার যতিচিহ্ন, অতিরিক্ত লম্বা label, নামের অসঙ্গতি, অপ্রয়োজনীয় বা অনুপস্থিত উপাদান। কোডের বাগ নয়, টেস্টারের চোখে ধরা পড়া বিষয়। |
 
 সংখ্যা বেশি মানে ওই ধরনের বাগ আমাদের অ্যাপে বেশি হয়, তাই সময় কম থাকলে উপরের দিক থেকে শুরু করুন। তবে অগ্রাধিকার ঠিক হয় প্রভাব দিয়ে (ক্র্যাশ/ডেটা ক্ষতি > কার্যকারিতা > UI), সংখ্যা দিয়ে নয়।
 
 <a id="1"></a>
-## 1. Typography / Font (79)
+## 1. Typography / Font (80)
 
 font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font।
 
@@ -90,7 +90,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] ইন্টারনেট চালু রেখেই প্রতিটা API-নির্ভর পেজ খোলা: ভুল করে "No Internet Connection" দেখায় কিনা। (AH-122)
 
 <a id="3"></a>
-## 3. UI consistency / Layout (141)
+## 3. UI consistency / Layout (150)
 
 একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog।
 
@@ -116,6 +116,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - লম্বা কনটেন্টে action control ভুল জায়গায়: "পড়া হয়েছে" tick কার্ডের মাথায়, আগের/পরের বাটন অনেক নিচে, multi-select-এর action শুধু App Bar-এ। (AH-055, AH-141, AH-161)
 - input-এর placeholder টাইপ করা লেখার চেয়ে গাঢ়, বা box-এর ভেতরে নিচে নেমে থাকে; keyboard এলে নিচের বাটন সরে যায়। (AH-084, AH-202, AH-073)
 - ভুল বা বিভ্রান্তিকর রং/icon: submit-এর আগেই option সবুজ, Facebook বাটনে Home icon, দুই empty state-এ একই illustration। (AH-043, AH-154, AH-093)
+- স্ক্রিনটা কাজ করে, কিন্তু তার চেহারা অ্যাপের বাকি স্ক্রিনের মতো নয়: card-এ বাড়তি shadow/border, পেজের background আলাদা, sheet-এর রং আর button-এর কোনা আলাদা, banner-এর চওড়া নিচের card-এর সমান নয়। (OU-028, OU-029, OU-034, OU-039, OU-040)
 
 **চেক আইটেম:**
 
@@ -143,6 +144,8 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] কোনো icon বা component নতুন ডিজাইনে বদলালে সেটা যত পেজে আছে সব খুলে মেলানো (Details বনাম Feed-এর settings icon)। (AH-160, AH-109, AH-192)
 - [ ] সবচেয়ে লম্বা কনটেন্ট খুলে দেখা: শেষে পৌঁছে মূল action (tick, আগের/পরের) হাতের কাছে কিনা, নাকি আবার উপরে scroll করতে হয়। (AH-055, AH-141)
 - [ ] প্রতিটা TextField: placeholder হালকা আর টাইপ করা লেখা গাঢ় কিনা, placeholder মাঝখানে কিনা, খালি রেখে save করলে field-এ লাল error state আসে কিনা, keyboard খুললে নিচের বাটন কোথায় যায়। (AH-084, AH-202, AH-149, AH-073)
+- [ ] পেজ, sheet আর dialog-এর background, card-এর shadow/border/radius আর button-এর কোনা অ্যাপের বাকি জায়গার মতো? (OU-029, OU-034, OU-039, OU-040)
+- [ ] Banner বা ad card-এর চওড়া নিচের card-এর সমান, আর উপরে-নিচে ফাঁক সমান? ছোট card-এর icon আর লেখা মাঝখানে, একপাশে বাড়তি ফাঁকা নেই? (OU-028, OU-037)
 
 <a id="4"></a>
 ## 4. Localization (23)
@@ -207,7 +210,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] ৩-৪টা বই একসাথে download-এ দিয়ে প্রথমটা, তারপর মাঝেরটা cancel করা: শুধু সেটাই থামে কিনা, বাকিগুলো চলে কিনা। (AH-092, AH-123)
 
 <a id="6"></a>
-## 6. Loading / Performance (24)
+## 6. Loading / Performance (25)
 
 দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি।
 
@@ -234,6 +237,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] tab বদল, search clear আর cold start স্ক্রিন রেকর্ড করে frame ধরে দেখা: কনটেন্টের আগে empty state বা বাড়তি splash ঝলকায় কিনা। (AH-124, AH-240)
 - [ ] Dark mode toggle করে সময় মাপা; reader-এ Next/Previous দ্রুত ৮-১০ বার চাপা; fast-scroll thumb ধরে টেনে রাখা। (AH-085, AH-126, AH-120, AH-081)
 - [ ] Tablet-এ skeleton-এর item সংখ্যা স্ক্রিন ভরে কিনা (ফোনের ৩টা item বড় স্ক্রিনে কম পড়ে)। (AH-236)
+- [ ] এক dialog বা sheet থেকে আরেকটা খুললে আগেরটা পুরো বন্ধ হয়ে তারপর পরেরটা আসে, মাঝে দুটো একসাথে দেখা যায় না? (OU-036)
 
 <a id="7"></a>
 ## 7. Navigation / Scroll (23)
@@ -270,7 +274,7 @@ notification থেকে ঢোকা, back আচরণ, একাধিক pu
 - [ ] onboarding-এর প্রতিটা ধাপে system back চাপা: crash বা হঠাৎ বন্ধ হয় কিনা। (AH-074)
 
 <a id="8"></a>
-## 8. Notification / Reminder / Widget (12)
+## 8. Notification / Reminder / Widget (14)
 
 reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync।
 
@@ -293,6 +297,7 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - [ ] অ্যাপে মান বদলে (হিজরি তারিখ adjust) সাথে সাথে home widget মিলিয়ে দেখা; widget-এর ডিজাইন অ্যাপের বর্তমান ডিজাইনের সাথে মেলে কিনা। (OU-026, OU-027)
 - [ ] প্রতিটা home widget picker-এর preview দেখে বসানো, তারপর দুটো পাশাপাশি মেলানো: background, লেখা, label; অ্যাপের ভেতরের "Add to home screen" বাটন কী করে। (AH-204…AH-206)
 - [ ] নতুন ধরনের reminder অন্তত একটা Oppo/Vivo/Xiaomi ডিভাইসে পরীক্ষা, পুরোনো (daily) notification-এর পাশাপাশি। (AH-222)
+- [ ] Reminder ২-৩ মিনিট পরের সময়ে দিলে সত্যিই আসে? permission-এর আসল অবস্থা, warning আর প্রতিটা switch/icon একই কথা বলে? (OU-032, OU-033)
 
 <a id="9"></a>
 ## 9. State / Logic / Interaction (44)
