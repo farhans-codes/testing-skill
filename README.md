@@ -2,10 +2,10 @@
 
 আমাদের টিমের আসল বাগ থেকে শেখা একটা QA skill। Claude, Codex বা অন্য যেকোনো AI coding agent-কে এটা দিলে সে Flutter অ্যাপে বাগ খোঁজে আর টিমের Notion ফরম্যাটে লিখে দেয়।
 
-- **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৫০টা আসল বাগ, ১০ ধরনের বাগ, ৫৩টা টেস্ট কৌশল।
+- **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৭৩টি বাগ রিপোর্ট, ১০ ধরনের বাগ, ৫৩টা টেস্ট কৌশল।
 - **যেখানে চলে:** Claude Code, Claude desktop/web অ্যাপ, OpenAI Codex, আর যেকোনো AI যে ফাইল পড়তে পারে।
 - **ভাষা:** উত্তর বাংলায়, বাগের title ইংরেজিতে।
-- **সংস্করণ:** v0.28 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
+- **সংস্করণ:** v0.40 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
 
 ---
 

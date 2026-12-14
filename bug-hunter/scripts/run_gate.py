@@ -28,6 +28,7 @@ ITEM = re.compile(r"^\s*- \[[ xX]\] ")
 MARK = re.compile("✅|🐞|⏭|🙈")
 SKIP = re.compile(r"⏭️?\s*\[(নিরাপত্তা|ইউজার|ডিভাইস|অনুমতি|সময়|অবস্থা)\]\s*\S")
 MATRIX = re.compile(r"^\s*- ভাষা\s*[×xX]\s*theme\s*:\s*(.*)$")
+VISUAL = re.compile(r"^\s*- \[[ xX]\] 👁\ufe0f?\s*চেহারা")
 
 
 def norm(text):
@@ -36,6 +37,36 @@ def norm(text):
 
 
 SKIP = re.compile(norm(SKIP.pattern))
+
+# Full runs declare each applicable comparison independently. A screen can have
+# several instances of a kind. The critic checks coverage against the inventory.
+MEASURE = r"\d+(?:[.,]\d+)?\s*(?:px|dp|pt|sp|%)"
+REVIEWS = {
+    "📐 মাপ": (MEASURE, "ফাঁক, icon, লেখা ও baseline-এর মাপ"),
+    "📐 অনুপাত": (
+        rf"X\s*=\s*\d+(?:[.,]\d+)?\s*/\s*{MEASURE}\s+"
+        rf"Y\s*=\s*\d+(?:[.,]\d+)?\s*/\s*{MEASURE}\s+"
+        rf"icon\s*=\s*{MEASURE}\s+text\s*=\s*{MEASURE}",
+        "X=<বাঁ>/<ডান>px Y=<উপর>/<নিচ>px icon=<দৃশ্যমান উচ্চতা>px text=<অক্ষরের উচ্চতা>px",
+    ),
+    "🎚 রং-গভীরতা": (r"#[0-9a-f]{6,8}\b|\d+(?:[.,]\d+)?\s*:\s*1", "রঙের hex বা contrast"),
+    "↕ scroll সীমা": (MEASURE, "শেষ উপাদান থেকে দৃশ্যমান কিনারা পর্যন্ত ফাঁক"),
+    "🎞 পরিবর্তন": (r"→|->", "আগের ছবি → মাঝের frame → পরের ছবি"),
+    "🔤 লেখা": (r"→|->", "একই তথ্যের নমুনা → বর্তমান, line break, format ও hierarchy"),
+}
+
+
+def review_item(line, mark, rest, seen, issues, n):
+    label = ITEM.sub("", line).split(" — ")[0].replace("\ufe0f", "").strip()
+    kind = label.partition(":")[0].strip()
+    if kind not in REVIEWS:
+        return
+    seen.add(kind)
+    pattern, hint = REVIEWS[kind]
+    if not label.partition(":")[2].strip():
+        issues.append(f"{n}: {kind}: কোন অংশ পরীক্ষা করেছেন লিখুন")
+    if mark in ("✅", "🐞") and not re.search(pattern, rest, re.I):
+        issues.append(f"{n}: {kind}: {hint} লিখুন")
 
 
 def status_of(line):
@@ -47,28 +78,38 @@ def status_of(line):
     return None, ""
 
 
-def count(path):
+def count(path, *, full=False):
     r = {"total": 0, "✅": 0, "🐞": 0, "⏭": 0, "🙈": 0,
-         "open": [], "bad_skip": [], "no_retry": [], "matrix": []}
+         "open": [], "bad_skip": [], "no_retry": [], "matrix": [], "visual": [], "reviews": []}
+    seen_reviews = set()
     lines = norm(Path(path).read_text(encoding="utf-8")).split("\n")
-    head = [x for x in lines if x.startswith(">")]
-    need_matrix = any("ভাষা:" in x and "theme:" in x for x in head)
-    section, has_matrix, has_items = None, False, False
-
-    def close():
-        if need_matrix and section and has_items and not has_matrix:
-            r["matrix"].append("%s: ভাষা×theme লাইন নেই" % section)
-
+    content = []
     fenced = False
     for n, line in enumerate(lines, 1):
         if line.startswith("```"):
             fenced = not fenced
-        if fenced:
-            continue
+        elif not fenced:
+            content.append((n, line))
+    head = [x for _, x in content if x.startswith(">")]
+    need_matrix = full or any(("ভাষা:" in x and "theme:" in x) or "পূর্ণ টেস্ট" in x for x in head)
+    need_matrix |= any(MATRIX.match(line) or re.match(r"^#+\s*ভাষা\s*[×xX]\s*theme", line)
+                       for _, line in content)
+    section, has_matrix, has_items, has_visual = None, False, False, False
+    saw_screen = False
+
+    def close():
+        if need_matrix and section and has_items and not has_matrix:
+            r["matrix"].append("%s: ভাষা×theme লাইন নেই" % section)
+        if need_matrix and section and has_items and not has_visual:
+            r["visual"].append(
+                "%s: আলাদা 👁 চেহারা — ✅/🐞 নমুনা → বর্তমান, background ও shadow-এর মিল/অমিল এবং ছবির নাম লিখুন। "
+                "গন্তব্য একত্র করবেন না। আলাদা ### ও - ভাষা×theme: লাইন দিন।" % section)
+
+    for n, line in content:
         if line.startswith("#"):
             close()
             section = line.strip("# ").strip() if line.startswith("### ") else None
-            has_matrix = has_items = False
+            has_matrix = has_items = has_visual = False
             continue
         m = MATRIX.match(line)
         if m:
@@ -83,7 +124,14 @@ def count(path):
         if not ITEM.match(line):
             continue
         r["total"] += 1
+        if section:
+            saw_screen = True
         mark, rest = status_of(line)
+        if full:
+            review_item(line, mark, rest, seen_reviews, r["reviews"], n)
+        if VISUAL.match(line) and mark:
+            comparison = re.search(r"\S\s*(?:→|->)\s*\S", rest[1:])
+            has_visual |= mark == "⏭" or (mark in ("✅", "🐞") and bool(comparison))
         short = "%d: %s" % (n, line.strip()[6:96])
         if mark is None:
             r["open"].append(short)
@@ -100,10 +148,20 @@ def count(path):
         if mark == "🙈" and len(rest.strip("🙈 ")) < 4:
             r["bad_skip"].append(short)
     close()
+    if need_matrix and r["✅"] + r["🐞"] and not saw_screen:
+        r["visual"].append("প্রতিটি দৃশ্যমান স্ক্রিনের জন্য আলাদা ### শিরোনাম দিন")
+    if full and r["✅"] + r["🐞"]:
+        for kind, (_, hint) in REVIEWS.items():
+            if kind not in seen_reviews:
+                r["reviews"].append(
+                    f"{kind}: <স্থান> — প্রতিটি প্রযোজ্য স্থানের জন্য {hint} লিখুন। "
+                    "পরিধিতে একেবারেই না থাকলে 🙈 ও কারণ দিন।")
     return r
 
 
 KINDS = (("open", "অবস্থা নেই"),
+         ("reviews", "তুলনার প্রমাণ বাকি"),
+         ("visual", "চেহারা যাচাই বাকি"),
          ("matrix", "ভাষা×theme বাকি"),
          ("bad_skip", "⏭/🙈-এর কারণ নেই বা নির্দিষ্ট তালিকার নয়"),
          ("no_retry", "⏭ কিন্তু দ্বিতীয় চেষ্টা (↺) হয়নি"))
@@ -144,7 +202,20 @@ def hook():
     """কোনো ভুল হলে থামতে দেয়: hook-এর নিজের সমস্যায় সেশন আটকানো চলবে না।"""
     data = json.load(sys.stdin)
     path = ACTIVE / (str(data.get("session_id")) + ".json")
+    here = Path(__file__).resolve()
+    sid = str(data.get("session_id"))
     if not path.exists():
+        # skill চালু (hook আছে) কিন্তু start হয়নি: চেকলিস্ট ছাড়া পূর্ণ টেস্ট শেষ বলা যাবে না
+        state = {"temp": None, "stuck": 1}
+        save(path, state)
+        print(json.dumps({"decision": "block", "reason": (
+            "bug-hunter: রান চালু (start) হয়নি, চেকলিস্টও নেই।\n"
+            "পূর্ণ টেস্ট (A + C) হলে: inventory.md ধরে <temp>/checklist.md বানান, তারপর\n"
+            "python3 -I \"" + str(here) + "\" start <temp> --session " + sid + "\n"
+            "আর সব আইটেম শেষ করুন।\n"
+            "শুধু Mode A/B/D, বা ইউজার থামতে বলেছেন হলে:\n"
+            "python3 -I \"" + str(here) + "\" pause --session " + sid + " --reason \"<মোড বা কারণ>\"")},
+            ensure_ascii=False))
         return
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("paused"):
@@ -153,12 +224,23 @@ def hook():
     if state.pop("wait", None):
         save(path, state)
         return
+    if not state.get("temp"):
+        state["stuck"] = state.get("stuck", 0) + 1
+        save(path, state)
+        if state["stuck"] > MAX_STUCK:
+            state["paused"] = "start হয়নি, %d বার আটকে ছেড়ে দেওয়া" % MAX_STUCK
+            save(path, state)
+            return
+        print(json.dumps({"decision": "block", "reason":
+            "bug-hunter: এখনো start হয়নি। চেকলিস্ট বানিয়ে start করুন, নয়তো pause --reason দিন।"},
+            ensure_ascii=False))
+        return
     temp = Path(state["temp"])
     if not temp.is_dir():
         return
     checklist = temp / "checklist.md"
     if checklist.exists():
-        r = count(checklist)
+        r = count(checklist, full=True)
         left, text = pending(r), report(r)
         if not left:
             path.unlink()
@@ -174,7 +256,6 @@ def hook():
         save(path, state)
         return
     save(path, state)
-    here = Path(__file__).resolve()
     reason = (
         "bug-hunter: টেস্ট শেষ হয়নি, তাই থামা যাবে না।\n" + text + "\n\n"
         "এখন রিপোর্ট বা প্রশ্ন নয়, পরের বাকি আইটেম ধরুন।\n"
@@ -185,7 +266,7 @@ def hook():
         "background-এ টেস্ট সত্যিই চললে নিচের কমান্ডে pause-এর জায়গায় wait।\n"
         "ইউজার থামতে বলে থাকলে, বা ফোন/টুল সত্যিই বন্ধ হলে:\n"
         "python3 -I \"" + str(here) + "\" pause --session "
-        + str(data.get("session_id")) + " --reason \"<কারণ>\"")
+        + sid + " --reason \"<কারণ>\"")
     print(json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False))
 
 
@@ -196,6 +277,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("check")
     p.add_argument("checklist")
+    p.add_argument("--full", action="store_true", help="পূর্ণ টেস্টে শিরোনাম অসম্পূর্ণ হলেও চেহারা ও ভাষা×theme যাচাই করে")
     p.add_argument("--all", action="store_true", help="বাকি সবগুলো দেখায়")
     p = sub.add_parser("start")
     p.add_argument("temp")
@@ -212,7 +294,7 @@ def main():
         except Exception as e:
             print("bug-hunter hook: %s" % e, file=sys.stderr)
     elif a.cmd == "check":
-        r = count(a.checklist)
+        r = count(a.checklist, full=a.full)
         print(report(r, 10 ** 6 if a.all else 5))
         sys.exit(1 if pending(r) else 0)
     elif a.cmd == "start":
