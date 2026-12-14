@@ -2700,6 +2700,210 @@
    "module": "# 📖 Quran",
    "section": "### 🔘 Global UI Elements",
    "page": "08/12/2026 - farhan"
+  },
+  "OU-041": {
+   "raw": "<b>\\[Mosque Background Image Alignment\\]</b> - <b>Path:</b> Home -> Top Card. 'Adjust Hijri Date' প্রম্পট ওপেন থাকলে Top Card-এর ব্যাকগ্রাউন্ডে থাকা মসজিদের ইমেজটি উপরের দিকে সরে যায় (misaligned হয়ে যায়)। প্রম্পটটি কেটে দিলে ইমেজটি আবার সঠিক পজিশনে ফিরে আসে। (প্রম্পট ওপেন থাকা অবস্থাতেও ব্যাকগ্রাউন্ড ইমেজের পজিশন ফিক্সড রাখতে হবে)। (00:27 - 00:47)",
+   "module": "# 🏠 Home",
+   "section": "### 🕌 Prayer Time Card & Header",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-042": {
+   "raw": "<b>\\[Date Hierarchy and Line Break\\]</b> - <b>Path:</b> Home -> Top Card. অ্যাপ ইংলিশ থাকা অবস্থায় '29 Ograhayon' দেখানো প্রয়োজন আছে কি না তা ডিসাইড করতে হবে। এছাড়া একই লাইনে থাকার কারণে '13 December' টেক্সটটি চেপে গেছে। ('13 December' টেক্সটটিকে সেকেন্ড লাইনে নিয়ে আসতে হবে এবং ইংলিশ ইন্টারফেসে বাংলা তারিখ রাখা হবে কিনা ডিসিশন নিতে হবে)। (00:48 - 01:05)",
+   "module": "# 🏠 Home",
+   "section": "### 🕌 Prayer Time Card & Header",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-043": {
+   "raw": "<b>\\[Location Pill Padding and Icon Size\\]</b> - <b>Path:</b> Home -> App Bar -> Location Pill. Location পিলের ভেতরে 'Dhaka' টেক্সটের উপরে ও নিচে গ্যাপ/প্যাডিং অনেক বেশি দেখাচ্ছে এবং ড্রপডাউন অ্যারো আইকনটি অনেক বেশি ছোট হয়ে আছে। \\[<b>iOS Problem</b>\\] (03:37 - 03:50)",
+   "module": "# 🏠 Home",
+   "section": "### 🕌 Prayer Time Card & Header",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-044": {
+   "raw": "<b>\\[Location Pill Height and Uneven Spacing\\]</b> - <b>Path:</b> Home -> App Bar -> Location Pill. Location পিলটির হাইট কিছুটা বেশি এবং বামের ফ্ল্যাগ আইকন ও ডানের অ্যারো আইকনের সাইড স্পেসিং ইউনিফাইড নয় (ডান পাশের গ্যাপ তুলনামূলক বেশি)। (পিলটির হাইট কিছুটা কমিয়ে দুই পাশের গ্যাপ/প্যাডিং ইউনিফাইড করতে হবে)। \\[<b>Android Problem</b>\\] (03:50 - 04:05)",
+   "module": "# 🏠 Home",
+   "section": "### 🕌 Prayer Time Card & Header",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-045": {
+   "raw": "<b>\\[Counter Box Background Color Contrast\\]</b> - <b>Path:</b> Home -> Ramadan Countdown. Ramadan Countdown কার্ডের ভেতরের কাউন্টার বক্সগুলোর (Days, Hours, Min, Sec) ব্যাকগ্রাউন্ড কালার অনেক বেশি ডার্ক হয়ে গেছে। (কাউন্টার বক্সের ব্যাকগ্রাউন্ড কালার কিছুটা হালকা/লাইট করে কনট্রাস্ট ঠিক করতে হবে)। (01:05 - 01:14)",
+   "module": "# 🏠 Home",
+   "section": "### ⏳ Ramadan Countdown",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-046": {
+   "raw": "<b>\\[Subtitle Multi-line & Text Clipping\\]</b> - <b>Path:</b> Home -> Features Grid. Feature কার্ডগুলোর সাবটাইটেল টেক্সট বড় হওয়ার কারণে দুই লাইনে র‍্যাপ হয়ে গেছে, ফলে কার্ডভেদে ফন্ট সাইজ আনইভেন দেখাচ্ছে। এছাড়া Calendar কার্ডে টেক্সট সেকেন্ড লাইনে আসায় 'Gregorian' শব্দের নিচের অংশ ('g' লেটারের ডিসেন্ডার) কেটে যাচ্ছে। (সাবটাইটেলগুলো এক লাইনে রাখতে হবে যাতে ফন্ট সাইজ ঠিক থাকে এবং কোনো টেক্সট কেটে না যায়)। (01:14 - 01:47)",
+   "module": "# 🏠 Home",
+   "section": "### 📑 Features Grid",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-047": {
+   "raw": "<b>\\[Scroll Up Overflow / Limit\\]</b> - <b>Path:</b> Home -> Salah Tracker. হোমপেজে স্ক্রল আপ করলে Salah Tracker সেকশনটি অতিরিক্ত উপরে উঠে যায়, যা দেখতে দৃষ্টিকটু লাগে। (স্ক্রল আপের একটি নির্দিষ্ট লিমিট রাখতে হবে যাতে নিচে ইউনিফাইড মার্জিনে সুন্দরভাবে আটকে থাকে)। (03:04 - 03:13)",
+   "module": "# 🏠 Home",
+   "section": "### 📊 Salah Tracker",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-048": {
+   "raw": "<b>\\[Button Text Length\\]</b> - <b>Path:</b> Home -> Notification Center. Notification Center-এর টপ সেকশনে বাটন লেবেল 'Allow Notifications' অপ্রয়োজনীয়ভাবে অনেক বড় হয়ে আছে। (বাটন টেক্সট ছোট করে শুধু 'Allow' করতে হবে)। (01:47 - 01:53)",
+   "module": "# 🔔 Notifications",
+   "section": "### ⚙️ Notification Center",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-049": {
+   "raw": "<b>\\[Icon and Text Spacing in Grid Cards\\]</b> - <b>Path:</b> Home -> Quran / Hadith / Dua -> Quick Access Grid. Quran, Hadith এবং Dua সেকশনের কুইক এক্সেস গ্রিড কার্ডগুলোতে আইকন একদম টপে এবং টেক্সট কার্ডের মাঝখানে থাকায় অতিরিক্ত ভার্টিক্যাল গ্যাপ তৈরি হচ্ছে। এছাড়া আইকন ও টাইটেল টেক্সট একে অপরের খুব বেশি কাছাকাছি লেগে আছে। (আইকন এবং টেক্সটের মাঝের ডিস্টেন্স বাড়াতে হবে এবং এক লাইনের টেক্সটের ক্ষেত্রে কার্ডের ভার্টিক্যাল গ্যাপ ইউনিফাইড করতে হবে)। (01:53 - 02:43)",
+   "module": "# 📱 Features Quick Access",
+   "section": "### ⚡ Quick Access Grid",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-050": {
+   "raw": "<b>\\[Donation Banner Top and Bottom Margin\\]</b> - <b>Path:</b> Home -> Settings. Settings পেজের টপে থাকা ডোনেশন স্লাইডার ব্যানারের উপরের তুলনায় নিচের মার্জিন/গ্যাপ অনেক বেশি। (ব্যানার স্লাইডারের উপরে ও নিচের গ্যাপ সমান এবং ইউনিফাইড রাখতে হবে, নিচের অতিরিক্ত গ্যাপ কমাতে হবে)। (02:43 - 03:03)",
+   "module": "# ⚙️ Settings",
+   "section": "### 🛠️ General Settings",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-051": {
+   "raw": "<b>\\[Button Icon Contrast Level\\]</b> - <b>Path:</b> Home -> Features -> Apps. 'Our Apps' পেজে কার্ডের ভেতরের 'Download' এবং 'Website' বাটনের আইকনগুলোর কালার কনট্রাস্ট অনেক কম/হালকা। (অন্যান্য আইকনের মতো এগুলোর কালার কনট্রাস্ট বাড়িয়ে ডার্ক ও স্পষ্ট করতে হবে)। (03:14 - 03:21)",
+   "module": "# 📱 Our Apps",
+   "section": "### 📦 App List",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-052": {
+   "raw": "<b>\\[Blank Grey Screen on Salah Page\\]</b> - <b>Path:</b> Home -> Features -> Salah. সালাহ (Prayer Times) পেজে ঢুকলে কোনো কনটেন্ট লোড হয় না এবং সম্পূর্ণ ব্ল্যাঙ্ক গ্রে (Grey) স্ক্রিন হয়ে আটকে থাকে। \\[<b>iOS Problem</b>\\] (05:01 - 05:26)",
+   "module": "# 🕌 Salah",
+   "section": "### 🕋 Salah Detail Page",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-053": {
+   "raw": "<b>\\[SQLite Exception Crash on Navigation\\]</b> - <b>Path:</b> Home -> Quran / Hadith / Dua. বটম নেভিগেশন বা ফিচার গ্রিড থেকে Quran, Hadith অথবা Dua-তে ট্যাপ করলে পেজ ওপেন না হয়ে <code>SqliteException (no such table: schedule_plans)</code> এরর মেসেজ শো করে। \\[<b>iOS Problem</b>\\] (04:15 - 04:54)",
+   "module": "# 🗄️ Database & Routing",
+   "section": "### 🔄 Tab Navigation",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-054": {
+   "raw": "<b>\\[AM/PM in Prayer Time Card\\]</b> - <b>Path:</b> Home. Home screen-এর Prayer Time Card এবং widget-এ Time-এর সাথে AM/PM শো করছে, যা Prayer Time-এ দরকার নেই। (Home widget এবং Prayer Time Card থেকে AM/PM লেখাটি remove করে দিতে হবে)। (00:00 - 00:15)",
+   "module": "# 🏠 Home",
+   "section": "### ⏱️ Prayer Time Card",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-055": {
+   "raw": "<b>\\[AM/PM in Prayer Time Card\\]</b> - <b>Path:</b> Home -> Calendar -> Islamic Calendar. Top Card-এর Prayer Time-এ (<code>02:52 PM - 05:13 PM</code>) AM/PM শো করছে। (এখান থেকেও AM/PM লেখাগুলো remove করে দিতে হবে)। (00:16 - 00:23)",
+   "module": "# 📅 Calendar",
+   "section": "### 🕌 Islamic Calendar",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-056": {
+   "raw": "<b>\\[Date Typography & Text Size\\]</b> - <b>Path:</b> Home -> Calendar -> Islamic Calendar. Top Card-এর Date Text এবং নিচের Subtitle Text (<code>Sunday, 3 Rajab, 1448</code> এবং <code>29 Ograhayon, 1433, 13 December 2025</code>) অনেক বেশি ছোট হয়ে গেছে, যার কারণে লেখা স্পষ্ট দেখা যাচ্ছে না। Salah এবং Home page-এর সাথে compare করলে এটি অনেক ছোট। (Salah ও Home page-এর card typography-এর সাথে মিল রেখে text size বড় এবং consistent করতে হবে)। (00:24 - 00:55)",
+   "module": "# 📅 Calendar",
+   "section": "### 🕌 Islamic Calendar",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-057": {
+   "raw": "<b>\\[Bangla Date Inclusion\\]</b> - <b>Path:</b> Home -> Calendar -> Islamic Calendar. Top Card-এ বাংলা তারিখ (<code>29 Ograhayon...</code>) রাখা প্রয়োজন বা যৌক্তিক কি না, তা reconsider করতে হবে। (বাংলা তারিখটি রাখা ঠিক হচ্ছে কি না তা review/justify করে দেখতে হবে)। (00:55 - 01:02)",
+   "module": "# 📅 Calendar",
+   "section": "### 🕌 Islamic Calendar",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-058": {
+   "raw": "<b>\\[Banner Capsule Button Alignment\\]</b> - <b>Path:</b> Home. Donation ও অন্যান্য ব্যানার ইমেজের ভেতরে থাকা ক্যাপসুল বাটনের টেক্সট (\"Donate\", \"Learn more\") এবং রাইট অ্যারো আইকনটি উল্লম্বভাবে মিডল অ্যালাইনড নয়, কিছুটা ওপরের দিকে শিফটেড মনে হচ্ছে। (ক্যাপসুলের ভেতরের টেক্সট ও আইকন প্রপারলি মিডল অ্যালাইন করতে হবে)। (00:00 - 00:22)",
+   "module": "# 🏠 Home",
+   "section": "### 🏠 Home Dashboard",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-059": {
+   "raw": "<b>\\[Bottom Nav Icon & Label Alignment\\]</b> - <b>Path:</b> Home. বটম নেভিগেশন বারের আইকনগুলোর সাইজ ইউনিফাইড মনে হচ্ছে না; বিশেষ করে \"Quran\" আইকনটি অন্যগুলোর তুলনায় ভিজ্যুয়ালি ছোট লাগছে এবং এর টেক্সট লেবেলটি বাকিগুলোর সাথে এক লাইনে না থেকে কিছুটা ওপরের দিকে ওঠা মনে হচ্ছে। (সবগুলো আইকনের ভিজ্যুয়াল ব্যালেন্স ও টেক্সট বেসলাইন অ্যালাইনমেন্ট ইউনিফাইড করতে হবে)। (01:54 - 02:20)",
+   "module": "# 🏠 Home",
+   "section": "### 🧭 Bottom Navigation Bar",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-060": {
+   "raw": "<b>\\[Inconsistent Spacing & Gap\\]</b> - <b>Path:</b> Home -> More -> Collection. অ্যাপ বার থেকে ব্যানার, ব্যানার থেকে ট্যাব বার, ট্যাব বার থেকে সার্চ বার এবং সার্চ বার থেকে ফোল্ডার লিস্টের মধ্যবর্তী ভার্টিক্যাল গ্যাপগুলো ইউনিফাইড নয়; ব্যানারের নিচের গ্যাপটি তুলনামূলক বেশি এবং ওপরের অংশ কম মনে হচ্ছে। (সব কম্পোনেন্টের মধ্যবর্তী প্যাডিং ও মার্জিন মিলিয়ে ইউনিফাইড স্পেসিং দিতে হবে)। (00:22 - 00:41)",
+   "module": "# 📂 Collection",
+   "section": "### 📑 Collection Page",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-061": {
+   "raw": "<b>\\[Three-Dot Menu & Card Padding\\]</b> - <b>Path:</b> Home -> Daily Ayah. কার্ডের টপ-রাইটে থাকা Three-dot মেনু আইকনটি স্ক্রিনের বেশি কর্নারে চলে গেছে এবং বামের টেক্সট (\"Aal-i-Imraan: 157\") সহ ওপরের ও দুই পাশের প্যাডিং/গ্যাপ ইউনিফাইড লাগছে না। (Three-dot আইকন ও টেক্সটকে ভেতরের দিকে এনে কার্ডের চারপাশের প্যাডিং ও মার্জিন ইউনিফাইড করতে হবে)। (00:42 - 01:00)",
+   "module": "# 📖 Daily Ayah",
+   "section": "### 📜 Daily Ayah Detail",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-062": {
+   "raw": "<b>\\[Excessive Bottom Scroll Spacing\\]</b> - <b>Path:</b> Home -> Quran. সুরার তালিকা স্ক্রল করে একদম শেষে গেলে বটম নেভিগেশন বার বা Last Read বারের নিচে অতিরিক্ত খালি জায়গা (অস্বাভাবিক গ্যাপ) থেকে যাচ্ছে; একই সমস্যা Surah, Hizb, Juz এবং Page—সবগুলো ট্যাবেই বিদ্যমান। (লিস্টের নিচের অতিরিক্ত বটম প্যাডিং/স্ক্রল গ্যাপ কমিয়ে স্বাভাবিক করতে হবে)। (01:00 - 01:36)",
+   "module": "# 🕌 Quran",
+   "section": "### 📖 Quran Index",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-063": {
+   "raw": "<b>\\[Empty State Layout & Alignment\\]</b> - <b>Path:</b> Home -> Hadith -> Downloaded. হাদিসের 'Downloaded' ট্যাবে থাকা এম্পটি স্টেটের (\"No downloaded books yet\" আইকন, টেক্সট ও বাটন) লেআউট ও পজিশনিং ঠিক নেই। (এম্পটি স্টেটের কম্পোনেন্টগুলোর প্লেসমেন্ট ও স্পেসিং ঠিক করতে হবে)। (01:37 - 01:53)",
+   "module": "# 📚 Hadith",
+   "section": "### 📥 Hadith Downloaded",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-064": {
+   "raw": "<b>\\[System Navigation Bar Background Color\\]</b> - <b>Path:</b> Home. iOS ডিভাইসে নিচের System Navigation Bar / Home Indicator এরিয়ার ব্যাকগ্রাউন্ড কালার অ্যাপের থিম/কালারের সাথে সিঙ্ক হচ্ছে না (সাদা স্ট্রিপ দেখা যাচ্ছে), যা অ্যান্ড্রয়েডে প্রোপারলি ম্যাচ করছে। (iOS-এ নিচের সিস্টেম ন্যাভ বারের কালার অ্যাপের কালারের সাথে সিঙ্ক করতে হবে)। \\[<b>iOS Problem</b>\\] (00:00 - 00:39)",
+   "module": "# 🏠 Home",
+   "section": "### 📱 System Navigation Bar",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-065": {
+   "raw": "<b>\\[Tablet Onboarding Layout\\]</b> - <b>Path:</b> App Launch -> Onboarding. Tablet ভার্সনে Onboarding স্ক্রিনগুলো ঠিকঠাকভাবে কাজ করছে না এবং প্রোপারলি অপ্টিমাইজ করা হয়নি। (ট্যাবলেট স্ক্রিনের জন্য অনবোর্ডিং পেজগুলো ফিক্স করতে হবে)। (00:40 - 00:54)",
+   "module": "# 🚀 Onboarding",
+   "section": "### 📱 Tablet Onboarding Flow",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-066": {
+   "raw": "<b>\\[Screen Auto-Rotation\\]</b> - <b>Path:</b> App Launch -> Onboarding. Onboarding ফ্লো-এর কোনো পেজেই Auto-rotate কাজ করছে না, স্ক্রিন Portrait মোডে লক হয়ে থাকছে। (অনবোর্ডিং স্ক্রিনে অটো-রোটেশন কাজ করাতে হবে)। (00:55 - 01:25)",
+   "module": "# 🚀 Onboarding",
+   "section": "### 📱 Tablet Onboarding Flow",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-067": {
+   "raw": "<b>\\[Date Text Line Wrapping\\]</b> - <b>Path:</b> Home. Prayer Time Top Card-এর Date টেক্সট (\"Monday, 4 Rajab\") এক লাইনে আসার মতো স্পেস থাকা সত্ত্বেও জোর করে দুই লাইনে ব্রেক হয়ে যাচ্ছে। (Date টেক্সট এক লাইনে রাখতে হবে এবং কার্ডের কম্পোনেন্টগুলো সাইজ অনুযায়ী প্রোপারলি বড় করতে হবে)। (01:34 - 01:46)",
+   "module": "# 🏠 Home",
+   "section": "### 📊 Dashboard (Tablet View)",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-068": {
+   "raw": "<b>\\[Donation Banner Card Width\\]</b> - <b>Path:</b> Home. নিচের Donation / Advertisement Card-টির Width স্ক্রিনের অন্যান্য Card-এর সাথে মিলছে না (অন্যান্য কার্ডের তুলনায় উইডথ কম মনে হচ্ছে)। (Donation Card-এর Width বাকি Card-গুলোর সাথে মিলিয়ে Full-width ও প্রোপারলি অ্যালাইন করতে হবে)। (01:47 - 02:04)",
+   "module": "# 🏠 Home",
+   "section": "### 📊 Dashboard (Tablet View)",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-069": {
+   "raw": "<b>\\[Prayer Card Tappable Area\\]</b> - <b>Path:</b> Home -> Salah. সালাহ ট্র্যাকিং লিস্টে পুরো Prayer Card-টিকেই Tappable করে রাখা হয়েছে, যার ফলে ভুলবশত যেকোনো জায়গায় টাচ লাগলেই ওয়াক্ত মার্ক বা আনমার্ক হয়ে যাচ্ছে। (পুরো কার্ড Tappable না রেখে শুধুমাত্র নির্দিষ্ট Radio Button-এ ট্যাপ করলেই যেন মার্ক/অন-অফ হয় সেই ব্যবস্থা করতে হবে)। (02:06 - 02:30)",
+   "module": "# 🕌 Salah",
+   "section": "### 📋 Daily Salah Tracker",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-070": {
+   "raw": "<b>\\[Prayer Time Notification Missing\\]</b> - <b>Path:</b> Home -> Notification Center -> Prayer & reminders -> Prayer Alerts. নির্ধারিত সময়ে সালাতের (Fajr) Prayer Time নোটিফিকেশন ডিভাইসে ট্রিগার হচ্ছে না। \\[<b>Android Problem</b>\\] (00:08 - 01:09)",
+   "module": "# 🕌 Salah & Notifications",
+   "section": "### ⏰ Prayer Alerts",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-071": {
+   "raw": "<b>\\[Advertisement Banner Layout & Placement\\]</b> - <b>Path:</b> Home -> Main Menu -> Settings. ট্যাবলেট স্ক্রিনে টপের Advertisement Banner-টি Full Width জুড়ে নেই, যার ফলে UI দেখতে দৃষ্টিকটু লাগছে। (ব্যানারটি Full Width করা অথবা স্ক্রিনের একদম Top-এ এত বড় ব্যানার না রেখে General Settings-এর উপরে/নিচে সুবিধাজনক পজিশনে relocate করা যেতে পারে)। (01:10 - 01:33)",
+   "module": "# ⚙️ Settings",
+   "section": "### 📱 Tablet Settings Screen",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-072": {
+   "raw": "<b>\\[Daily Reminder Notification Missing\\]</b> - <b>Path:</b> Home -> Notification Center -> Daily Reminder. নির্দিষ্ট সময় সেট করে নোটিফিকেশন অন রাখার পরও নির্ধারিত সময়ে ডিভাইসে Daily Reminder নোটিফিকেশন আসছে না। \\[<b>iOS Problem</b>\\] (01:48 - 02:05)",
+   "module": "# 🔔 Notification Center",
+   "section": "### 📅 Daily Reminder",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-073": {
+   "raw": "<b>\\[Daily Reminder Tap Redirection\\]</b> - <b>Path:</b> Device Notification Shade -> Daily Reminder Notification. Daily Reminder নোটিফিকেশনে ট্যাপ করলে কোনো নির্দিষ্ট পেইজ বা সংশ্লিষ্ট ফিচারে রিডাইরেক্ট না হয়ে শুধুমাত্র অ্যাপ ওপেন হচ্ছে; নোটিফিকেশনের নির্দিষ্ট কোনো Landing Action নেই। (02:08 - 02:32)",
+   "module": "# 🔔 Notification Center",
+   "section": "### 📅 Daily Reminder",
+   "page": "13/12/26 - farhan"
+  },
+  "OU-074": {
+   "raw": "<b>\\[Durud Reminder Switch State Sync Issue\\]</b> - <b>Path:</b> Home -> Notification Center -> Prayer & reminders -> Durud Reminder -> Manage. Notification Center লিস্ট স্ক্রিন থেকে Durud Reminder toggle switch অন করার পর 'Manage' স্ক্রিনে ঢুকলে দেখা যায় সুইচটি Off অবস্থায় রয়েছে (State ঠিকমতো Sync হচ্ছে না এবং আপডেট হতে অস্বাভাবিক দেরি হচ্ছে)। আবার Manage স্ক্রিনে switch অফ থাকা সত্ত্বেও ব্যাকগ্রাউন্ডে নোটিফিকেশন চলে আসে এবং বারবার টগল করলে \"Could not update notification settings. Please try again\" এরর দেখাচ্ছে। (03:13 - 04:06)",
+   "module": "# 🔔 Notification Center",
+   "section": "### 📿 Durud Reminder",
+   "page": "13/12/26 - farhan"
   }
  },
  "unmatched": []

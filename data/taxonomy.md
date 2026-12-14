@@ -2,30 +2,30 @@
 
 > এই ফাইল `data/categorize.py` দিয়ে তৈরি। হাতে এডিট করবেন না; `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট আবার চালান।
 
-মোট বাগ: **450** · fixed 290 · open 129 · dropped 31
+মোট বাগ: **484** · fixed 320 · open 133 · dropped 31
 
 ## সারাংশ
 
 | # | ক্যাটাগরি | সংখ্যা | ডিজাইনের অনুমান | Al Hadith | Dua & Ruqyah | One Ummah | Quran Majeed | open |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **Typography / Font** | 80 | ~70 | 16 | 0 | 7 | 57 | 10 |
+| 1 | **Typography / Font** | 84 | ~70 | 16 | 0 | 11 | 57 | 10 |
 | 2 | **Offline / Empty state** | 27 | ~28 | 6 | 4 | 0 | 17 | 5 |
-| 3 | **UI consistency / Layout** | 150 | ~27 | 102 | 13 | 14 | 21 | 51 |
-| 4 | **Localization** | 23 | ~19 | 12 | 0 | 3 | 8 | 12 |
+| 3 | **UI consistency / Layout** | 168 | ~27 | 102 | 13 | 32 | 21 | 52 |
+| 4 | **Localization** | 24 | ~19 | 12 | 0 | 4 | 8 | 12 |
 | 5 | **Audio / Video / Download** | 14 | ~11 | 2 | 7 | 1 | 4 | 2 |
-| 6 | **Loading / Performance** | 25 | ~8 | 18 | 2 | 4 | 1 | 5 |
-| 7 | **Navigation / Scroll** | 23 | ~7 | 14 | 2 | 1 | 6 | 7 |
-| 8 | **Notification / Reminder / Widget** | 14 | ~6 | 9 | 1 | 4 | 0 | 5 |
-| 9 | **State / Logic / Interaction** | 44 | নতুন | 29 | 6 | 4 | 5 | 11 |
-| 10 | **Content / Copy / Product UX** | 50 | নতুন | 39 | 3 | 2 | 6 | 21 |
+| 6 | **Loading / Performance** | 26 | ~8 | 18 | 2 | 5 | 1 | 4 |
+| 7 | **Navigation / Scroll** | 24 | ~7 | 14 | 2 | 2 | 6 | 7 |
+| 8 | **Notification / Reminder / Widget** | 17 | ~6 | 9 | 1 | 7 | 0 | 6 |
+| 9 | **State / Logic / Interaction** | 47 | নতুন | 29 | 6 | 7 | 5 | 14 |
+| 10 | **Content / Copy / Product UX** | 53 | নতুন | 39 | 3 | 5 | 6 | 21 |
 
 একটা বাগ একটাই (প্রধান) ক্যাটাগরিতে গোনা হয়েছে। অনেক বাগ দুই ক্যাটাগরি ছোঁয় (যেমন অফলাইন empty state-এর icon), তাই প্যাটার্ন/চেকে একই id অন্য ক্যাটাগরিতেও আসতে পারে।
 
-## 1. Typography / Font (80)
+## 1. Typography / Font (84)
 
 font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font।
 
-**বাগ:** QM-055, QM-056, QM-070, QM-072…QM-125, OU-001, OU-004, OU-005, OU-014, OU-020, OU-022, AH-012, AH-016, AH-038, AH-052, AH-075…AH-078, AH-083, AH-135, AH-142, AH-143, AH-195, AH-200, AH-226, AH-227, OU-038
+**বাগ:** QM-055, QM-056, QM-070, QM-072…QM-125, OU-001, OU-004, OU-005, OU-014, OU-020, OU-022, AH-012, AH-016, AH-038, AH-052, AH-075…AH-078, AH-083, AH-135, AH-142, AH-143, AH-195, AH-200, AH-226, AH-227, OU-038, OU-042, OU-046, OU-056, OU-067
 
 ### বারবার আসা প্যাটার্ন
 
@@ -39,6 +39,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - glyph ভাঙা: আরবি লাম-আলিফ (لا) ও কমা ভেঙে যায়, আরবি টেক্সটে বাড়তি দাগ, বাংলা মাত্রা অক্ষরের মাঝে আলাদা হয়ে যায়। (AH-078, AH-135, AH-143, AH-200)
 - একটা পেজ বা dialog-এর font বাকি অ্যাপের চেয়ে অস্বাভাবিক বড় (location permission পেজ, "Go to Hadith" popup); global text style লাগেনি। (AH-052, AH-075, AH-083)
 - আরবি ভাষায় সংখ্যা ভুল font-এ বা উল্টাপাল্টা রেন্ডার হয় (Note sheet, Create Plan-এর field)। (AH-226, AH-227)
+- জায়গা থাকা সত্ত্বেও ছোট লেখা (তারিখ, নাম) জোর করে দুই লাইনে ভাঙে, বিশেষ করে tablet-এ। (OU-067)
 
 ### চেক আইটেম
 
@@ -56,6 +57,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] reader-এ আরবি টেক্সটে লাম-আলিফ (لا), কমা আর হরকত খুঁটিয়ে দেখা; বাংলা dialog-এ মাত্রা জোড়া লাগে কিনা ("ভুল")। Android ও iOS দুটোতেই। (AH-078, AH-135, AH-143, AH-200)
 - [ ] কম খোলা পেজ (permission gate, jump/Go to popup) অন্য পেজের পাশে রেখে heading ও body-র size মেলানো। (AH-052, AH-075, AH-083)
 - [ ] আরবি/উর্দু ভাষায় সংখ্যাওয়ালা প্রতিটা field ও counter (তারিখ, হাদিস সংখ্যা, দিন) আর দুই লাইনের banner-এর line height। (AH-226, AH-227, AH-038)
+- [ ] তারিখ/নামের মতো এক টুকরো লেখা ফোন আর tablet দুই মাপে এক লাইনে থাকে? পাশে ফাঁকা জায়গা থাকতেও ভাঙলে বাগ। (OU-067)
 
 ## 2. Offline / Empty state (27)
 
@@ -91,11 +93,11 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] download শুরু করে মাঝপথে ইন্টারনেট বন্ধ করে ৩০ সেকেন্ড অপেক্ষা: Toast-এর লেখা মানুষের ভাষায়, নাকি exception-এর নাম? (AH-245)
 - [ ] ইন্টারনেট চালু রেখেই প্রতিটা API-নির্ভর পেজ খোলা: ভুল করে "No Internet Connection" দেখায় কিনা। (AH-122)
 
-## 3. UI consistency / Layout (150)
+## 3. UI consistency / Layout (168)
 
 একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog।
 
-**বাগ:** AH-005, QM-004, QM-006, QM-008, QM-011…QM-014, QM-016, QM-017, QM-020, QM-029, QM-036, QM-037, QM-039…QM-041, QM-045, QM-052, QM-060, QM-063, QM-068, DR-003, DR-006…DR-009, DR-012, DR-014, DR-016, DR-021, DR-022, DR-029, DR-031, DR-036, OU-006, OU-015, OU-017, OU-024, OU-025, AH-018, AH-019, AH-024, AH-025, AH-027, AH-033, AH-041…AH-045, AH-053, AH-055, AH-056, AH-060…AH-063, AH-066, AH-068, AH-069, AH-073, AH-079, AH-080, AH-082, AH-084, AH-086, AH-090, AH-091, AH-093, AH-094, AH-097…AH-102, AH-105, AH-109, AH-119, AH-128…AH-132, AH-137, AH-138, AH-140, AH-141, AH-144, AH-146, AH-147, AH-150, AH-153…AH-158, AH-160, AH-161, AH-164, AH-166, AH-170, AH-173, AH-175…AH-183, AH-186, AH-187, AH-192, AH-193, AH-196, AH-198, AH-199, AH-201, AH-202, AH-208, AH-209, AH-211, AH-218, AH-219, AH-223, AH-228…AH-235, AH-237…AH-239, AH-244, OU-028…OU-031, OU-034, OU-035, OU-037, OU-039, OU-040
+**বাগ:** AH-005, QM-004, QM-006, QM-008, QM-011…QM-014, QM-016, QM-017, QM-020, QM-029, QM-036, QM-037, QM-039…QM-041, QM-045, QM-052, QM-060, QM-063, QM-068, DR-003, DR-006…DR-009, DR-012, DR-014, DR-016, DR-021, DR-022, DR-029, DR-031, DR-036, OU-006, OU-015, OU-017, OU-024, OU-025, AH-018, AH-019, AH-024, AH-025, AH-027, AH-033, AH-041…AH-045, AH-053, AH-055, AH-056, AH-060…AH-063, AH-066, AH-068, AH-069, AH-073, AH-079, AH-080, AH-082, AH-084, AH-086, AH-090, AH-091, AH-093, AH-094, AH-097…AH-102, AH-105, AH-109, AH-119, AH-128…AH-132, AH-137, AH-138, AH-140, AH-141, AH-144, AH-146, AH-147, AH-150, AH-153…AH-158, AH-160, AH-161, AH-164, AH-166, AH-170, AH-173, AH-175…AH-183, AH-186, AH-187, AH-192, AH-193, AH-196, AH-198, AH-199, AH-201, AH-202, AH-208, AH-209, AH-211, AH-218, AH-219, AH-223, AH-228…AH-235, AH-237…AH-239, AH-244, OU-028…OU-031, OU-034, OU-035, OU-037, OU-039…OU-041, OU-043…OU-045, OU-047, OU-049…OU-051, OU-058…OU-065, OU-068, OU-071
 
 ### বারবার আসা প্যাটার্ন
 
@@ -120,6 +122,8 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - input-এর placeholder টাইপ করা লেখার চেয়ে গাঢ়, বা box-এর ভেতরে নিচে নেমে থাকে; keyboard এলে নিচের বাটন সরে যায়। (AH-084, AH-202, AH-073)
 - ভুল বা বিভ্রান্তিকর রং/icon: submit-এর আগেই option সবুজ, Facebook বাটনে Home icon, দুই empty state-এ একই illustration। (AH-043, AH-154, AH-093)
 - স্ক্রিনটা কাজ করে, কিন্তু তার চেহারা অ্যাপের বাকি স্ক্রিনের মতো নয়: card-এ বাড়তি shadow/border, পেজের background আলাদা, sheet-এর রং আর button-এর কোনা আলাদা, banner-এর চওড়া নিচের card-এর সমান নয়। (OU-028, OU-029, OU-034, OU-039, OU-040)
+- Tablet-এ ফোনের layout-ই টেনে দেওয়া: onboarding অগোছালো, banner/ad card পুরো চওড়া নয় বা পাশের card-এর সমান নয়। (OU-065, OU-068, OU-071)
+- iOS-এ নিচের home indicator / system bar এলাকার রং অ্যাপের background-এর সাথে মেলে না (সাদা পট্টি), Android-এ ঠিক। (OU-064)
 
 ### চেক আইটেম
 
@@ -149,12 +153,14 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] প্রতিটা TextField: placeholder হালকা আর টাইপ করা লেখা গাঢ় কিনা, placeholder মাঝখানে কিনা, খালি রেখে save করলে field-এ লাল error state আসে কিনা, keyboard খুললে নিচের বাটন কোথায় যায়। (AH-084, AH-202, AH-149, AH-073)
 - [ ] পেজ, sheet আর dialog-এর background, card-এর shadow/border/radius আর button-এর কোনা অ্যাপের বাকি জায়গার মতো? (OU-029, OU-034, OU-039, OU-040)
 - [ ] Banner বা ad card-এর চওড়া নিচের card-এর সমান, আর উপরে-নিচে ফাঁক সমান? ছোট card-এর icon আর লেখা মাঝখানে, একপাশে বাড়তি ফাঁকা নেই? (OU-028, OU-037)
+- [ ] Tablet মাপে প্রথম launch থেকে (onboarding সহ) প্রতিটা স্ক্রিন দেখুন: banner/ad card বাকি card-এর সমান চওড়া, উপাদানগুলো স্ক্রিনের মাপে বড় হয়েছে? (OU-065, OU-068, OU-071)
+- [ ] iOS-এ প্রতিটা মূল স্ক্রিনের একদম নিচে home indicator এলাকা আর উপরে status bar-এর রং অ্যাপের রঙের সাথে মেলে (light ও dark)? (OU-064)
 
-## 4. Localization (23)
+## 4. Localization (24)
 
 অনুবাদ না হওয়া লেখা, লম্বা অনুবাদে layout ভাঙা, সময়/তারিখের ফরম্যাট।
 
-**বাগ:** QM-001, QM-002, QM-044, QM-064…QM-067, QM-069, OU-007, OU-019, OU-021, AH-007…AH-011, AH-020…AH-023, AH-036, AH-037, AH-188
+**বাগ:** QM-001, QM-002, QM-044, QM-064…QM-067, QM-069, OU-007, OU-019, OU-021, AH-007…AH-011, AH-020…AH-023, AH-036, AH-037, AH-188, OU-057
 
 ### বারবার আসা প্যাটার্ন
 
@@ -214,11 +220,11 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] background-এ অডিও চালিয়ে notification tray ও lock screen-এর player দেখা। (DR-010)
 - [ ] ৩-৪টা বই একসাথে download-এ দিয়ে প্রথমটা, তারপর মাঝেরটা cancel করা: শুধু সেটাই থামে কিনা, বাকিগুলো চলে কিনা। (AH-092, AH-123)
 
-## 6. Loading / Performance (25)
+## 6. Loading / Performance (26)
 
 দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি।
 
-**বাগ:** AH-001, QM-038, DR-015, DR-027, OU-009…OU-011, AH-028, AH-031, AH-039, AH-081, AH-085, AH-089, AH-106, AH-120, AH-124, AH-126, AH-136, AH-152, AH-159, AH-169, AH-185, AH-236, AH-240, OU-036
+**বাগ:** AH-001, QM-038, DR-015, DR-027, OU-009…OU-011, AH-028, AH-031, AH-039, AH-081, AH-085, AH-089, AH-106, AH-120, AH-124, AH-126, AH-136, AH-152, AH-159, AH-169, AH-185, AH-236, AH-240, OU-036, OU-052
 
 ### বারবার আসা প্যাটার্ন
 
@@ -245,11 +251,11 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] Tablet-এ skeleton-এর item সংখ্যা স্ক্রিন ভরে কিনা (ফোনের ৩টা item বড় স্ক্রিনে কম পড়ে)। (AH-236)
 - [ ] এক dialog বা sheet থেকে আরেকটা খুললে আগেরটা পুরো বন্ধ হয়ে তারপর পরেরটা আসে, মাঝে দুটো একসাথে দেখা যায় না? (OU-036)
 
-## 7. Navigation / Scroll (23)
+## 7. Navigation / Scroll (24)
 
 notification থেকে ঢোকা, back আচরণ, একাধিক push, scroller লাফানো, transition।
 
-**বাগ:** QM-042, QM-043, QM-046, QM-057, QM-058, QM-062, DR-020, DR-034, OU-012, AH-040, AH-046…AH-049, AH-054, AH-074, AH-088, AH-111, AH-133, AH-165, AH-189, AH-191, AH-207
+**বাগ:** QM-042, QM-043, QM-046, QM-057, QM-058, QM-062, DR-020, DR-034, OU-012, AH-040, AH-046…AH-049, AH-054, AH-074, AH-088, AH-111, AH-133, AH-165, AH-189, AH-191, AH-207, OU-053
 
 ### বারবার আসা প্যাটার্ন
 
@@ -280,11 +286,11 @@ notification থেকে ঢোকা, back আচরণ, একাধিক pu
 - [ ] summary/result/random list থেকে খোলা item-এ মূল জায়গায় (বই, অধ্যায়) যাওয়ার অপশন আছে কিনা; লম্বা calendar/list-এ শুরুতে ফেরার shortcut। (AH-189, AH-207, AH-046)
 - [ ] onboarding-এর প্রতিটা ধাপে system back চাপা: crash বা হঠাৎ বন্ধ হয় কিনা। (AH-074)
 
-## 8. Notification / Reminder / Widget (14)
+## 8. Notification / Reminder / Widget (17)
 
 reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync।
 
-**বাগ:** AH-002…AH-004, DR-013, OU-026, OU-027, AH-050, AH-204…AH-206, AH-220, AH-222, OU-032, OU-033
+**বাগ:** AH-002…AH-004, DR-013, OU-026, OU-027, AH-050, AH-204…AH-206, AH-220, AH-222, OU-032, OU-033, OU-070, OU-072, OU-073
 
 ### বারবার আসা প্যাটার্ন
 
@@ -295,6 +301,8 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - home screen widget পুরনো ডিজাইনে; অ্যাপে setting বদলালে widget আপডেট হয় না। (OU-026, OU-027)
 - widget বসানোর পর preview-এর মতো দেখায় না (background artwork নেই, নিচে বাড়তি label); "Add to home screen" বাটন সরাসরি যোগ না করে শুধু নির্দেশনা দেখায়। (AH-204…AH-206)
 - নির্দিষ্ট ডিভাইসে (Oppo F19s) এক ধরনের reminder আসে না, অথচ একই ডিভাইসে daily notification আসে। (AH-222)
+- সময় ঠিক করা notification (নামাজের ওয়াক্ত, daily reminder) নির্ধারিত সময়ে আসেই না; এক প্ল্যাটফর্মে আসে, অন্যটায় নয়। (OU-070, OU-072)
+- Notification চাপলে শুধু অ্যাপ খোলে, সংশ্লিষ্ট পেজে যায় না। (OU-073)
 
 ### চেক আইটেম
 
@@ -306,12 +314,14 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - [ ] প্রতিটা home widget picker-এর preview দেখে বসানো, তারপর দুটো পাশাপাশি মেলানো: background, লেখা, label; অ্যাপের ভেতরের "Add to home screen" বাটন কী করে। (AH-204…AH-206)
 - [ ] নতুন ধরনের reminder অন্তত একটা Oppo/Vivo/Xiaomi ডিভাইসে পরীক্ষা, পুরোনো (daily) notification-এর পাশাপাশি। (AH-222)
 - [ ] Reminder ২-৩ মিনিট পরের সময়ে দিলে সত্যিই আসে? permission-এর আসল অবস্থা, warning আর প্রতিটা switch/icon একই কথা বলে? (OU-032, OU-033)
+- [ ] প্রতিটা সময়-নির্ভর notification-এর সময় ২-৩ মিনিট পরে বসিয়ে (বা ডিভাইসের ঘড়ি পরের ওয়াক্তের ঠিক আগে নিয়ে) অ্যাপ background-এ আর kill করা অবস্থায় অপেক্ষা করুন: Android আর iOS দুটোতেই আসে? (OU-070, OU-072)
+- [ ] প্রতিটা ধরনের notification চাপুন (অ্যাপ খোলা, background, kill তিন অবস্থায়): যে ফিচারের notification সেই পেজে নিয়ে যায়? (OU-073)
 
-## 9. State / Logic / Interaction (44)
+## 9. State / Logic / Interaction (47)
 
 নতুন ক্যাটাগরি। ভুল default, জোড়া লাগা state, ভুল ডেটা কপি, আগেভাগে success, validation নেই, release-এ ফাঁকা স্ক্রিন।
 
-**বাগ:** QM-010, QM-015, QM-027, QM-035, QM-059, DR-001, DR-002, DR-011, DR-023…DR-025, OU-002, OU-013, OU-016, OU-018, AH-015, AH-026, AH-029, AH-051, AH-057, AH-067, AH-072, AH-087, AH-096, AH-110, AH-113…AH-118, AH-149, AH-163, AH-167, AH-171, AH-172, AH-203, AH-212, AH-215, AH-217, AH-241, AH-242, AH-246, AH-247
+**বাগ:** QM-010, QM-015, QM-027, QM-035, QM-059, DR-001, DR-002, DR-011, DR-023…DR-025, OU-002, OU-013, OU-016, OU-018, AH-015, AH-026, AH-029, AH-051, AH-057, AH-067, AH-072, AH-087, AH-096, AH-110, AH-113…AH-118, AH-149, AH-163, AH-167, AH-171, AH-172, AH-203, AH-212, AH-215, AH-217, AH-241, AH-242, AH-246, AH-247, OU-066, OU-069, OU-074
 
 ### বারবার আসা প্যাটার্ন
 
@@ -330,6 +340,9 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - ব্যতিক্রমী item বা চরম মানে ভাঙে: "ভূমিকা" অধ্যায়ে quiz বাটন নেই, 8/2607-এ progress 0%, হাতে বাছা দেশে আজকের নামাজে tick দেওয়া যায় না। (AH-163, AH-242, AH-110)
 - update বা নতুন build-এর পর আচরণ বদল: list-এর ক্রম পাল্টে যায়, নতুন feature-এর tutorial আসে না। (AH-241, AH-247)
 - একই বাটনে বারবার ট্যাপে Toast জমে একের পর এক আসতে থাকে। (AH-217)
+- পুরো card চাপলেই অবস্থা বদলায় (mark/unmark), তাই scroll করতে গিয়ে ভুল ছোঁয়ায় ডেটা বদলে যায়। (OU-069)
+- একই setting-এর switch দুই স্ক্রিনে দুই অবস্থা দেখায় (তালিকায় On, Manage-এ Off), switch Off থাকলেও কাজ চলে, বারবার toggle করলে error। (OU-074)
+- কোনো flow (onboarding) portrait-এ আটকানো, অথচ অ্যাপের বাকি অংশ ঘোরে; tablet-এ বেশি চোখে পড়ে। (OU-066)
 
 ### চেক আইটেম
 
@@ -349,12 +362,15 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - [ ] প্রতিটা bottom sheet আর OS prompt: বাইরে ট্যাপ, নিচে টানা আর back দিয়ে বন্ধ হয় কিনা; save-এর পর আগের sheet ফিরে আসে নাকি বন্ধ হয়, দুই জায়গায় একই আচরণ কিনা। (AH-116…AH-118)
 - [ ] list-এর প্রথম/ব্যতিক্রমী item ("ভূমিকা", ০ নম্বর অধ্যায়) আর খুব ছোট অনুপাত (৮/২৬০৭) দিয়ে একই feature চালানো; location হাতে বদলে আজকের তারিখে action। (AH-163, AH-242, AH-110)
 - [ ] একই বাটনে ১০ বার দ্রুত ট্যাপ করে Toast গোনা (একটাই আসা উচিত)। (AH-217)
+- [ ] toggle/checkbox/radio থাকা প্রতিটা সারিতে control-এর বাইরে (লেখা, ফাঁকা জায়গা) চাপুন: অবস্থা বদলালে আর সেটা ডেটা (tracker, সম্পন্ন) হলে বাগ। (OU-069)
+- [ ] তালিকার স্ক্রিনে switch বদলে সাথে সাথে তার বিস্তারিত/Manage স্ক্রিনে ঢুকুন: দুই জায়গায় একই অবস্থা? উল্টো দিক থেকেও। দ্রুত ৫-৬ বার toggle করে error আসে কিনা, আর Off রেখে notification আসে কিনা দেখুন। (OU-074)
+- [ ] auto-rotate চালু রেখে প্রতিটা flow-এর প্রথম স্ক্রিন থেকেই (onboarding, login) ডিভাইস ঘোরান, বিশেষ করে tablet-এ: বাকি অ্যাপ ঘুরলে এটাও ঘোরে? (OU-066)
 
-## 10. Content / Copy / Product UX (50)
+## 10. Content / Copy / Product UX (53)
 
 নতুন ক্যাটাগরি। ডেটার বানান ভুল, লেখার যতিচিহ্ন, অতিরিক্ত লম্বা label, নামের অসঙ্গতি, অপ্রয়োজনীয় বা অনুপস্থিত উপাদান। কোডের বাগ নয়, টেস্টারের চোখে ধরা পড়া বিষয়।
 
-**বাগ:** QM-005, QM-007, QM-018, QM-024, QM-061, QM-071, DR-004, DR-017, DR-028, OU-003, OU-008, AH-006, AH-013, AH-014, AH-017, AH-032, AH-034, AH-035, AH-058, AH-059, AH-064, AH-070, AH-071, AH-095, AH-103, AH-104, AH-107, AH-108, AH-112, AH-121, AH-125, AH-127, AH-134, AH-139, AH-145, AH-148, AH-151, AH-168, AH-174, AH-190, AH-194, AH-197, AH-210, AH-213, AH-214, AH-216, AH-221, AH-224, AH-225, AH-243
+**বাগ:** QM-005, QM-007, QM-018, QM-024, QM-061, QM-071, DR-004, DR-017, DR-028, OU-003, OU-008, AH-006, AH-013, AH-014, AH-017, AH-032, AH-034, AH-035, AH-058, AH-059, AH-064, AH-070, AH-071, AH-095, AH-103, AH-104, AH-107, AH-108, AH-112, AH-121, AH-125, AH-127, AH-134, AH-139, AH-145, AH-148, AH-151, AH-168, AH-174, AH-190, AH-194, AH-197, AH-210, AH-213, AH-214, AH-216, AH-221, AH-224, AH-225, AH-243, OU-048, OU-054, OU-055
 
 ### বারবার আসা প্যাটার্ন
 

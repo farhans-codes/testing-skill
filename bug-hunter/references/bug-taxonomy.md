@@ -1,28 +1,28 @@
 # বাগ ট্যাক্সোনমি
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-09, 450টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-14, 484টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
-450টা আসল বাগ থেকে। প্রতিটা লাইনের শেষে বন্ধনীতে যে বাগ থেকে এসেছে তার id। বাছাই করা উদাহরণ `examples/real-bugs.md`-এ; প্রতিটা অ্যাপের খোলা বাগের বর্ণনা `apps/<app>.md`-এ।
+484টা আসল বাগ থেকে। প্রতিটা লাইনের শেষে বন্ধনীতে যে বাগ থেকে এসেছে তার id। বাছাই করা উদাহরণ `examples/real-bugs.md`-এ; প্রতিটা অ্যাপের খোলা বাগের বর্ণনা `apps/<app>.md`-এ।
 
 ## সূচি
 
 | # | ক্যাটাগরি | বাগ | কী নিয়ে |
 |---|---|---|---|
-| 1 | [Typography / Font](#1) | 80 | font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font। |
+| 1 | [Typography / Font](#1) | 84 | font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font। |
 | 2 | [Offline / Empty state](#2) | 27 | ইন্টারনেট বা ডেটাবেজ না থাকলে অ্যাপ কী দেখায়: ভুল/অস্পষ্ট মেসেজ, খালি স্ক্রিন, ক্যাশ কাজে না লাগা। |
-| 3 | [UI consistency / Layout](#3) | 150 | একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog। |
-| 4 | [Localization](#4) | 23 | অনুবাদ না হওয়া লেখা, লম্বা অনুবাদে layout ভাঙা, সময়/তারিখের ফরম্যাট। |
+| 3 | [UI consistency / Layout](#3) | 168 | একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog। |
+| 4 | [Localization](#4) | 24 | অনুবাদ না হওয়া লেখা, লম্বা অনুবাদে layout ভাঙা, সময়/তারিখের ফরম্যাট। |
 | 5 | [Audio / Video / Download](#5) | 14 | ডাউনলোড ব্যর্থতা ও অগ্রগতি, অডিও প্লেব্যাক, ভিডিও rotation, background player। |
-| 6 | [Loading / Performance](#6) | 25 | দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি। |
-| 7 | [Navigation / Scroll](#7) | 23 | notification থেকে ঢোকা, back আচরণ, একাধিক push, scroller লাফানো, transition। |
-| 8 | [Notification / Reminder / Widget](#8) | 14 | reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync। |
-| 9 | [State / Logic / Interaction](#9) | 44 | নতুন ক্যাটাগরি। ভুল default, জোড়া লাগা state, ভুল ডেটা কপি, আগেভাগে success, validation নেই, release-এ ফাঁকা স্ক্রিন। |
-| 10 | [Content / Copy / Product UX](#10) | 50 | নতুন ক্যাটাগরি। ডেটার বানান ভুল, লেখার যতিচিহ্ন, অতিরিক্ত লম্বা label, নামের অসঙ্গতি, অপ্রয়োজনীয় বা অনুপস্থিত উপাদান। কোডের বাগ নয়, টেস্টারের চোখে ধরা পড়া বিষয়। |
+| 6 | [Loading / Performance](#6) | 26 | দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি। |
+| 7 | [Navigation / Scroll](#7) | 24 | notification থেকে ঢোকা, back আচরণ, একাধিক push, scroller লাফানো, transition। |
+| 8 | [Notification / Reminder / Widget](#8) | 17 | reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync। |
+| 9 | [State / Logic / Interaction](#9) | 47 | নতুন ক্যাটাগরি। ভুল default, জোড়া লাগা state, ভুল ডেটা কপি, আগেভাগে success, validation নেই, release-এ ফাঁকা স্ক্রিন। |
+| 10 | [Content / Copy / Product UX](#10) | 53 | নতুন ক্যাটাগরি। ডেটার বানান ভুল, লেখার যতিচিহ্ন, অতিরিক্ত লম্বা label, নামের অসঙ্গতি, অপ্রয়োজনীয় বা অনুপস্থিত উপাদান। কোডের বাগ নয়, টেস্টারের চোখে ধরা পড়া বিষয়। |
 
 সংখ্যা বেশি মানে ওই ধরনের বাগ আমাদের অ্যাপে বেশি হয়, তাই সময় কম থাকলে উপরের দিক থেকে শুরু করুন। তবে অগ্রাধিকার ঠিক হয় প্রভাব দিয়ে (ক্র্যাশ/ডেটা ক্ষতি > কার্যকারিতা > UI), সংখ্যা দিয়ে নয়।
 
 <a id="1"></a>
-## 1. Typography / Font (80)
+## 1. Typography / Font (84)
 
 font size ছোট হয়ে যাওয়া, hierarchy উল্টে যাওয়া, ভাষা অনুযায়ী ভুল font।
 
@@ -38,6 +38,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - glyph ভাঙা: আরবি লাম-আলিফ (لا) ও কমা ভেঙে যায়, আরবি টেক্সটে বাড়তি দাগ, বাংলা মাত্রা অক্ষরের মাঝে আলাদা হয়ে যায়। (AH-078, AH-135, AH-143, AH-200)
 - একটা পেজ বা dialog-এর font বাকি অ্যাপের চেয়ে অস্বাভাবিক বড় (location permission পেজ, "Go to Hadith" popup); global text style লাগেনি। (AH-052, AH-075, AH-083)
 - আরবি ভাষায় সংখ্যা ভুল font-এ বা উল্টাপাল্টা রেন্ডার হয় (Note sheet, Create Plan-এর field)। (AH-226, AH-227)
+- জায়গা থাকা সত্ত্বেও ছোট লেখা (তারিখ, নাম) জোর করে দুই লাইনে ভাঙে, বিশেষ করে tablet-এ। (OU-067)
 
 **চেক আইটেম:**
 
@@ -55,6 +56,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] reader-এ আরবি টেক্সটে লাম-আলিফ (لا), কমা আর হরকত খুঁটিয়ে দেখা; বাংলা dialog-এ মাত্রা জোড়া লাগে কিনা ("ভুল")। Android ও iOS দুটোতেই। (AH-078, AH-135, AH-143, AH-200)
 - [ ] কম খোলা পেজ (permission gate, jump/Go to popup) অন্য পেজের পাশে রেখে heading ও body-র size মেলানো। (AH-052, AH-075, AH-083)
 - [ ] আরবি/উর্দু ভাষায় সংখ্যাওয়ালা প্রতিটা field ও counter (তারিখ, হাদিস সংখ্যা, দিন) আর দুই লাইনের banner-এর line height। (AH-226, AH-227, AH-038)
+- [ ] তারিখ/নামের মতো এক টুকরো লেখা ফোন আর tablet দুই মাপে এক লাইনে থাকে? পাশে ফাঁকা জায়গা থাকতেও ভাঙলে বাগ। (OU-067)
 
 <a id="2"></a>
 ## 2. Offline / Empty state (27)
@@ -90,7 +92,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] ইন্টারনেট চালু রেখেই প্রতিটা API-নির্ভর পেজ খোলা: ভুল করে "No Internet Connection" দেখায় কিনা। (AH-122)
 
 <a id="3"></a>
-## 3. UI consistency / Layout (150)
+## 3. UI consistency / Layout (168)
 
 একই component-এর ভিন্ন চেহারা, overflow/clipping, alignment, অপ্রয়োজনীয় ripple/shadow, অগোছালো dialog।
 
@@ -117,6 +119,8 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - input-এর placeholder টাইপ করা লেখার চেয়ে গাঢ়, বা box-এর ভেতরে নিচে নেমে থাকে; keyboard এলে নিচের বাটন সরে যায়। (AH-084, AH-202, AH-073)
 - ভুল বা বিভ্রান্তিকর রং/icon: submit-এর আগেই option সবুজ, Facebook বাটনে Home icon, দুই empty state-এ একই illustration। (AH-043, AH-154, AH-093)
 - স্ক্রিনটা কাজ করে, কিন্তু তার চেহারা অ্যাপের বাকি স্ক্রিনের মতো নয়: card-এ বাড়তি shadow/border, পেজের background আলাদা, sheet-এর রং আর button-এর কোনা আলাদা, banner-এর চওড়া নিচের card-এর সমান নয়। (OU-028, OU-029, OU-034, OU-039, OU-040)
+- Tablet-এ ফোনের layout-ই টেনে দেওয়া: onboarding অগোছালো, banner/ad card পুরো চওড়া নয় বা পাশের card-এর সমান নয়। (OU-065, OU-068, OU-071)
+- iOS-এ নিচের home indicator / system bar এলাকার রং অ্যাপের background-এর সাথে মেলে না (সাদা পট্টি), Android-এ ঠিক। (OU-064)
 
 **চেক আইটেম:**
 
@@ -146,9 +150,11 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] প্রতিটা TextField: placeholder হালকা আর টাইপ করা লেখা গাঢ় কিনা, placeholder মাঝখানে কিনা, খালি রেখে save করলে field-এ লাল error state আসে কিনা, keyboard খুললে নিচের বাটন কোথায় যায়। (AH-084, AH-202, AH-149, AH-073)
 - [ ] পেজ, sheet আর dialog-এর background, card-এর shadow/border/radius আর button-এর কোনা অ্যাপের বাকি জায়গার মতো? (OU-029, OU-034, OU-039, OU-040)
 - [ ] Banner বা ad card-এর চওড়া নিচের card-এর সমান, আর উপরে-নিচে ফাঁক সমান? ছোট card-এর icon আর লেখা মাঝখানে, একপাশে বাড়তি ফাঁকা নেই? (OU-028, OU-037)
+- [ ] Tablet মাপে প্রথম launch থেকে (onboarding সহ) প্রতিটা স্ক্রিন দেখুন: banner/ad card বাকি card-এর সমান চওড়া, উপাদানগুলো স্ক্রিনের মাপে বড় হয়েছে? (OU-065, OU-068, OU-071)
+- [ ] iOS-এ প্রতিটা মূল স্ক্রিনের একদম নিচে home indicator এলাকা আর উপরে status bar-এর রং অ্যাপের রঙের সাথে মেলে (light ও dark)? (OU-064)
 
 <a id="4"></a>
-## 4. Localization (23)
+## 4. Localization (24)
 
 অনুবাদ না হওয়া লেখা, লম্বা অনুবাদে layout ভাঙা, সময়/তারিখের ফরম্যাট।
 
@@ -210,7 +216,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] ৩-৪টা বই একসাথে download-এ দিয়ে প্রথমটা, তারপর মাঝেরটা cancel করা: শুধু সেটাই থামে কিনা, বাকিগুলো চলে কিনা। (AH-092, AH-123)
 
 <a id="6"></a>
-## 6. Loading / Performance (25)
+## 6. Loading / Performance (26)
 
 দেরিতে আসা কনটেন্ট, layout লাফানো, ভুল ধরনের loader, ধীরগতি।
 
@@ -240,7 +246,7 @@ font size ছোট হয়ে যাওয়া, hierarchy উল্টে �
 - [ ] এক dialog বা sheet থেকে আরেকটা খুললে আগেরটা পুরো বন্ধ হয়ে তারপর পরেরটা আসে, মাঝে দুটো একসাথে দেখা যায় না? (OU-036)
 
 <a id="7"></a>
-## 7. Navigation / Scroll (23)
+## 7. Navigation / Scroll (24)
 
 notification থেকে ঢোকা, back আচরণ, একাধিক push, scroller লাফানো, transition।
 
@@ -274,7 +280,7 @@ notification থেকে ঢোকা, back আচরণ, একাধিক pu
 - [ ] onboarding-এর প্রতিটা ধাপে system back চাপা: crash বা হঠাৎ বন্ধ হয় কিনা। (AH-074)
 
 <a id="8"></a>
-## 8. Notification / Reminder / Widget (14)
+## 8. Notification / Reminder / Widget (17)
 
 reminder সেভ, নির্ধারিত সময়ে notification, permission শনাক্ত, home widget sync।
 
@@ -287,6 +293,8 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - home screen widget পুরনো ডিজাইনে; অ্যাপে setting বদলালে widget আপডেট হয় না। (OU-026, OU-027)
 - widget বসানোর পর preview-এর মতো দেখায় না (background artwork নেই, নিচে বাড়তি label); "Add to home screen" বাটন সরাসরি যোগ না করে শুধু নির্দেশনা দেখায়। (AH-204…AH-206)
 - নির্দিষ্ট ডিভাইসে (Oppo F19s) এক ধরনের reminder আসে না, অথচ একই ডিভাইসে daily notification আসে। (AH-222)
+- সময় ঠিক করা notification (নামাজের ওয়াক্ত, daily reminder) নির্ধারিত সময়ে আসেই না; এক প্ল্যাটফর্মে আসে, অন্যটায় নয়। (OU-070, OU-072)
+- Notification চাপলে শুধু অ্যাপ খোলে, সংশ্লিষ্ট পেজে যায় না। (OU-073)
 
 **চেক আইটেম:**
 
@@ -298,9 +306,11 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - [ ] প্রতিটা home widget picker-এর preview দেখে বসানো, তারপর দুটো পাশাপাশি মেলানো: background, লেখা, label; অ্যাপের ভেতরের "Add to home screen" বাটন কী করে। (AH-204…AH-206)
 - [ ] নতুন ধরনের reminder অন্তত একটা Oppo/Vivo/Xiaomi ডিভাইসে পরীক্ষা, পুরোনো (daily) notification-এর পাশাপাশি। (AH-222)
 - [ ] Reminder ২-৩ মিনিট পরের সময়ে দিলে সত্যিই আসে? permission-এর আসল অবস্থা, warning আর প্রতিটা switch/icon একই কথা বলে? (OU-032, OU-033)
+- [ ] প্রতিটা সময়-নির্ভর notification-এর সময় ২-৩ মিনিট পরে বসিয়ে (বা ডিভাইসের ঘড়ি পরের ওয়াক্তের ঠিক আগে নিয়ে) অ্যাপ background-এ আর kill করা অবস্থায় অপেক্ষা করুন: Android আর iOS দুটোতেই আসে? (OU-070, OU-072)
+- [ ] প্রতিটা ধরনের notification চাপুন (অ্যাপ খোলা, background, kill তিন অবস্থায়): যে ফিচারের notification সেই পেজে নিয়ে যায়? (OU-073)
 
 <a id="9"></a>
-## 9. State / Logic / Interaction (44)
+## 9. State / Logic / Interaction (47)
 
 নতুন ক্যাটাগরি। ভুল default, জোড়া লাগা state, ভুল ডেটা কপি, আগেভাগে success, validation নেই, release-এ ফাঁকা স্ক্রিন।
 
@@ -321,6 +331,9 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - ব্যতিক্রমী item বা চরম মানে ভাঙে: "ভূমিকা" অধ্যায়ে quiz বাটন নেই, 8/2607-এ progress 0%, হাতে বাছা দেশে আজকের নামাজে tick দেওয়া যায় না। (AH-163, AH-242, AH-110)
 - update বা নতুন build-এর পর আচরণ বদল: list-এর ক্রম পাল্টে যায়, নতুন feature-এর tutorial আসে না। (AH-241, AH-247)
 - একই বাটনে বারবার ট্যাপে Toast জমে একের পর এক আসতে থাকে। (AH-217)
+- পুরো card চাপলেই অবস্থা বদলায় (mark/unmark), তাই scroll করতে গিয়ে ভুল ছোঁয়ায় ডেটা বদলে যায়। (OU-069)
+- একই setting-এর switch দুই স্ক্রিনে দুই অবস্থা দেখায় (তালিকায় On, Manage-এ Off), switch Off থাকলেও কাজ চলে, বারবার toggle করলে error। (OU-074)
+- কোনো flow (onboarding) portrait-এ আটকানো, অথচ অ্যাপের বাকি অংশ ঘোরে; tablet-এ বেশি চোখে পড়ে। (OU-066)
 
 **চেক আইটেম:**
 
@@ -340,9 +353,12 @@ reminder সেভ, নির্ধারিত সময়ে notification, pe
 - [ ] প্রতিটা bottom sheet আর OS prompt: বাইরে ট্যাপ, নিচে টানা আর back দিয়ে বন্ধ হয় কিনা; save-এর পর আগের sheet ফিরে আসে নাকি বন্ধ হয়, দুই জায়গায় একই আচরণ কিনা। (AH-116…AH-118)
 - [ ] list-এর প্রথম/ব্যতিক্রমী item ("ভূমিকা", ০ নম্বর অধ্যায়) আর খুব ছোট অনুপাত (৮/২৬০৭) দিয়ে একই feature চালানো; location হাতে বদলে আজকের তারিখে action। (AH-163, AH-242, AH-110)
 - [ ] একই বাটনে ১০ বার দ্রুত ট্যাপ করে Toast গোনা (একটাই আসা উচিত)। (AH-217)
+- [ ] toggle/checkbox/radio থাকা প্রতিটা সারিতে control-এর বাইরে (লেখা, ফাঁকা জায়গা) চাপুন: অবস্থা বদলালে আর সেটা ডেটা (tracker, সম্পন্ন) হলে বাগ। (OU-069)
+- [ ] তালিকার স্ক্রিনে switch বদলে সাথে সাথে তার বিস্তারিত/Manage স্ক্রিনে ঢুকুন: দুই জায়গায় একই অবস্থা? উল্টো দিক থেকেও। দ্রুত ৫-৬ বার toggle করে error আসে কিনা, আর Off রেখে notification আসে কিনা দেখুন। (OU-074)
+- [ ] auto-rotate চালু রেখে প্রতিটা flow-এর প্রথম স্ক্রিন থেকেই (onboarding, login) ডিভাইস ঘোরান, বিশেষ করে tablet-এ: বাকি অ্যাপ ঘুরলে এটাও ঘোরে? (OU-066)
 
 <a id="10"></a>
-## 10. Content / Copy / Product UX (50)
+## 10. Content / Copy / Product UX (53)
 
 নতুন ক্যাটাগরি। ডেটার বানান ভুল, লেখার যতিচিহ্ন, অতিরিক্ত লম্বা label, নামের অসঙ্গতি, অপ্রয়োজনীয় বা অনুপস্থিত উপাদান। কোডের বাগ নয়, টেস্টারের চোখে ধরা পড়া বিষয়।
 

@@ -1,6 +1,6 @@
 # Code smells (Mode A)
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-09, 450টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-14, 484টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
 কোডের কোন চেহারা থেকে আমাদের কোন আসল বাগ হয়েছিল। 
 **সতর্কতা:** বাগের ডেটায় শুধু উপসর্গ আছে, কোড নেই। তাই নিচের smell-গুলো ওই উপসর্গের *সম্ভাব্য* কারণ, নিশ্চিত কারণ নয়। grep মিললেই বাগ ধরে নেবেন না: কোড পড়ে দেখুন উপসর্গটা সত্যিই ঘটবে কিনা, তারপর রিপোর্ট করুন। grep প্যাটার্ন শুরু করার জায়গা মাত্র; প্রজেক্টের নিজস্ব helper-এর নাম অনুযায়ী বদলে নিন।
@@ -240,6 +240,12 @@
   - regex: `showToast\(|Fluttertoast\.showToast|ScaffoldMessenger`
 - **শতাংশ `~/` বা `.toInt()`/`.round()` দিয়ে পূর্ণসংখ্যায়, ছোট অনুপাতের জন্য দশমিক বা "<1%" নেই** → কাজ এগোলেও progress 0% দেখায়। (AH-242)
   - regex: `\*\s*100\)?\s*(~/|\.toInt\(\)|\.round\(\)|\.floor\(\))`
+- **submit button-এর `onPressed`/`onSubmit…` loading চলাকালেও চালু থাকে (`loading ? null : …` নেই, বা কাজ শুরুর আগে চলছে-পতাকা নেই)** → দ্রুত দুবার চাপলে একই জিনিস দুবার তৈরি হয়। (উৎস: eval-seeded, বাগ তালিকা থেকে নয়)
+  - regex: `onSubmit\w*:\s*_on\w+|onPressed:\s*_on(Save|Submit|Create)\w*`
+- **একই field-এর সীমা দুই জায়গায় দুই রকম (`maxLength`, validator-এর সংখ্যা, error-এর লেখা)** → error এক কথা বলে, অ্যাপ অন্য সীমা মানে। (উৎস: eval-seeded, বাগ তালিকা থেকে নয়)
+  - regex: `length\s*[<>]=?\s*[0-9]+|maxLength:\s*[0-9]+`
+- **কাজের সফল-মেসেজে অন্য কাজের l10n key (delete-এর পরে `…Updated`, add-এর পরে `…Removed`)** → ইউজার ভুল বার্তা দেখে। (উৎস: eval-seeded, বাগ তালিকা থেকে নয়)
+  - regex: `addUserMessage\(|showMessage\(|showToast\(`
 
 ## 10. Content / Copy / Product UX
 

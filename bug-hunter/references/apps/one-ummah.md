@@ -1,21 +1,21 @@
 # One Ummah
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-09, 450টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-14, 484টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
-বাগ: **40** (fixed 21, open 19)
+বাগ: **74** (fixed 51, open 23)
 
 ## ক্যাটাগরি অনুযায়ী
 
 | ক্যাটাগরি | বাগ | open |
 |---|---|---|
-| UI consistency / Layout | 14 | 11 |
-| Typography / Font | 7 | 3 |
-| State / Logic / Interaction | 4 | 0 |
-| Loading / Performance | 4 | 1 |
-| Notification / Reminder / Widget | 4 | 2 |
-| Localization | 3 | 1 |
-| Content / Copy / Product UX | 2 | 0 |
-| Navigation / Scroll | 1 | 0 |
+| UI consistency / Layout | 32 | 12 |
+| Typography / Font | 11 | 3 |
+| State / Logic / Interaction | 7 | 3 |
+| Notification / Reminder / Widget | 7 | 3 |
+| Content / Copy / Product UX | 5 | 0 |
+| Loading / Performance | 5 | 0 |
+| Localization | 4 | 1 |
+| Navigation / Scroll | 2 | 0 |
 | Audio / Video / Download | 1 | 1 |
 
 ## এই অ্যাপে যে প্যাটার্ন দেখা গেছে
@@ -27,22 +27,21 @@
 - dialog/bottom sheet অগোছালো: spacing, অপ্রয়োজনীয় তথ্য বা বার। (OU-025)
 - স্থির মাপের badge-এ বড় সংখ্যা ফিট হয় না; badge আগের ডিজাইনের চেয়ে বড়/ছোট। (OU-017)
 - স্ক্রিনটা কাজ করে, কিন্তু তার চেহারা অ্যাপের বাকি স্ক্রিনের মতো নয়: card-এ বাড়তি shadow/border, পেজের background আলাদা, sheet-এর রং আর button-এর কোনা আলাদা, banner-এর চওড়া নিচের card-এর সমান নয়। (OU-028, OU-029, OU-034, OU-039, OU-040)
+- Tablet-এ ফোনের layout-ই টেনে দেওয়া: onboarding অগোছালো, banner/ad card পুরো চওড়া নয় বা পাশের card-এর সমান নয়। (OU-065, OU-068, OU-071)
+- iOS-এ নিচের home indicator / system bar এলাকার রং অ্যাপের background-এর সাথে মেলে না (সাদা পট্টি), Android-এ ঠিক। (OU-064)
 
 **Typography / Font**
 
 - Title আর subtitle-এর hierarchy উল্টে যায়: title ছোট, subtitle সমান বা বড়। (OU-005)
 - ভাষা অনুযায়ী ভুল font family: English সংখ্যা/AM-PM বাংলা font-এ, বাংলা মোডে English অপশন ভাঙা, উর্দু font apply হয় না বা অক্ষর আলাদা হয়ে যায়। (OU-001, OU-004, OU-020, OU-022)
 - টেক্সট এত ছোট যে পড়া যায় না ("আরও দেখুন", morphological description)। (OU-014)
-
-**Loading / Performance**
-
-- দেরিতে আসা কনটেন্ট (translation, header image) ঝাঁকুনি দিয়ে layout সরায়। (OU-011)
-- আগের রিলিজের চেয়ে পেজ লোড ধীর, দীর্ঘক্ষণ skeleton। (OU-009)
-- tab বদলালে font weight পাল্টে label/indicator কাঁপে। (OU-010)
+- জায়গা থাকা সত্ত্বেও ছোট লেখা (তারিখ, নাম) জোর করে দুই লাইনে ভাঙে, বিশেষ করে tablet-এ। (OU-067)
 
 **Notification / Reminder / Widget**
 
 - home screen widget পুরনো ডিজাইনে; অ্যাপে setting বদলালে widget আপডেট হয় না। (OU-026, OU-027)
+- সময় ঠিক করা notification (নামাজের ওয়াক্ত, daily reminder) নির্ধারিত সময়ে আসেই না; এক প্ল্যাটফর্মে আসে, অন্যটায় নয়। (OU-070, OU-072)
+- Notification চাপলে শুধু অ্যাপ খোলে, সংশ্লিষ্ট পেজে যায় না। (OU-073)
 
 **State / Logic / Interaction**
 
@@ -50,6 +49,20 @@
 - ভুল item-এর ডেটা: কপি করলে অন্য দোয়ার টেক্সট; ভাষা সিলেক্ট হয় না বা ভুল কনটেন্ট দেখায়। (OU-016)
 - একই কাজের দুটো control দুটোই navigate করায়; একসাথে দুটো popup। (OU-002)
 - online থাকা সত্ত্বেও কনটেন্ট লোড হয় না, empty state দেখায়; release mode-এ স্ক্রিন পুরো ফাঁকা। (OU-018)
+- পুরো card চাপলেই অবস্থা বদলায় (mark/unmark), তাই scroll করতে গিয়ে ভুল ছোঁয়ায় ডেটা বদলে যায়। (OU-069)
+- একই setting-এর switch দুই স্ক্রিনে দুই অবস্থা দেখায় (তালিকায় On, Manage-এ Off), switch Off থাকলেও কাজ চলে, বারবার toggle করলে error। (OU-074)
+- কোনো flow (onboarding) portrait-এ আটকানো, অথচ অ্যাপের বাকি অংশ ঘোরে; tablet-এ বেশি চোখে পড়ে। (OU-066)
+
+**Loading / Performance**
+
+- দেরিতে আসা কনটেন্ট (translation, header image) ঝাঁকুনি দিয়ে layout সরায়। (OU-011)
+- আগের রিলিজের চেয়ে পেজ লোড ধীর, দীর্ঘক্ষণ skeleton। (OU-009)
+- tab বদলালে font weight পাল্টে label/indicator কাঁপে। (OU-010)
+
+**Content / Copy / Product UX**
+
+- লেখার যতিচিহ্ন/spacing: Toast-এর শেষে বাড়তি ডট, ড্যাশ আর উৎসের মাঝে space নেই। (OU-003)
+- অপ্রয়োজনীয় উপাদান: footer টেক্সট, সাধারণ ফিচারে tutorial overlay। (OU-008)
 
 **Localization**
 
@@ -57,18 +70,13 @@
 - একই জিনিসের label স্ক্রিনভেদে আলাদা শব্দে, আর লম্বা label ছোট স্ক্রিনে ঝুঁকি। (OU-019)
 - পুরো একটা সেকেন্ডারি পেজ (download manager) localize করা হয়নি। (OU-021)
 
-**Content / Copy / Product UX**
+**Navigation / Scroll**
 
-- লেখার যতিচিহ্ন/spacing: Toast-এর শেষে বাড়তি ডট, ড্যাশ আর উৎসের মাঝে space নেই। (OU-003)
-- অপ্রয়োজনীয় উপাদান: footer টেক্সট, সাধারণ ফিচারে tutorial overlay। (OU-008)
+- লম্বা লিস্টে scroll indicator নেই; scroll-এ App Bar hide হওয়া বন্ধ (রিগ্রেশন)। (OU-012)
 
 **Audio / Video / Download**
 
 - download অগ্রগতি: শুধু spinner (শতাংশ/pause নেই), বা indicator অত্যন্ত ছোট। (OU-023)
-
-**Navigation / Scroll**
-
-- লম্বা লিস্টে scroll indicator নেই; scroll-এ App Bar hide হওয়া বন্ধ (রিগ্রেশন)। (OU-012)
 
 ## স্ক্রিন/এলাকা অনুযায়ী বাগ
 
@@ -76,28 +84,45 @@ Path-এর প্রতিটা ধাপ ধরে (Home বাদে), ত�
 
 | এলাকা | বাগ | ক্যাটাগরি | id |
 |---|---|---|---|
-| Quran | 14 | Typography, UI consistency, Loading | OU-010…OU-016, OU-020…OU-022, OU-037…OU-040 |
+| Quran | 17 | UI consistency, Typography, Loading | OU-010…OU-016, OU-020…OU-022, OU-037…OU-040, OU-049, OU-053, OU-062 |
+| Settings | 9 | UI consistency, Typography, State | OU-001…OU-004, OU-025, OU-028, OU-033, OU-050, OU-071 |
 | Surah Detail | 9 | Typography, State, Loading | OU-011…OU-016, OU-020…OU-022 |
-| Main Menu | 7 | Typography, UI consistency, State | OU-001…OU-006, OU-028 |
-| Settings | 7 | Typography, UI consistency, State | OU-001…OU-004, OU-025, OU-028, OU-033 |
+| Main Menu | 8 | Typography, UI consistency, State | OU-001…OU-006, OU-028, OU-071 |
+| Home | 7 | UI consistency, Content, Typography | OU-008, OU-054, OU-058, OU-059, OU-064, OU-067, OU-068 |
+| Notification Center | 7 | Notification, UI consistency, Content | OU-033…OU-035, OU-048, OU-070, OU-072, OU-074 |
+| Hadith | 5 | UI consistency, State, Navigation | OU-017, OU-018, OU-049, OU-053, OU-063 |
+| Salah | 5 | UI consistency, Notification, Loading | OU-030…OU-032, OU-052, OU-069 |
+| Calendar | 4 | Localization, Content, Typography | OU-007, OU-055…OU-057 |
 | Tafsir | 3 | Typography, Localization, Audio | OU-020, OU-021, OU-023 |
-| Salah | 3 | UI consistency, Notification | OU-030…OU-032 |
-| Notification Center | 3 | UI consistency, Notification | OU-033…OU-035 |
+| Features | 3 | UI consistency, Loading | OU-029, OU-051, OU-052 |
+| Islamic Calendar | 3 | Content, Typography, Localization | OU-055…OU-057 |
 | General Settings | 2 | Typography, State | OU-001, OU-002 |
 | Notification Settings | 2 | Content, Typography | OU-003, OU-004 |
 | Feedback | 2 | Typography, UI consistency | OU-005, OU-006 |
-| Hadith | 2 | UI consistency, State | OU-017, OU-018 |
+| Manage | 2 | Localization, State | OU-021, OU-074 |
 | Qibla Compass | 2 | UI consistency | OU-024, OU-025 |
 | Home Screen Widget | 2 | Notification | OU-026, OU-027 |
+| Apps | 2 | UI consistency | OU-029, OU-051 |
 | History | 2 | UI consistency | OU-034, OU-035 |
-| Calendar | 1 | Localization | OU-007 |
+| Top Card | 2 | UI consistency, Typography | OU-041, OU-042 |
+| App Bar | 2 | UI consistency | OU-043, OU-044 |
+| Location Pill | 2 | UI consistency | OU-043, OU-044 |
+| Dua | 2 | UI consistency, Navigation | OU-049, OU-053 |
+| App Launch | 2 | UI consistency, State | OU-065, OU-066 |
+| Onboarding | 2 | UI consistency, State | OU-065, OU-066 |
+| Prayer & reminders | 2 | Notification, State | OU-070, OU-074 |
 | Any inner module | 1 | Loading | OU-009 |
 | Hadith (Language: Bengali) | 1 | Localization | OU-019 |
 | Prayer Times Bar | 1 | Notification | OU-027 |
-| Features | 1 | UI consistency | OU-029 |
 | Hijri Date Card | 1 | Loading | OU-036 |
+| Ramadan Countdown | 1 | UI consistency | OU-045 |
+| Features Grid | 1 | Typography | OU-046 |
+| Salah Tracker | 1 | UI consistency | OU-047 |
+| More | 1 | UI consistency | OU-060 |
+| Daily Ayah | 1 | UI consistency | OU-061 |
+| Device Notification Shade | 1 | Notification | OU-073 |
 
-## এখনো খোলা বাগ (19)
+## এখনো খোলা বাগ (23)
 
 Notion-এ এখনো টিক পড়েনি (তালিকা bugs.json তৈরির দিনের; এর মধ্যে fix হয়ে থাকতে পারে)। ডুপ্লিকেট আর "আগে থেকে জানা" অংশের জন্য; নিয়ম SKILL.md-এ।
 
@@ -113,34 +138,42 @@ Notion-এ এখনো টিক পড়েনি (তালিকা bugs.js
   'Low' accuracy badge-এর ডিজাইন কম্পাস UI-এর সাথে অসামঞ্জস্যপূর্ণ।
 - **OU-025** · UI consistency / Layout · Qibla Settings Bottom Sheet · Path: Home -> Qibla Compass -> Settings
   Bottom sheet-এ margin/padding অসামঞ্জস্য, অপ্রয়োজনীয় বার।
-- **OU-028** · UI consistency / Layout · Ad Card Spacing & Width · Path: Home -> Main Menu -> Settings
-  Settings পেজের অ্যাডভার্টাইজমেন্ট কার্ডের নিচের স্পেসিং অনেক বেশি কিন্তু উপরের দিকে সমপরিমাণ গ্যাপ নেই, ফলে কার্ডগুলোর মধ্যবর্তী গ্যাপ ও অ্যাপবারের সাথে মার্জিন ইউনিফাইড মনে হচ্ছে না; এছাড়া নিচের অপশনগুলোর সাথে কার্ডটির উইডথ মিলছে না।
-- **OU-029** · UI consistency / Layout · Card Border & Shadow · Path: Home -> Features -> Apps
-  Our Apps সেকশনের প্রতিটি কার্ডে স্পষ্ট বর্ডার ও শ্যাডো দেখা যাচ্ছে, যা অ্যাপের অন্যান্য জায়গার ক্লিন ডিজাইনের সাথে মিলছে না।
-- **OU-030** · UI consistency / Layout · Top Chips Text Overflow & Layout Breaking · Path: Home -> Salah
-  সালাহ পেজের টপবারে মেথড
-- **OU-031** · UI consistency / Layout · Week & Month Switcher Component · Path: Home -> Salah
-  Salah Tracking Progress-এ "Week" এবং "Month" অপশন দুটি আলাদা আলাদা বাটনের মতো হয়ে আছে।
-- **OU-032** · Notification / Reminder / Widget · Notification Status Sync Issue · Path: Home -> Salah
-  অনবোর্ডিংয়ে পারমিশন দেওয়ার পরও নোটিফিকেশন এনেবল না হয়ে ওয়ার্নিং দেখাচ্ছে, অথচ সালাহ স্ক্রিনের লিস্টে সব প্রেয়ারের নোটিফিকেশন আইকন অন হয়ে আছে।
-- **OU-033** · Notification / Reminder / Widget · Daily Reminder Not Triggering · Path: Home -> Notification Center -> Settings
-  ডেইলি রিমাইন্ডার ১১:৩০-এ সেট করা থাকা সত্ত্বেও নির্ধারিত সময় পার হয়ে যাওয়ার পর কোনো নোটিফিকেশন আসছে না।
-- **OU-034** · UI consistency / Layout · Details Screen Background & Shadow · Path: Home -> Notification Center -> History -> Notification details
-  নোটিফিকেশন ডিটেইলস পেজের ব্যাকগ্রাউন্ড কালার অ্যাপের স্ট্যান্ডার্ড ব্যাকগ্রাউন্ড কালারের সাথে মিলছে না এবং অপ্রয়োজনীয় শ্যাডো দেখা যাচ্ছে।
-- **OU-035** · UI consistency / Layout · History Empty State Design · Path: Home -> Notification Center -> History
-  নোটিফিকেশন হিস্ট্রির এম্পটি স্টেট ইউআই দেখতে অসম্পূর্ণ ও ড্রাফট মনে হচ্ছে।
-- **OU-036** · Loading / Performance · Modal Transition & Animation Flow · Path: Home -> Hijri Date Card -> Adjust
-  হিজরি ডেট অ্যাডজাস্ট করার ডায়ালগ ওপেন হওয়ার সময় আগের ডায়ালগ বা ব্যাকগ্রাউন্ড ট্রানজিশন ঠিকমতো হ্যান্ডেল হচ্ছে না; একটি পুরোপুরি বন্ধ হওয়ার আগেই আরেকটি ওভারল্যাপ হয়ে যাচ্ছে।
-- **OU-037** · UI consistency / Layout · Jump Card Content Alignment · Path: Home -> Quran
-  টপ কুইক এক্সেস সেকশনে "Jump" কার্ডটির আইকন ও টেক্সটের নিচে অতিরিক্ত ফাঁকা জায়গা
-- **OU-038** · Typography / Font · Button Typography Inconsistency · Path: Home -> Quran -> Jump
-  জাম্প বটম শীটের নিচের "Jump to Tafseer" এবং "Jump to Ayah" বাটন দুটির টেক্সট সাইজ সমান নয়।
-- **OU-039** · UI consistency / Layout · Mushaf Bottom Sheet Styling · Path: Home -> Quran -> Mushaf
-  মুসহাফ ভিউ বটম শীটটির কালার প্যাটার্ন এবং সার্বিক স্টাইলিং অ্যাপের অন্যান্য স্ট্যান্ডার্ড বটম শীটের ডিজাইনের সাথে মিলছে না।
-- **OU-040** · UI consistency / Layout · Button Shape Inconsistency · Path: Home -> Quran
-  অ্যাপের বিভিন্ন ডায়ালগ ও বটম শীটে বাটনের শেপে অসঙ্গতি রয়েছে; কোথাও রাউন্ডেড বাটন
+- **OU-058** · UI consistency / Layout · Banner Capsule Button Alignment · Path: Home
+  Donation ও অন্যান্য ব্যানার ইমেজের ভেতরে থাকা ক্যাপসুল বাটনের টেক্সট ("Donate", "Learn more") এবং রাইট অ্যারো আইকনটি উল্লম্বভাবে মিডল অ্যালাইনড নয়, কিছুটা ওপরের দিকে শিফটেড মনে হচ্ছে। (ক্যাপসুলের ভেতরের টেক্সট ও আইকন প্রপারলি মিডল অ্যালাইন করতে হবে)।
+- **OU-059** · UI consistency / Layout · Bottom Nav Icon & Label Alignment · Path: Home
+  বটম নেভিগেশন বারের আইকনগুলোর সাইজ ইউনিফাইড মনে হচ্ছে না; বিশেষ করে "Quran" আইকনটি অন্যগুলোর তুলনায় ভিজ্যুয়ালি ছোট লাগছে এবং এর টেক্সট লেবেলটি বাকিগুলোর সাথে এক লাইনে না থেকে কিছুটা ওপরের দিকে ওঠা মনে হচ্ছে। (সবগুলো আইকনের ভিজ্যুয়াল ব্যালেন্স ও টেক্সট বেসলাইন অ্যালাইনমেন্ট ইউনিফাইড করতে হবে)।
+- **OU-060** · UI consistency / Layout · Inconsistent Spacing & Gap · Path: Home -> More -> Collection
+  অ্যাপ বার থেকে ব্যানার, ব্যানার থেকে ট্যাব বার, ট্যাব বার থেকে সার্চ বার এবং সার্চ বার থেকে ফোল্ডার লিস্টের মধ্যবর্তী ভার্টিক্যাল গ্যাপগুলো ইউনিফাইড নয়; ব্যানারের নিচের গ্যাপটি তুলনামূলক বেশি এবং ওপরের অংশ কম মনে হচ্ছে। (সব কম্পোনেন্টের মধ্যবর্তী প্যাডিং ও মার্জিন মিলিয়ে ইউনিফাইড স্পেসিং দিতে হবে)।
+- **OU-061** · UI consistency / Layout · Three-Dot Menu & Card Padding · Path: Home -> Daily Ayah
+  কার্ডের টপ-রাইটে থাকা Three-dot মেনু আইকনটি স্ক্রিনের বেশি কর্নারে চলে গেছে এবং বামের টেক্সট ("Aal-i-Imraan: 157") সহ ওপরের ও দুই পাশের প্যাডিং/গ্যাপ ইউনিফাইড লাগছে না। (Three-dot আইকন ও টেক্সটকে ভেতরের দিকে এনে কার্ডের চারপাশের প্যাডিং ও মার্জিন ইউনিফাইড করতে হবে)।
+- **OU-062** · UI consistency / Layout · Excessive Bottom Scroll Spacing · Path: Home -> Quran
+  সুরার তালিকা স্ক্রল করে একদম শেষে গেলে বটম নেভিগেশন বার বা Last Read বারের নিচে অতিরিক্ত খালি জায়গা (অস্বাভাবিক গ্যাপ) থেকে যাচ্ছে; একই সমস্যা Surah, Hizb, Juz এবং Page—সবগুলো ট্যাবেই বিদ্যমান। (লিস্টের নিচের অতিরিক্ত বটম প্যাডিং/স্ক্রল গ্যাপ কমিয়ে স্বাভাবিক করতে হবে)।
+- **OU-063** · UI consistency / Layout · Empty State Layout & Alignment · Path: Home -> Hadith -> Downloaded
+  হাদিসের 'Downloaded' ট্যাবে থাকা এম্পটি স্টেটের ("No downloaded books yet" আইকন, টেক্সট ও বাটন) লেআউট ও পজিশনিং ঠিক নেই। (এম্পটি স্টেটের কম্পোনেন্টগুলোর প্লেসমেন্ট ও স্পেসিং ঠিক করতে হবে)।
+- **OU-064** · UI consistency / Layout · System Navigation Bar Background Color · Path: Home
+  iOS ডিভাইসে নিচের System Navigation Bar / Home Indicator এরিয়ার ব্যাকগ্রাউন্ড কালার অ্যাপের থিম/কালারের সাথে সিঙ্ক হচ্ছে না (সাদা স্ট্রিপ দেখা যাচ্ছে), যা অ্যান্ড্রয়েডে প্রোপারলি ম্যাচ করছে। (iOS-এ নিচের সিস্টেম ন্যাভ বারের কালার অ্যাপের কালারের সাথে সিঙ্ক করতে হবে)।
+- **OU-065** · UI consistency / Layout · Tablet Onboarding Layout · Path: App Launch -> Onboarding
+  Tablet ভার্সনে Onboarding স্ক্রিনগুলো ঠিকঠাকভাবে কাজ করছে না এবং প্রোপারলি অপ্টিমাইজ করা হয়নি। (ট্যাবলেট স্ক্রিনের জন্য অনবোর্ডিং পেজগুলো ফিক্স করতে হবে)।
+- **OU-066** · State / Logic / Interaction · Screen Auto-Rotation · Path: App Launch -> Onboarding
+  Onboarding ফ্লো-এর কোনো পেজেই Auto-rotate কাজ করছে না, স্ক্রিন Portrait মোডে লক হয়ে থাকছে। (অনবোর্ডিং স্ক্রিনে অটো-রোটেশন কাজ করাতে হবে)।
+- **OU-067** · Typography / Font · Date Text Line Wrapping · Path: Home
+  Prayer Time Top Card-এর Date টেক্সট ("Monday, 4 Rajab") এক লাইনে আসার মতো স্পেস থাকা সত্ত্বেও জোর করে দুই লাইনে ব্রেক হয়ে যাচ্ছে। (Date টেক্সট এক লাইনে রাখতে হবে এবং কার্ডের কম্পোনেন্টগুলো সাইজ অনুযায়ী প্রোপারলি বড় করতে হবে)।
+- **OU-068** · UI consistency / Layout · Donation Banner Card Width · Path: Home
+  নিচের Donation / Advertisement Card-টির Width স্ক্রিনের অন্যান্য Card-এর সাথে মিলছে না (অন্যান্য কার্ডের তুলনায় উইডথ কম মনে হচ্ছে)। (Donation Card-এর Width বাকি Card-গুলোর সাথে মিলিয়ে Full-width ও প্রোপারলি অ্যালাইন করতে হবে)।
+- **OU-069** · State / Logic / Interaction · Prayer Card Tappable Area · Path: Home -> Salah
+  সালাহ ট্র্যাকিং লিস্টে পুরো Prayer Card-টিকেই Tappable করে রাখা হয়েছে, যার ফলে ভুলবশত যেকোনো জায়গায় টাচ লাগলেই ওয়াক্ত মার্ক বা আনমার্ক হয়ে যাচ্ছে। (পুরো কার্ড Tappable না রেখে শুধুমাত্র নির্দিষ্ট Radio Button-এ ট্যাপ করলেই যেন মার্ক/অন-অফ হয় সেই ব্যবস্থা করতে হবে)।
+- **OU-070** · Notification / Reminder / Widget · Prayer Time Notification Missing · Path: Home -> Notification Center -> Prayer & reminders -> Prayer Alerts
+  নির্ধারিত সময়ে সালাতের (Fajr) Prayer Time নোটিফিকেশন ডিভাইসে ট্রিগার হচ্ছে না।
+- **OU-071** · UI consistency / Layout · Advertisement Banner Layout & Placement · Path: Home -> Main Menu -> Settings
+  ট্যাবলেট স্ক্রিনে টপের Advertisement Banner-টি Full Width জুড়ে নেই, যার ফলে UI দেখতে দৃষ্টিকটু লাগছে। (ব্যানারটি Full Width করা অথবা স্ক্রিনের একদম Top-এ এত বড় ব্যানার না রেখে General Settings-এর উপরে/নিচে সুবিধাজনক পজিশনে relocate করা যেতে পারে)।
+- **OU-072** · Notification / Reminder / Widget · Daily Reminder Notification Missing · Path: Home -> Notification Center -> Daily Reminder
+  নির্দিষ্ট সময় সেট করে নোটিফিকেশন অন রাখার পরও নির্ধারিত সময়ে ডিভাইসে Daily Reminder নোটিফিকেশন আসছে না।
+- **OU-073** · Notification / Reminder / Widget · Daily Reminder Tap Redirection · Path: Device Notification Shade -> Daily Reminder Notification
+  Daily Reminder নোটিফিকেশনে ট্যাপ করলে কোনো নির্দিষ্ট পেইজ বা সংশ্লিষ্ট ফিচারে রিডাইরেক্ট না হয়ে শুধুমাত্র অ্যাপ ওপেন হচ্ছে; নোটিফিকেশনের নির্দিষ্ট কোনো Landing Action নেই।
+- **OU-074** · State / Logic / Interaction · Durud Reminder Switch State Sync Issue · Path: Home -> Notification Center -> Prayer & reminders -> Durud Reminder -> Manage
+  Notification Center লিস্ট স্ক্রিন থেকে Durud Reminder toggle switch অন করার পর 'Manage' স্ক্রিনে ঢুকলে দেখা যায় সুইচটি Off অবস্থায় রয়েছে (State ঠিকমতো Sync হচ্ছে না এবং আপডেট হতে অস্বাভাবিক দেরি হচ্ছে)। আবার Manage স্ক্রিনে switch অফ থাকা সত্ত্বেও ব্যাকগ্রাউন্ডে নোটিফিকেশন চলে আসে এবং বারবার টগল করলে "Could not update notification settings. Please try again" এরর দেখাচ্ছে।
 
-## fixed বাগ, রিগ্রেশন চেকের জন্য (21)
+## fixed বাগ, রিগ্রেশন চেকের জন্য (51)
 
 নতুন পাওয়া বাগ এগুলোর কোনোটার সাথে মিললে সেটা সম্ভাব্য রিগ্রেশন (`রিগ্রেশন?: <id>`)। এক লাইনে title আর Path।
 
@@ -165,3 +198,33 @@ Notion-এ এখনো টিক পড়েনি (তালিকা bugs.js
 - OU-019 · Hadith Count Label · Path: Home -> Hadith (Language: Bengali)
 - OU-026 · Widget UI Update · Path: Home Screen Widget
 - OU-027 · Hijri Date Syncing to Widget · Path: Home -> Prayer Times Bar -> Adjust Hijri Date -> Home Screen Widget
+- OU-028 · Ad Card Spacing & Width · Path: Home -> Main Menu -> Settings
+- OU-029 · Card Border & Shadow · Path: Home -> Features -> Apps
+- OU-030 · Top Chips Text Overflow & Layout Breaking · Path: Home -> Salah
+- OU-031 · Week & Month Switcher Component · Path: Home -> Salah
+- OU-032 · Notification Status Sync Issue · Path: Home -> Salah
+- OU-033 · Daily Reminder Not Triggering · Path: Home -> Notification Center -> Settings
+- OU-034 · Details Screen Background & Shadow · Path: Home -> Notification Center -> History -> Notification details
+- OU-035 · History Empty State Design · Path: Home -> Notification Center -> History
+- OU-036 · Modal Transition & Animation Flow · Path: Home -> Hijri Date Card -> Adjust
+- OU-037 · Jump Card Content Alignment · Path: Home -> Quran
+- OU-038 · Button Typography Inconsistency · Path: Home -> Quran -> Jump
+- OU-039 · Mushaf Bottom Sheet Styling · Path: Home -> Quran -> Mushaf
+- OU-040 · Button Shape Inconsistency · Path: Home -> Quran
+- OU-041 · Mosque Background Image Alignment · Path: Home -> Top Card
+- OU-042 · Date Hierarchy and Line Break · Path: Home -> Top Card
+- OU-043 · Location Pill Padding and Icon Size · Path: Home -> App Bar -> Location Pill
+- OU-044 · Location Pill Height and Uneven Spacing · Path: Home -> App Bar -> Location Pill
+- OU-045 · Counter Box Background Color Contrast · Path: Home -> Ramadan Countdown
+- OU-046 · Subtitle Multi-line & Text Clipping · Path: Home -> Features Grid
+- OU-047 · Scroll Up Overflow / Limit · Path: Home -> Salah Tracker
+- OU-048 · Button Text Length · Path: Home -> Notification Center
+- OU-049 · Icon and Text Spacing in Grid Cards · Path: Home -> Quran / Hadith / Dua -> Quick Access Grid
+- OU-050 · Donation Banner Top and Bottom Margin · Path: Home -> Settings
+- OU-051 · Button Icon Contrast Level · Path: Home -> Features -> Apps
+- OU-052 · Blank Grey Screen on Salah Page · Path: Home -> Features -> Salah
+- OU-053 · SQLite Exception Crash on Navigation · Path: Home -> Quran / Hadith / Dua
+- OU-054 · AM/PM in Prayer Time Card · Path: Home
+- OU-055 · AM/PM in Prayer Time Card · Path: Home -> Calendar -> Islamic Calendar
+- OU-056 · Date Typography & Text Size · Path: Home -> Calendar -> Islamic Calendar
+- OU-057 · Bangla Date Inclusion · Path: Home -> Calendar -> Islamic Calendar
