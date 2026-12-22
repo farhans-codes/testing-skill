@@ -157,3 +157,7 @@ One Ummah-র ১৩ ডিসেম্বরের মানুষের ধর
 ## v0.47 (2026-12-22)
 
 Manual QA feed: Al Hadith "21/12/26 -farhan" থেকে ৬টা মানুষের ধরা বাগ (AH-248…AH-253; ১টা fixed, ৫টা open)। মোট ৪৯০টা। ৬ জোড়া নতুন pattern আর check। checklist-এ নতুন আইটেম 🚧 সীমা আর 🏁 শেষ ধাপ; মিস-চেক ২১ (error সঠিক ভুলটা বলে কিনা) আর ২২ (flow-এর শেষ, টাকার flow-এর নিরাপত্তা)।
+
+## v0.48 (2026-12-22)
+
+শুরুর চারটা ইনপুট এক জায়গায় (`references/start.md`): Notion লিংক আবশ্যক কিন্তু টেস্ট থামায় না; branch default = checkout করা branch; APK না দিলে নিজে build; ডিভাইস default = ফ্রি আসল ফোন, না থাকলে emulator। ডিভাইসে তালা (`~/.bug-hunter/devices/`), কারণ দুই সেশন একই emulator-এ একে অন্যের ট্যাপ নষ্ট করেছিল। আসল ফোনে `install -r` এখন অনুমতি ছাড়া চলে; uninstall আর `pm clear` নয়।
