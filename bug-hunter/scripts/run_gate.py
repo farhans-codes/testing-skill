@@ -42,6 +42,10 @@ SKIP = re.compile(norm(SKIP.pattern))
 # several instances of a kind. The critic checks coverage against the inventory.
 MEASURE = r"\d+(?:[.,]\d+)?\s*(?:px|dp|pt|sp|%)"
 REVIEWS = {
+    "🔗 সমতুল্য": (
+        rf"{MEASURE}.*?(?:→|->).*?{MEASURE}.*?ফল\s*[:=]\s*\S",
+        "উৎসের মাপ → গন্তব্যের মাপ ও ফল=<পার্থক্যের ব্যাখ্যা>",
+    ),
     "📐 মাপ": (MEASURE, "ফাঁক, icon, লেখা ও baseline-এর মাপ"),
     "📐 অনুপাত": (
         rf"X\s*=\s*\d+(?:[.,]\d+)?\s*/\s*{MEASURE}\s+"

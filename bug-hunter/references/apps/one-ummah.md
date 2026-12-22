@@ -1,6 +1,6 @@
 # One Ummah
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-14, 484টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-22, 484টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
 বাগ: **74** (fixed 51, open 23)
 
@@ -23,24 +23,32 @@
 **UI consistency / Layout**
 
 - icon, loader, clock dial বা button-এ অপ্রয়োজনীয় ripple/splash। (OU-006)
-- grid/card-এর alignment, কলাম সংখ্যা বা height অসঙ্গত; label গায়ে গায়ে লেগে থাকে। (OU-015)
+- grid/card-এর alignment, কলাম সংখ্যা বা height অসঙ্গত; label গায়ে গায়ে লেগে থাকে। (OU-015, OU-049)
 - dialog/bottom sheet অগোছালো: spacing, অপ্রয়োজনীয় তথ্য বা বার। (OU-025)
 - স্থির মাপের badge-এ বড় সংখ্যা ফিট হয় না; badge আগের ডিজাইনের চেয়ে বড়/ছোট। (OU-017)
+- icon-এর পাশের টেক্সট বা chip/pill/tab/button/toast-এর ভেতরের টেক্সট vertically center নয়, নিচে নেমে বা উপরে উঠে থাকে; আরবি ভাষায় আর iOS-এ বেশি। (OU-058)
 - স্ক্রিনটা কাজ করে, কিন্তু তার চেহারা অ্যাপের বাকি স্ক্রিনের মতো নয়: card-এ বাড়তি shadow/border, পেজের background আলাদা, sheet-এর রং আর button-এর কোনা আলাদা, banner-এর চওড়া নিচের card-এর সমান নয়। (OU-028, OU-029, OU-034, OU-039, OU-040)
 - Tablet-এ ফোনের layout-ই টেনে দেওয়া: onboarding অগোছালো, banner/ad card পুরো চওড়া নয় বা পাশের card-এর সমান নয়। (OU-065, OU-068, OU-071)
 - iOS-এ নিচের home indicator / system bar এলাকার রং অ্যাপের background-এর সাথে মেলে না (সাদা পট্টি), Android-এ ঠিক। (OU-064)
+- প্রম্পট দেখালে বা সরালে পেছনের ছবির অবস্থান বদলে যায়। (OU-041)
+- পিলের দুই পাশে ফাঁক অসম, অথবা পাশাপাশি icon-এর দৃশ্যমান মাপ ও label-এর অবস্থান ভিন্ন। (OU-043, OU-044, OU-059)
+- Counter-এর পটভূমি অতিরিক্ত গাঢ় অথবা action icon এত হালকা যে চেনা কঠিন। (OU-045, OU-051)
+- স্ক্রল শেষে শেষ সারি অনেকটা ওপরে থামে, নিচে অস্বাভাবিক ফাঁক থাকে। (OU-047, OU-062)
+- Banner, তালিকা বা খালি অবস্থার উপাদানগুলোর মাঝে ফাঁক অসম, অথবা card-এর menu কিনারার খুব কাছে। (OU-050, OU-060, OU-061, OU-063)
 
 **Typography / Font**
 
 - Title আর subtitle-এর hierarchy উল্টে যায়: title ছোট, subtitle সমান বা বড়। (OU-005)
 - ভাষা অনুযায়ী ভুল font family: English সংখ্যা/AM-PM বাংলা font-এ, বাংলা মোডে English অপশন ভাঙা, উর্দু font apply হয় না বা অক্ষর আলাদা হয়ে যায়। (OU-001, OU-004, OU-020, OU-022)
+- একই ধরনের কনটেন্টে ভিন্ন font size বা weight (এক সূরা ছোট, আরেকটা বড়; শেষ লাইন বেশি bold)। (OU-056)
 - টেক্সট এত ছোট যে পড়া যায় না ("আরও দেখুন", morphological description)। (OU-014)
 - জায়গা থাকা সত্ত্বেও ছোট লেখা (তারিখ, নাম) জোর করে দুই লাইনে ভাঙে, বিশেষ করে tablet-এ। (OU-067)
+- তারিখের একাধিক অংশ এক লাইনে চেপে যায়, আবার grid-এর subtitle মোড়ালে অক্ষরের নিচটা কেটে যায়। (OU-042, OU-046)
 
 **Notification / Reminder / Widget**
 
 - home screen widget পুরনো ডিজাইনে; অ্যাপে setting বদলালে widget আপডেট হয় না। (OU-026, OU-027)
-- সময় ঠিক করা notification (নামাজের ওয়াক্ত, daily reminder) নির্ধারিত সময়ে আসেই না; এক প্ল্যাটফর্মে আসে, অন্যটায় নয়। (OU-070, OU-072)
+- নির্ধারিত সময়ে notification আসে না। One Ummah-তে Android-এ Fajr আর iOS-এ Daily Reminder নিয়ে আলাদা রিপোর্ট ছিল। (OU-070, OU-072)
 - Notification চাপলে শুধু অ্যাপ খোলে, সংশ্লিষ্ট পেজে যায় না। (OU-073)
 
 **State / Logic / Interaction**
@@ -51,28 +59,33 @@
 - online থাকা সত্ত্বেও কনটেন্ট লোড হয় না, empty state দেখায়; release mode-এ স্ক্রিন পুরো ফাঁকা। (OU-018)
 - পুরো card চাপলেই অবস্থা বদলায় (mark/unmark), তাই scroll করতে গিয়ে ভুল ছোঁয়ায় ডেটা বদলে যায়। (OU-069)
 - একই setting-এর switch দুই স্ক্রিনে দুই অবস্থা দেখায় (তালিকায় On, Manage-এ Off), switch Off থাকলেও কাজ চলে, বারবার toggle করলে error। (OU-074)
-- কোনো flow (onboarding) portrait-এ আটকানো, অথচ অ্যাপের বাকি অংশ ঘোরে; tablet-এ বেশি চোখে পড়ে। (OU-066)
+- Onboarding-এর সব ধাপ portrait-এ আটকে থাকে, বিশেষ করে tablet-এ। (OU-066)
 
 **Loading / Performance**
 
 - দেরিতে আসা কনটেন্ট (translation, header image) ঝাঁকুনি দিয়ে layout সরায়। (OU-011)
 - আগের রিলিজের চেয়ে পেজ লোড ধীর, দীর্ঘক্ষণ skeleton। (OU-009)
 - tab বদলালে font weight পাল্টে label/indicator কাঁপে। (OU-010)
+- পেজ খুলেও কনটেন্ট, খালি অবস্থার বার্তা বা error কিছুই আসে না, ধূসর স্ক্রিনে আটকে থাকে। (OU-052)
 
 **Content / Copy / Product UX**
 
 - লেখার যতিচিহ্ন/spacing: Toast-এর শেষে বাড়তি ডট, ড্যাশ আর উৎসের মাঝে space নেই। (OU-003)
+- label অকারণে লম্বা। (OU-048)
 - অপ্রয়োজনীয় উপাদান: footer টেক্সট, সাধারণ ফিচারে tutorial overlay। (OU-008)
+- একই সময়ের পাশে অপ্রয়োজনীয় AM/PM একাধিক card ও widget-এ থেকে যায়। (OU-054, OU-055)
 
 **Localization**
 
 - লম্বা অনুবাদে layout ভাঙে: German শব্দ tab/button-এ overflow, বাংলা সপ্তাহের নামে line break। (OU-007)
 - একই জিনিসের label স্ক্রিনভেদে আলাদা শব্দে, আর লম্বা label ছোট স্ক্রিনে ঝুঁকি। (OU-019)
 - পুরো একটা সেকেন্ডারি পেজ (download manager) localize করা হয়নি। (OU-021)
+- ইংরেজি ইন্টারফেসে একসঙ্গে একাধিক পঞ্জিকার তারিখ দেখানো নিয়ে নকশার প্রশ্ন ওঠে। (OU-042, OU-057)
 
 **Navigation / Scroll**
 
 - লম্বা লিস্টে scroll indicator নেই; scroll-এ App Bar hide হওয়া বন্ধ (রিগ্রেশন)। (OU-012)
+- একাধিক প্রবেশপথ থেকে একই ফিচার খুললে গন্তব্যের বদলে SQLite-এর টেবিল না পাওয়ার ত্রুটি দেখা যায়। (OU-053)
 
 **Audio / Video / Download**
 
