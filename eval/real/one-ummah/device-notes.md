@@ -12,3 +12,7 @@ Desktop update-এর পর emulator-5554 আর চলছিল না। 08:5
 10:04:27-এ install -r -d-র পর archive SHA-256 হুবহু মিলেছে। 10:05:21-এ আবার বদলেছে (c6cf0f34c09fa489aceb51f56485a03843ce27e2477814e3b9c797d32ec2ebd3)। প্রথম tap-এর আগেই tester থেমেছে। [বিরতির রেকর্ড](home/h3-pause-1005.md)। একই PID 711 ও কোনো নতুন ANR পাওয়া যায়নি।
 
 10:08:30-এ সঠিক APK ফিরেছে। প্রতি action-এর আগে install timestamp এবং 11:12-এ SHA-256 মিলেছে। Cold boot-এর ৮২ মিনিট পরও system_server PID 711, event buffer-এ নতুন ANR/crash/Watchdog নেই। সাময়িক পুনরুদ্ধার সফল। স্থায়ী কারণ প্রমাণিত নয়।
+
+11:51:35 start timeout, 11:53:09 process 24748 failed to complete startup, 11:54:00 ANR exit। Android pressure CPU some avg60=57.12, memory some avg60=0.78, IO some avg60=5.04। 11:54:17-এ নতুন process-এ কাজ হয়। [exit record](/Users/flutter/Desktop/bug-hunter-temp/one-ummah-2026-12-14-115003/work/startExit.txt)। 12:10:06-এ আলাদা Bluetooth native abort, অ্যাপের crash নয়। PID 711 বহাল। Cold boot-এর পর পুরো Android আর থামেনি, তবে app startup বিলম্ব ফিরেছে। চাপের সময় একযোগে আরও simulator চালানো স্থগিত।
+
+12:56–13:20 Media Provider, Android Settings, One Ummah, Launcher ও Bluetooth-এ ANR। Mac swap ২১ GiB ছাড়িয়েছিল। একাধিক simulator ও build চলছিল। একই system_server PID 711। app আবার খোলার পর পরীক্ষা শেষ। 13:51-এ load average 0.68। system-wide প্রভাবের সময়কার app timeout-কে section-এর bug ধরে গণনা করা হয়নি।
