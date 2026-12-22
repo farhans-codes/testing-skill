@@ -153,3 +153,7 @@ One Ummah-র ১৩ ডিসেম্বরের মানুষের ধর
 ## v0.46 (2026-12-22)
 
 বাগ সাজানোর নিয়ম বদল (টিমের নির্দেশ): পেজ/module ধরে heading-এর বদলে উপরে `# 🖼️ UI` / `# ⚙️ Functional`, নিচে `### Group N: <ধরন>` (পেজ আলাদা হলেও একই ধরনের বাগ একসাথে), পেজ `🟦` tag আর platform/অবস্থা `🟧` tag title-এর পাশে। `[**Android/iOS Problem**]` label বাদ। `report-format.md`, `notion.md`, `gemini-prompt.md`, `SKILL.md`। detection rule বদলায়নি।
+
+## v0.47 (2026-12-22)
+
+Manual QA feed: Al Hadith "21/12/26 -farhan" থেকে ৬টা মানুষের ধরা বাগ (AH-248…AH-253; ১টা fixed, ৫টা open)। মোট ৪৯০টা। ৬ জোড়া নতুন pattern আর check। checklist-এ নতুন আইটেম 🚧 সীমা আর 🏁 শেষ ধাপ; মিস-চেক ২১ (error সঠিক ভুলটা বলে কিনা) আর ২২ (flow-এর শেষ, টাকার flow-এর নিরাপত্তা)।

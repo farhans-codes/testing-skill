@@ -1,19 +1,19 @@
 # Al Hadith
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-22, 484টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-22, 490টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
-বাগ: **247** (fixed 136, open 83, dropped 28)
+বাগ: **253** (fixed 137, open 88, dropped 28)
 
 ## ক্যাটাগরি অনুযায়ী
 
 | ক্যাটাগরি | বাগ | open |
 |---|---|---|
-| UI consistency / Layout | 102 | 32 |
+| UI consistency / Layout | 104 | 33 |
 | Content / Copy / Product UX | 39 | 17 |
-| State / Logic / Interaction | 29 | 5 |
+| State / Logic / Interaction | 32 | 8 |
 | Loading / Performance | 18 | 4 |
 | Typography / Font | 16 | 6 |
-| Navigation / Scroll | 14 | 5 |
+| Navigation / Scroll | 15 | 6 |
 | Localization | 12 | 11 |
 | Notification / Reminder / Widget | 9 | 3 |
 | Offline / Empty state | 6 | 0 |
@@ -39,6 +39,8 @@
 - লম্বা কনটেন্টে action control ভুল জায়গায়: "পড়া হয়েছে" tick কার্ডের মাথায়, আগের/পরের বাটন অনেক নিচে, multi-select-এর action শুধু App Bar-এ। (AH-055, AH-141, AH-161)
 - input-এর placeholder টাইপ করা লেখার চেয়ে গাঢ়, বা box-এর ভেতরে নিচে নেমে থাকে; keyboard এলে নিচের বাটন সরে যায়। (AH-084, AH-202, AH-073)
 - ভুল বা বিভ্রান্তিকর রং/icon: submit-এর আগেই option সবুজ, Facebook বাটনে Home icon, দুই empty state-এ একই illustration। (AH-043, AH-154, AH-093)
+- item যোগ করার পর পেজের কনটেন্ট বাড়ে কিন্তু পেজ scroll হয় না, তাই নিচের অংশ চেপে যায়। (AH-249)
+- কম দেখা কাজের button আর confirm dialog (বাতিল, বন্ধ, মোছা) অ্যাপের design-এর বাইরে থেকে যায়। (AH-253)
 
 **Content / Copy / Product UX**
 
@@ -63,6 +65,9 @@
 - ব্যতিক্রমী item বা চরম মানে ভাঙে: "ভূমিকা" অধ্যায়ে quiz বাটন নেই, 8/2607-এ progress 0%, হাতে বাছা দেশে আজকের নামাজে tick দেওয়া যায় না। (AH-163, AH-242, AH-110)
 - update বা নতুন build-এর পর আচরণ বদল: list-এর ক্রম পাল্টে যায়, নতুন feature-এর tutorial আসে না। (AH-241, AH-247)
 - একই বাটনে বারবার ট্যাপে Toast জমে একের পর এক আসতে থাকে। (AH-217)
+- input-এ সর্বোচ্চ সীমা পেরোলে সর্বনিম্ন সীমার error দেখায় ("কমপক্ষে ১০"), তাই ইউজার বোঝে না আসলে কী ভুল। (AH-248)
+- ফোন, email-এর মতো নির্দিষ্ট format-এর field যেকোনো চিহ্ন বা দৈর্ঘ্য নিয়ে নেয়। (AH-251)
+- বাতিল/বন্ধ/মোছা নিশ্চিত করার পরও পুরোনো অবস্থা থাকে, একই কাজ আবার করার option আসে (server আর cache মেলে না)। (AH-250)
 
 **Loading / Performance**
 
@@ -94,6 +99,7 @@
 - redirect-এর সময় আগে Home ঝলক দিয়ে তারপর গন্তব্য: notification থেকে cold start, permission দেওয়ার পর। (AH-040, AH-165)
 - গন্তব্যে যাওয়ার পথ নেই: flashcard summary থেকে মূল হাদিসে, Downloaded tab থেকে Download Manager-এ, calendar-এ দূরে গিয়ে "আজ"-এ ফেরার বাটন নেই। (AH-189, AH-207, AH-111, AH-046)
 - প্রথম স্ক্রিনে (language selection) system back চাপলে অ্যাপ বন্ধ/crash। (AH-074)
+- কাজ শেষের success পেজে কোনো button নেই, শুধু back চেপে বের হতে হয়। (AH-252)
 
 **Localization**
 
@@ -149,11 +155,11 @@ Path-এর প্রতিটা ধাপ ধরে (Home বাদে), ত�
 | Settings | 6 | Notification, Content, State | AH-003, AH-014, AH-026, AH-105, AH-126, AH-206 |
 | Chapter List | 6 | Typography, State, Content | AH-015…AH-017, AH-038, AH-226, AH-244 |
 | Profile | 6 | UI consistency, State, Content | AH-029, AH-101, AH-109, AH-214, AH-215, AH-238 |
+| পরিকল্পনা | 6 | UI consistency, Navigation, Content | AH-048, AH-049, AH-071, AH-175, AH-176, AH-249 |
 | Share | 6 | UI consistency, Content, State | AH-060…AH-064, AH-067 |
 | Quiz | 6 | UI consistency, Content, Loading | AH-103, AH-185, AH-218, AH-219, AH-232, AH-242 |
 | App Launch | 5 | State, UI consistency, Navigation | AH-026, AH-072…AH-074, AH-240 |
 | Bottom Navigation | 5 | UI consistency, Offline, Loading | AH-030, AH-099…AH-101, AH-124 |
-| পরিকল্পনা | 5 | Navigation, UI consistency, Content | AH-048, AH-049, AH-071, AH-175, AH-176 |
 | Calendar (ক্যালেন্ডার) | 5 | UI consistency, Content | AH-060…AH-064 |
 | Drawer | 4 | Localization, Content, UI consistency | AH-010, AH-011, AH-013, AH-129 |
 | Detail Page | 4 | Content, UI consistency, State | AH-035, AH-196, AH-216, AH-217 |
@@ -164,6 +170,7 @@ Path-এর প্রতিটা ধাপ ধরে (Home বাদে), ত�
 | Options | 4 | UI consistency, State, Content | AH-117, AH-139, AH-146, AH-150 |
 | Flashcard | 4 | UI consistency, Navigation, Content | AH-130, AH-155, AH-189, AH-190 |
 | Sadaqa Reminder | 4 | Notification, Content, UI consistency | AH-220…AH-223 |
+| সাদাকা | 4 | State, Navigation, UI consistency | AH-250…AH-253 |
 | Hadith Reading Planner | 3 | Notification, UI consistency, Offline | AH-004, AH-093, AH-122 |
 | আজকের হাদিস | 3 | UI consistency, Navigation | AH-040, AH-041, AH-164 |
 | ক্যালেন্ডার | 3 | UI consistency, Navigation | AH-045, AH-046, AH-173 |
@@ -219,6 +226,8 @@ Path-এর প্রতিটা ধাপ ধরে (Home বাদে), ত�
 | Flashcards | 2 | Navigation, UI consistency | AH-207, AH-233 |
 | Other Options | 2 | Navigation, Content | AH-207, AH-224 |
 | Surah | 2 | Content, State | AH-216, AH-217 |
+| আমার মাসিক সাদাকা | 2 | State, UI consistency | AH-250, AH-253 |
+| সদস্যের তথ্য | 2 | State, Navigation | AH-251, AH-252 |
 | Hadith Book List | 1 | Localization | AH-008 |
 | Sunan Ibn Majah | 1 | Typography | AH-016 |
 | Daily Hadith (حديث اليوم) | 1 | Localization | AH-021 |
@@ -250,8 +259,9 @@ Path-এর প্রতিটা ধাপ ধরে (Home বাদে), ত�
 | Books (Bottom Nav) | 1 | Offline | AH-245 |
 | সুনানে আন-নাসাঈ | 1 | State | AH-246 |
 | Top App Bar (Sadaqah Reminder Bell Icon) | 1 | State | AH-247 |
+| সাদাকা ট্রি | 1 | State | AH-248 |
 
-## এখনো খোলা বাগ (83)
+## এখনো খোলা বাগ (88)
 
 Notion-এ এখনো টিক পড়েনি (তালিকা bugs.json তৈরির দিনের; এর মধ্যে fix হয়ে থাকতে পারে)। ডুপ্লিকেট আর "আগে থেকে জানা" অংশের জন্য; নিয়ম SKILL.md-এ।
 
@@ -421,8 +431,18 @@ Notion-এ এখনো টিক পড়েনি (তালিকা bugs.js
   ফ্ল্যাশ কার্ড সেশন শেষ করে 'Hadiths you read' লিস্টের হাদিস থেকে 'Other Options' বটম শিটে গেলে মূল বই বা চ্যাপ্টারে রিডাইরেক্ট করার কোনো অপশন পাওয়া যাচ্ছে না (যেহেতু এখানে বিভিন্ন বইয়ের র‍্যান্ডম হাদিস আসে)।
 - **AH-243** · Content / Copy / Product UX · Book Name Spelling Mistake (Sunan Abi Dawud) · Path: Home -> Quiz (এবং Home -> Available online tab)
   Quizzes in progress, Quiz from a specific book এবং Home-এর Available online book list-এ বাংলায় সুনানে আবু দাউদ থাকলেও English-এ বইটির নাম Sunan Abi Dawud দেখাচ্ছে।
+- **AH-248** · State / Logic / Interaction · Upper Limit Validation & Warning Message · Path: Home -> সাদাকা ট্রি -> অন্য সংখ্যা
+  ইনপুট ফিল্ডে ৬ ডিজিট পর্যন্ত ইনপুট ঠিকঠাক নিলেও ৭ ডিজিট বা আপার লিমিট অতিক্রম করলে ফিল্ডটি রেড বক্স হয়ে ভুলভাবে "কমপক্ষে ১০ জন" এরর দেখাচ্ছে, আপার লিমিটের কোনো স্পষ্ট ওয়ার্নিং নেই (এককালীন ও মাসিক উভয় ক্ষেত্রে)। (আপার লিমিটের ক্ষেত্রে সঠিক ভ্যালিডেশন এবং স্পেসিফিক আপার লিমিট ওয়ার্নিং মেসেজ দেখাতে হবে)।
+- **AH-250** · State / Logic / Interaction · Membership Cancellation State Handling · Path: Home -> সাদাকা -> আমার মাসিক সাদাকা -> সদস্যপদ বন্ধ করুন
+  মেম্বারশিপ বন্ধ করার কনফার্মেশন দেওয়ার পর ব্যাকএন্ড/ক্যাশ স্টেটজনিত সমস্যার কারণে পরপর দুইবার মেম্বারশিপ বন্ধ করার অপশন বা স্টেট দেখা যায়।
+- **AH-251** · State / Logic / Interaction · Phone Number Input Field Validation · Path: Home -> সাদাকা -> মাসিক সাদাকা সদস্য -> সদস্যের তথ্য
+  "ফোন" ইনপুট ফিল্ডে কোনো ক্যারেক্টার বাউন্ডারি বা রেস্ট্রিকশন না থাকায় ডট (.) সহ ইনভ্যালিড ফরম্যাটের নাম্বার এন্টার করা যাচ্ছে। (ফোন নম্বর ইনপুট ফিল্ডে ভ্যালিডেশন ও ক্যারেক্টার বাউন্ডারি যুক্ত করতে হবে)।
+- **AH-252** · Navigation / Scroll · Confirmation Page Action Button · Path: Home -> সাদাকা -> সদস্যের তথ্য -> সদস্য হন
+  রেজিস্ট্রেশন সম্পন্ন হওয়ার সাকসেস স্ক্রিনে ("জাযাকাল্লাহু খাইরান!") কোনো একশন বাটন না থাকায় সরাসরি ব্যাক বাটন চেপে বের হতে হচ্ছে। (স্ক্রিনের নিচে একটি "ঠিক আছে" Button যুক্ত করতে হবে)।
+- **AH-253** · UI consistency / Layout · Cancel Membership Button & Dialog UI Inconsistency · Path: Home -> সাদাকা -> আমার মাসিক সাদাকা
+  বটমে থাকা "সদস্যপদ বন্ধ করুন" Button এবং এর কনফার্মেশন Alert Dialog-এর ভিজ্যুয়াল স্টাইল বর্তমান অ্যাপের মূল ডিজাইন সিস্টেমের সাথে মিলছে না। (অ্যাপের ব্র্যান্ডিং ও ডিজাইন সিস্টেম অনুযায়ী বাটন এবং ডায়লগ রিডিজাইন করতে হবে)।
 
-## fixed বাগ, রিগ্রেশন চেকের জন্য (136)
+## fixed বাগ, রিগ্রেশন চেকের জন্য (137)
 
 নতুন পাওয়া বাগ এগুলোর কোনোটার সাথে মিললে সেটা সম্ভাব্য রিগ্রেশন (`রিগ্রেশন?: <id>`)। এক লাইনে title আর Path।
 
@@ -562,6 +582,7 @@ Notion-এ এখনো টিক পড়েনি (তালিকা bugs.js
 - AH-245 · Android - Error Toast · Path: Home -> Books (Bottom Nav) -> ডাউনলোড ম্যানেজার
 - AH-246 · Android - Page Slider · Path: Home -> সুনানে আন-নাসাঈ -> Chapter (নামাজের সময়সীমা) -> Hadith Slide View
 - AH-247 · Android - Feature Tutorial · Path: Home -> Top App Bar (Sadaqah Reminder Bell Icon)
+- AH-249 · Page Layout & Scroll View · Path: Home -> পরিকল্পনা -> হাদিস পড়ার প্ল্যান
 
 ## বাদ দেওয়া (28)
 
