@@ -4,7 +4,7 @@
 
     python3 -I test_summary.py <temp>/checklist.md --free <ফ্রি ডিভাইস কয়টা>
         [--since "<কখন থেকে · কয়টা commit · প্রথমটা>"] [--ask "<কী কী অনুমতি লাগবে>"]
-        [--notion-pending] [--sessions N]
+        [--notion-pending] [--sessions N]   (N সর্বোচ্চ ৩)
 
 ভাগ হয় `# ` শিরোনাম (ফিচার) ধরে। আউটপুট হুবহু turn-এর শেষ বার্তা। শুধু পড়ে।
 """
@@ -18,6 +18,7 @@ from run_gate import ITEM, norm, status_of  # noqa: E402
 
 PER_HOUR = 200      # আসল রান থেকে: One Ummah 22/12/26, ১ ডিভাইসে ১৬ ঘণ্টায় ~৩৫০০
 PER_SESSION = 300   # প্রায় ২ ঘণ্টার কাজ
+MAX_SESSIONS = 3    # এর বেশি একসাথে চললে PC নিতে পারে না (ইউজারের সীমা, 23/12/26)
 SETUP = 0.5
 
 
@@ -93,7 +94,8 @@ def main():
     if not mods:
         sys.exit("চেকলিস্টে কোনো আইটেম নেই।")
     total = size(mods)
-    parts = split(mods, max(1, a.sessions or math.ceil(total / PER_SESSION)))
+    want = a.sessions or math.ceil(total / PER_SESSION)
+    parts = split(mods, max(1, min(want, MAX_SESSIONS)))
     k = len(parts)
     est = total / PER_HOUR + SETUP
     scope = "ছোট" if est <= 2 else "বড়" if est <= 6 else "খুব বড়"
@@ -104,17 +106,19 @@ def main():
         out += ["", "🕐 " + a.since]
     if k == 1:
         out += ["", "**কী টেস্ট হবে:** " + names(mods, 8), "",
-                "👉 **সাজেশন:** ভাগ করার দরকার নেই, ১টা সেশন আর ১টা ডিভাইসই যথেষ্ট।"]
+                "👉 **সাজেশন:** " + ("ভাগ করার দরকার নেই, ১টা সেশন আর ১টা ডিভাইসই যথেষ্ট।"
+                                    if total <= PER_SESSION else "এবার ১টা সেশনে, ১টা ডিভাইসেই চলবে।")]
     else:
         out += ["", "#### 👉 সাজেশন: %sটা সেশনে ভাগ, প্রায় %s" % (bn(k), hours(max(map(size, parts)))), "",
                 "| সেশন | কী টেস্ট হবে | চেকলিস্ট | সময় |", "|:-:|---|:-:|:-:|"]
-        out += ["| %s | %s | %sটা | %s |" % (bn(i), names(p, 4).replace("|", "/"), bn(size(p)), hours(size(p)))
+        out += ["| %s | %s | %sটা | %s |" % (bn(i), names(p, 6).replace("|", "/"), bn(size(p)), hours(size(p)))
                 for i, p in enumerate(parts, 1)]
         line = "📱 %sটা ডিভাইস লাগবে, এখন ফ্রি **%sটা**" % (bn(k), bn(a.free))
-        if 1 < a.free < k:
-            line += "। এখনকার %sটায় করলে প্রায় %s" % (
-                bn(a.free), hours(max(map(size, split(mods, a.free)))))
+        if k == 3:
+            line += "। ২টা সেশনে করলে প্রায় %s" % hours(max(map(size, split(mods, 2))))
         out += ["", line + "।"]
+    if max(map(size, parts)) > 2 * PER_SESSION:
+        out += ["", "⏱️ আরও কম সময়ে চাইলে শুধু জরুরি ফিচারগুলোর নাম বলুন, বা `since <তারিখ>` দিয়ে শুধু নতুন বদলটুকু।"]
     ask = []
     if k > 1:
         ask.append("**এভাবে ভাগ করব, নাকি এক সেশনেই চালাব?**")
@@ -125,7 +129,9 @@ def main():
     if ask:
         out += ["", "#### আপনার কাছে জানতে চাই", ""]
         out += ["%d. %s" % (i, x) for i, x in enumerate(ask, 1)]
-        out += ["", "_উত্তর না দিলেও %s শুরু হয়ে যাবে।_" % ("সেশন ১-এর টেস্ট" if k > 1 else "টেস্ট")]
+        out += ["", "_উত্তর না দিলে %s।_" % (
+            "ভাগ না করে এই সেশনেই পুরো টেস্ট (%sটা) শুরু হবে, প্রায় %s" % (bn(total), hours(total))
+            if k > 1 else "টেস্ট শুরু হয়ে যাবে")]
     print("\n".join(out))
 
 
