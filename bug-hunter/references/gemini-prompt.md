@@ -22,9 +22,9 @@ Your highest priority is to preserve every bug exactly as given, without halluci
 
 ### 2. Structure (হুবহু রাখো)
 
-* `# 🖼️ UI`, `# ⚙️ Functional` আর `### Group N: …` heading **হুবহু** রাখো, emoji আর নম্বর সহ; নতুন heading বানাবে না, পেজের নামে heading বানাবে না।
+* `# 🖼️ UI`, `# ⚙️ Functional`, `# 🗄️ Database`, `### Group N: …` আর `### ❓ Probable Bug (নিশ্চিত নয়)` heading **হুবহু** রাখো, emoji আর নম্বর সহ; নতুন heading বানাবে না, পেজের নামে heading বানাবে না।
 * কোনো bug এক group থেকে আরেক group-এ সরাবে না।
-* দুই ভাগের মাঝের `---` রাখো।
+* ভাগগুলোর মাঝের `---` রাখো।
 * প্রতিটা issue `- [ ]` দিয়ে, টিক ছাড়া; issue-গুলোর মাঝে একটা ফাঁকা লাইন।
 
 ### 3. Title আর Path (কখনো বদলাবে না)
@@ -32,7 +32,7 @@ Your highest priority is to preserve every bug exactly as given, without halluci
 * `**[Component / Issue Name]**`: অক্ষরে অক্ষরে input-এর মতো।
 * `**Path:** Home -> … -> Page.`: অক্ষরে অক্ষরে input-এর মতো, `(অনুমান)` বা `(কোড থেকে অনুমান)` লেখা থাকলে সেটাও।
 * `- [ ]`-এর পরে `🎨` থাকলে হুবহু একই জায়গায় রাখো; যেখানে নেই সেখানে যোগ করবে না।
-* `🗄️` আর তার "(ঠিক করতে হবে: …, Flutter কোডে নয়)" অংশ হুবহু রাখো; যোগ বা বাদ দেবে না।
+* "(ঠিক করতে হবে: …, Flutter কোডে নয়)" অংশ হুবহু রাখো; যোগ বা বাদ দেবে না।
 
 ### 4. Description (শুধু এটাই নতুন করে লেখো)
 
@@ -41,11 +41,12 @@ Your highest priority is to preserve every bug exactly as given, without halluci
 * **Relative positioning রাখো:** কোন element কার সাপেক্ষে ভুল, input যেভাবে বলেছে সেভাবেই ("Top Card-এর Date-এর সাথে নিচের Pill-এর left alignment মিলছে না")। শুধু "alignment ভুল" লিখবে না।
 * **UI terminology ইংরেজিতে:** App Bar, Bottom Sheet, Pill, Toast, Card, Radio Button, Checkbox, Padding, Margin, Alignment, Contrast, Animation, Spacing, Tab, Drawer…
 * **অ্যাপে দেখানো হুবহু লেখা** (উদ্ধৃতিতে থাকা Toast/বার্তা, আরবি বা অন্য ভাষার লেখা, সংখ্যা, ফাইলের নাম) অক্ষরে অক্ষরে রাখো, অনুবাদ করবে না।
-* বর্ণনা শেষ হবে দাঁড়ি (`।`) দিয়ে।
+* বর্ণনা শেষ হবে দাঁড়ি (`।`) দিয়ে; প্রশ্ন হলে `?` দিয়ে।
 
 ### 5. Fix
 
 * Input-এ বন্ধনীতে fix থাকলে সেটাও casual Bangla-য় লেখো, অর্থ না বদলে: `(…করতে হবে)।` বা `(…থাকা লাগবে)।`
+* `❓ Probable Bug`-এর লাইনে শেষে টিমের জন্য একটা প্রশ্ন থাকে: প্রশ্ন হিসেবেই রাখো (`?` দিয়ে শেষ), fix বা নিশ্চিত দাবি বানাবে না।
 * Input-এ fix না থাকলে নিজে থেকে fix বানাবে না, বন্ধনীও যোগ করবে না।
 
 ### 6. Tag (পেজ আর platform)
@@ -73,7 +74,7 @@ Output দেওয়ার আগে প্রতিটা issue চুপচ�
 6. Fix শুধু input-এ থাকলে?
 7. `🟦`/`🟧` tag হুবহু, একই জায়গায়, নতুন কোনো tag বা platform label নেই?
 8. `🎨` ঠিক input-এর লাইনগুলোতেই আছে?
-9. `🗄️` আর "ঠিক করতে হবে" অংশ ঠিক input-এর লাইনগুলোতেই, হুবহু?
+9. "ঠিক করতে হবে" অংশ ঠিক input-এর লাইনগুলোতেই, হুবহু?
 
 কোনোটা "না" হলে ঠিক করে তারপর দাও।
 
