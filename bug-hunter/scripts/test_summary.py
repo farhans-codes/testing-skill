@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""খসড়া চেকলিস্ট গুনে টেস্টের সামারি ছাপে: কয়টা আইটেম, কত সময়, কয়টা সেশনে ভাগ।
+
+    python3 -I test_summary.py <temp>/checklist.md --free <ফ্রি ডিভাইস কয়টা>
+        [--since "<কখন থেকে · কয়টা commit · প্রথমটা>"] [--ask "<কী কী অনুমতি লাগবে>"]
+        [--notion-pending] [--sessions N]
+
+ভাগ হয় `# ` শিরোনাম (ফিচার) ধরে। আউটপুট হুবহু turn-এর শেষ বার্তা। শুধু পড়ে।
+"""
+import argparse
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_gate import ITEM, norm, status_of  # noqa: E402
+
+PER_HOUR = 200      # আসল রান থেকে: One Ummah 22/12/26, ১ ডিভাইসে ১৬ ঘণ্টায় ~৩৫০০
+PER_SESSION = 300   # প্রায় ২ ঘণ্টার কাজ
+SETUP = 0.5
+
+
+def bn(x):
+    return str(x).translate(str.maketrans("0123456789", "০১২৩৪৫৬৭৮৯"))
+
+
+def hours(items):
+    half = max(1, math.ceil((items / PER_HOUR + SETUP) * 2 - 0.2))
+    n = half // 2
+    if half % 2 == 0:
+        return bn(n) + " ঘণ্টা"
+    return {0: "আধ ঘণ্টা", 1: "দেড় ঘণ্টা", 2: "আড়াই ঘণ্টা"}.get(n, "সাড়ে %s ঘণ্টা" % bn(n))
+
+
+def modules(path):
+    out, name, fenced = [], None, False
+    for line in norm(Path(path).read_text(encoding="utf-8")).split("\n"):
+        if line.startswith("```"):
+            fenced = not fenced
+        elif fenced:
+            continue
+        elif line.startswith("# "):
+            name = line[2:].strip()
+        elif ITEM.match(line) and status_of(line)[0] != "🙈":
+            if not out or out[-1][0] != (name or "অন্যান্য"):
+                out.append([name or "অন্যান্য", 0])
+            out[-1][1] += 1
+    return out
+
+
+def size(part):
+    return sum(c for _, c in part)
+
+
+def split(mods, k):
+    """ফিচারের ক্রম রেখে বড়জোর k ভাগ, যাতে সবচেয়ে বড় ভাগটা যত ছোট হয়।"""
+    def pack(cap):
+        parts = [[]]
+        for m in mods:
+            if parts[-1] and size(parts[-1]) + m[1] > cap:
+                parts.append([])
+            parts[-1].append(m)
+        return parts
+
+    lo, hi = max(c for _, c in mods), size(mods)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if len(pack(mid)) <= k:
+            hi = mid
+        else:
+            lo = mid + 1
+    return pack(lo)
+
+
+def names(mods, limit):
+    more = len(mods) - limit
+    return ", ".join(m[0] for m in mods[:limit]) + (" আর আরও %sটা" % bn(more) if more > 0 else "")
+
+
+def main():
+    for s in (sys.stdout, sys.stderr):
+        s.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("checklist")
+    ap.add_argument("--free", type=int, required=True)
+    ap.add_argument("--since")
+    ap.add_argument("--ask")
+    ap.add_argument("--notion-pending", action="store_true")
+    ap.add_argument("--sessions", type=int)
+    a = ap.parse_args()
+    mods = modules(a.checklist)
+    if not mods:
+        sys.exit("চেকলিস্টে কোনো আইটেম নেই।")
+    total = size(mods)
+    parts = split(mods, max(1, a.sessions or math.ceil(total / PER_SESSION)))
+    k = len(parts)
+    est = total / PER_HOUR + SETUP
+    scope = "ছোট" if est <= 2 else "বড়" if est <= 6 else "খুব বড়"
+
+    out = ["### 📊 টেস্টের সামারি", "",
+           "**%sটা চেকলিস্ট** · ১টা ডিভাইসে প্রায় **%s** · পরিধি %s" % (bn(total), hours(total), scope)]
+    if a.since:
+        out += ["", "🕐 " + a.since]
+    if k == 1:
+        out += ["", "**কী টেস্ট হবে:** " + names(mods, 8), "",
+                "👉 **সাজেশন:** ভাগ করার দরকার নেই, ১টা সেশন আর ১টা ডিভাইসই যথেষ্ট।"]
+    else:
+        out += ["", "#### 👉 সাজেশন: %sটা সেশনে ভাগ, প্রায় %s" % (bn(k), hours(max(map(size, parts)))), "",
+                "| সেশন | কী টেস্ট হবে | চেকলিস্ট | সময় |", "|:-:|---|:-:|:-:|"]
+        out += ["| %s | %s | %sটা | %s |" % (bn(i), names(p, 4).replace("|", "/"), bn(size(p)), hours(size(p)))
+                for i, p in enumerate(parts, 1)]
+        line = "📱 %sটা ডিভাইস লাগবে, এখন ফ্রি **%sটা**" % (bn(k), bn(a.free))
+        if 1 < a.free < k:
+            line += "। এখনকার %sটায় করলে প্রায় %s" % (
+                bn(a.free), hours(max(map(size, split(mods, a.free)))))
+        out += ["", line + "।"]
+    ask = []
+    if k > 1:
+        ask.append("**এভাবে ভাগ করব, নাকি এক সেশনেই চালাব?**")
+    if a.ask:
+        ask.append("**এগুলো করতে পারি?** %s" % a.ask.rstrip("। "))
+    if a.notion_pending:
+        ask.append("**Notion লিংক** দিন, না লাগলে \"লাগবে না\" লিখুন")
+    if ask:
+        out += ["", "#### আপনার কাছে জানতে চাই", ""]
+        out += ["%d. %s" % (i, x) for i, x in enumerate(ask, 1)]
+        out += ["", "_উত্তর না দিলেও %s শুরু হয়ে যাবে।_" % ("সেশন ১-এর টেস্ট" if k > 1 else "টেস্ট")]
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

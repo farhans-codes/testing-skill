@@ -202,6 +202,28 @@ def save(path, state):
     path.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
 
 
+def summary_missing(state, last):
+    """টেস্ট শুরুর আগে সামারি turn-এর শেষ বার্তায় গেছে কিনা। গেলে state-এ "now" বসায়।"""
+    if state.get("summary") or not state.get("temp") or not isinstance(last, str):
+        return False
+    checklist = Path(state["temp"]) / "checklist.md"
+    if not checklist.exists():
+        return False
+    r = count(checklist)
+    if (not r["total"] or r["✅"] + r["🐞"] + r["⏭"]
+            or checklist.read_text(encoding="utf-8").startswith("> part ")):
+        state["summary"] = "done"  # continue বা part: সামারি লাগে না
+        return False
+    if "টেস্টের সামারি" in last:
+        state["summary"] = "now"
+        return False
+    state["summary_tries"] = state.get("summary_tries", 0) + 1
+    if state["summary_tries"] > MAX_STUCK:
+        state["summary"] = "done"
+        return False
+    return True
+
+
 def hook():
     """কোনো ভুল হলে থামতে দেয়: hook-এর নিজের সমস্যায় সেশন আটকানো চলবে না।"""
     data = json.load(sys.stdin)
@@ -223,6 +245,21 @@ def hook():
         return
     state = json.loads(path.read_text(encoding="utf-8"))
     if state.get("paused"):
+        return
+    if summary_missing(state, data.get("last_assistant_message")):
+        save(path, state)
+        print(json.dumps({"decision": "block", "reason": (
+            "bug-hunter: চেকলিস্ট হয়েছে, কিন্তু ইউজার সামারি পাননি (মাঝপথে লেখা হলে অ্যাপ সেটা ছোট করে ফেলে)।\n"
+            "এখন এটা চালান, আর আউটপুট হুবহু এই turn-এর শেষ বার্তা হিসেবে দিন, আর কিছু নয়:\n"
+            "python3 -I \"" + str(here.parent / "test_summary.py") + "\" \""
+            + str(Path(state["temp"]) / "checklist.md") + "\" --free <ফ্রি ডিভাইস কয়টা>\n"
+            "নিয়ম: " + str(here.parent.parent / "references" / "plan.md") + " (ধাপ ২)")},
+            ensure_ascii=False))
+        return
+    if state.get("summary") == "now":
+        state["summary"] = "done"
+        state.pop("wait", None)
+        save(path, state)
         return
     # Claude Code hook-কে background কাজের খবর দেয় না (2.1.129-এ দেখা), তাই wait লাগে
     if state.pop("wait", None):
