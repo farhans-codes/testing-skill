@@ -161,3 +161,7 @@ Manual QA feed: Al Hadith "21/12/26 -farhan" থেকে ৬টা মানু
 ## v0.48 (2026-12-22)
 
 শুরুর চারটা ইনপুট এক জায়গায় (`references/start.md`): Notion লিংক আবশ্যক কিন্তু টেস্ট থামায় না; branch default = checkout করা branch; APK না দিলে নিজে build; ডিভাইস default = ফ্রি আসল ফোন, না থাকলে emulator। ডিভাইসে তালা (`~/.bug-hunter/devices/`), কারণ দুই সেশন একই emulator-এ একে অন্যের ট্যাপ নষ্ট করেছিল। আসল ফোনে `install -r` এখন অনুমতি ছাড়া চলে; uninstall আর `pm clear` নয়।
+
+## v0.49 (2026-12-23)
+
+Notion-এর গঠন (ইউজারের নির্দেশ): উপরের তথ্য-লাইনে সব আছে বলে সেশনের নামের toggle heading বাদ। `🖼️ UI` আর `⚙️ Functional` এখন দুটো আলাদা toggle heading, group আর বাগ ভেতরে। সেশনের toggle না থাকায় প্রতিটা রান নিজের row-তে, একই নাম হলে `(2)`।
