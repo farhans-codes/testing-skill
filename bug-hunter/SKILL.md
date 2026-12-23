@@ -2,7 +2,7 @@
 name: bug-hunter
 disable-model-invocation: true
 description: >-
-  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, a bug written in the team's Notion format, or check-fix (review only the change just made). Commands: full, code, device, checklist, report, check-fix, continue, status, learn. Keeps its files in a temp folder on the Desktop, not in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
+  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, a bug written in the team's Notion format, or check-fix (review only the change just made). Commands: full, code, device, checklist, report, check-fix, since <date time> (test only what changed after that time), part, continue, status, learn. Keeps its files in a temp folder on the Desktop, not in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
 hooks:
   Stop:
     - hooks:
@@ -10,7 +10,7 @@ hooks:
           command: 'python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/run_gate.py" hook'
 ---
 
-# Bug Hunter (v0.51)
+# Bug Hunter (v0.52)
 
 এই skill-এর জ্ঞান এসেছে চারটা অ্যাপে (Quran Majeed, Dua & Ruqyah, One Ummah, Al Hadith) টেস্টারদের ধরা আসল বাগ থেকে (সংখ্যা আর build তারিখ `references/bug-taxonomy.md`-এর মাথায়)। সাধারণ "best practice" চেকলিস্টের বদলে এখানে আছে আমাদের টিমে যা সত্যিই বারবার ভেঙেছে।
 
@@ -35,6 +35,8 @@ references-এর প্রতিটা চেকের পাশে বাগ�
 | কমান্ড | মোড |
 |---|---|
 | `full [পরিধি]` (কিছু না লিখলেও এটাই) | পূর্ণ টেস্ট (A + C) |
+| `since <তারিখ> [সময়]` | পূর্ণ টেস্ট, কিন্তু শুধু ওই সময়ের পরের commit-এ যা বদলেছে আর তার প্রভাব যেখানে (`references/plan.md` ধাপ ১)। যেমন `since 15/12/26 3:30 PM`; সময় না দিলে রাত 12:00 AM থেকে |
+| `part <ফাইল>` | বড় টেস্টের একটা ভাগ, আলাদা সেশনে (`references/plan.md` ধাপ ৩) |
 | `code [পথ/ফিচার]` | A. Code Review |
 | `device [ফিচার]` | C. Device Test |
 | `checklist [স্ক্রিন]` | B. Test Checklist |
@@ -53,11 +55,13 @@ references-এর প্রতিটা চেকের পাশে বাগ�
 - **APK:** না দিলে ওই branch থেকে নিজে build করে `install -r`।
 - **ডিভাইস:** না বললে লাগানো আসল ফোন; একাধিক হলে যেটা ফ্রি; ফোন না থাকলে emulator চালু করে।
 
+**চেকলিস্টের পরে, টেস্টের আগে, প্রতিবার সামারি** (`references/plan.md` ধাপ ২): চ্যাটে, Notion-এ নয়। কতগুলো আইটেম, কত সময় লাগতে পারে, আর কয়টা সেশন ও ডিভাইস হলে ভালো। কাজ ছোট হলে সরাসরি শুরু; বড় হলে ভাগ করব কিনা জিজ্ঞেস করুন আর উত্তরের অপেক্ষায় না থেকে প্রথম ভাগ শুরু করুন। ইউজার সাজেশন না মেনে নিজের মতো চাইলে তাই।
+
 ## মোড বাছাই
 
 | ইউজার যা চায় | মোড | পড়বেন |
 |---|---|---|
-| কোনো ফিচার/স্ক্রিন "টেস্ট করো", "বাগ খোঁজো", "QA করো" (কোড আর ডিভাইস দুটোই আছে) | **পূর্ণ টেস্ট (A + C)**, এটাই default | পুরো: `references/inventory.md`, `references/project-memory.md`, `references/report-format.md`, `references/device-testing.md`, অ্যাপের প্রোফাইলের নিজের এলাকার অংশ। শুধু বাছা অংশ: `bug-taxonomy.md`-এর মেলা ক্যাটাগরির চেক, `test-playbook.md`-এর খাটে এমন কৌশল, `code-smells.md`-এর মেলা ক্যাটাগরি (ফাইলগুলো বড়; পুরো পড়বেন না) |
+| কোনো ফিচার/স্ক্রিন "টেস্ট করো", "বাগ খোঁজো", "QA করো" (কোড আর ডিভাইস দুটোই আছে) | **পূর্ণ টেস্ট (A + C)**, এটাই default | পুরো: `references/plan.md`, `references/inventory.md`, `references/project-memory.md`, `references/report-format.md`, `references/device-testing.md`, অ্যাপের প্রোফাইলের নিজের এলাকার অংশ। শুধু বাছা অংশ: `bug-taxonomy.md`-এর মেলা ক্যাটাগরির চেক, `test-playbook.md`-এর খাটে এমন কৌশল, `code-smells.md`-এর মেলা ক্যাটাগরি (ফাইলগুলো বড়; পুরো পড়বেন না) |
 | কোড / ফাইল / ফোল্ডার / diff দেখে বাগ খোঁজা | **A. Code Review** | `references/code-smells.md`, `references/bug-taxonomy.md` (শুধু বাছা ক্যাটাগরির চেক), `references/report-format.md` |
 | কোনো স্ক্রিন বা ফিচার হাতে টেস্ট করার তালিকা | **B. Test Checklist** | `references/test-playbook.md`, `references/bug-taxonomy.md` (শুধু বাছা ক্যাটাগরির চেক) |
 | অ্যাপ চালিয়ে নিজে টেস্ট করা (সিমুলেটর, এমুলেটর বা USB-র ফোন) | **C. Device Test** | `references/device-testing.md`, `references/test-playbook.md` |

@@ -5,7 +5,7 @@
 - **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৯০টি বাগ রিপোর্ট, ১০ ধরনের বাগ, ৫৩টা টেস্ট কৌশল।
 - **যেখানে চলে:** Claude Code, Claude desktop/web অ্যাপ, OpenAI Codex, আর যেকোনো AI যে ফাইল পড়তে পারে।
 - **ভাষা:** উত্তর বাংলায়, বাগের title ইংরেজিতে।
-- **সংস্করণ:** v0.51 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
+- **সংস্করণ:** v0.52 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
 
 ---
 
@@ -169,6 +169,7 @@ rm -rf ~/.claude/skills/bug-hunter ~/.codex/skills/bug-hunter ~/.claude/skills/f
 | কমান্ড | যা হবে |
 |---|---|
 | `/bug-hunter full Tafseer` | পূর্ণ টেস্ট: কোড পড়া আর ফোনে চালানো একসাথে (কিছু না লিখলেও এটাই) |
+| `/bug-hunter since 15/12/26 3:30 PM` | শুধু ওই সময়ের পরের commit-এ যা বদলেছে সেই ফিচারগুলো টেস্ট; সময় না দিলে রাত 12:00 AM থেকে |
 | `/bug-hunter code lib/features/tafseer` | শুধু কোড রিভিউ, ফোন লাগে না |
 | `/bug-hunter device Tafseer` | শুধু ফোনে চালিয়ে টেস্ট |
 | `/bug-hunter checklist Bookmark` | হাতে টেস্ট করার চেকলিস্ট, চ্যাটে |
@@ -207,6 +208,8 @@ rm -rf ~/.claude/skills/bug-hunter ~/.codex/skills/bug-hunter ~/.claude/skills/f
 ```text
 /bug-hunter full Tafseer notion=<লিংক> branch=develop apk=~/Desktop/app.apk device=<serial>
 ```
+
+**টেস্টের আগে সামারি, প্রতিবার, চ্যাটে:** চেকলিস্ট বানিয়ে বলবে কতগুলো আইটেম, কত সময় লাগতে পারে, আর কয়টা সেশন ও ডিভাইস হলে ভালো। কাজ বড় হলে আপনি হ্যাঁ বললে ফিচার ধরে আলাদা সেশনে ভাগ করবে: Claude অ্যাপে নিজেই সেশন খোলে, Codex বা CLI-তে paste করার কমান্ড দেয়। প্রতিটা সেশনের নিজের ডিভাইস আর Notion row। সাজেশন না মেনে নিজের মতোও বলতে পারেন। লক্ষ্য ১-২ ঘণ্টা; ডিভাইস কম থাকলে আসল সময়টাই বলবে।
 
 যা হবে:
 0. **শেখা নিয়ম পড়বে:** skill-এর ভেতরে অ্যাপ অনুযায়ী `references/exceptions/<app>.md`। আগের Notion row-এ আপনি যে বাগ কেটেছেন সেগুলো দেখে নতুন নিয়ম প্রস্তাব করবে (যেমন "সময় ইংরেজি অঙ্কে ডিফল্ট — বাগ না", বা "icon বদল — 🎨 টিমের সিদ্ধান্ত")। আপনি হ্যাঁ বললে তবেই ফাইলে রাখবে। এরপর থেকে "বাগ না" ধরনের জিনিস আর উঠবে না।
