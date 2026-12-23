@@ -14,10 +14,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_gate import ITEM, norm, status_of  # noqa: E402
+from run_gate import ITEM, is_critical, norm, status_of  # noqa: E402
 
 PER_HOUR = 200      # আসল রান থেকে: One Ummah 22/12/26, ১ ডিভাইসে ১৬ ঘণ্টায় ~৩৫০০
 PER_SESSION = 300   # প্রায় ২ ঘণ্টার কাজ
+CRITICAL_PER_HOUR = 60      # অনুমান, এখনো মাপা হয়নি: প্রতিটা আইটেমে কয়েকটা ধাপ
+CRITICAL_PER_SESSION = 130  # পুরো ক্রিটিক্যাল তালিকা এক সেশনেই
+TIERS = (("🔴", "ভাঙলে release আটকাবে"), ("🟠", "বড় feature"), ("🟡", "বাকি মূল কাজ"))
 MAX_SESSIONS = 3    # এর বেশি একসাথে চললে PC নিতে পারে না (ইউজারের সীমা, 23/12/26)
 SETUP = 0.5
 
@@ -74,12 +77,25 @@ def split(mods, k):
     return pack(lo)
 
 
-def names(mods, limit):
+def names(mods, limit, sep=", "):
     more = len(mods) - limit
-    return ", ".join(m[0] for m in mods[:limit]) + (" আর আরও %sটা" % bn(more) if more > 0 else "")
+    return sep.join(m[0] for m in mods[:limit]) + (" আর আরও %sটা" % bn(more) if more > 0 else "")
+
+
+def tiers(mods):
+    """ক্রিটিক্যাল তালিকার `# 🔴 …` শিরোনাম ধরে টেবিল।"""
+    out = ["| ধাপ | কী টেস্ট হবে | চেকলিস্ট |", "|---|---|:-:|"]
+    for mark, label in TIERS:
+        part = [m for m in mods if m[0].startswith(mark)]
+        if part:
+            out.append("| %s %s | %s | %sটা |" % (
+                mark, label, names([[m[0][1:].strip(), m[1]] for m in part], 20, " · ").replace("|", "/"),
+                bn(size(part))))
+    return out
 
 
 def main():
+    global PER_HOUR, PER_SESSION
     for s in (sys.stdout, sys.stderr):
         s.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
@@ -93,6 +109,9 @@ def main():
     mods = modules(a.checklist)
     if not mods:
         sys.exit("চেকলিস্টে কোনো আইটেম নেই।")
+    critical = is_critical(a.checklist)
+    if critical:
+        PER_HOUR, PER_SESSION = CRITICAL_PER_HOUR, CRITICAL_PER_SESSION
     total = size(mods)
     want = a.sessions or math.ceil(total / PER_SESSION)
     parts = split(mods, max(1, min(want, MAX_SESSIONS)))
@@ -100,12 +119,16 @@ def main():
     est = total / PER_HOUR + SETUP
     scope = "ছোট" if est <= 2 else "বড়" if est <= 6 else "খুব বড়"
 
-    out = ["### 📊 টেস্টের সামারি", "",
-           "**%sটা চেকলিস্ট** · ১টা ডিভাইসে প্রায় **%s** · পরিধি %s" % (bn(total), hours(total), scope)]
+    out = ["### 📊 টেস্টের সামারি" + (" · ক্রিটিক্যাল" if critical else ""), "",
+           "**%sটা চেকলিস্ট** · ১টা ডিভাইসে প্রায় **%s** · %s" % (
+               bn(total), hours(total),
+               "শুধু জরুরি জিনিসগুলো" if critical else "পরিধি " + scope)]
     if a.since:
         out += ["", "🕐 " + a.since]
+    if critical:
+        out += [""] + tiers(mods)
     if k == 1:
-        out += ["", "**কী টেস্ট হবে:** " + names(mods, 8), "",
+        out += ([] if critical else ["", "**কী টেস্ট হবে:** " + names(mods, 8)]) + ["",
                 "👉 **সাজেশন:** " + ("ভাগ করার দরকার নেই, ১টা সেশন আর ১টা ডিভাইসই যথেষ্ট।"
                                     if total <= PER_SESSION else "এবার ১টা সেশনে, ১টা ডিভাইসেই চলবে।")]
     else:
@@ -117,13 +140,19 @@ def main():
         if k == 3:
             line += "। ২টা সেশনে করলে প্রায় %s" % hours(max(map(size, split(mods, 2))))
         out += ["", line + "।"]
-    if max(map(size, parts)) > 2 * PER_SESSION:
+    if not critical and max(map(size, parts)) > 2 * PER_SESSION:
         out += ["", "⏱️ আরও কম সময়ে চাইলে শুধু জরুরি ফিচারগুলোর নাম বলুন, বা `since <তারিখ>` দিয়ে শুধু নতুন বদলটুকু।"]
     ask = []
     if k > 1:
         ask.append("**এভাবে ভাগ করব, নাকি এক সেশনেই চালাব?**")
     if a.ask:
         ask.append("**এগুলো করতে পারি?** %s" % a.ask.rstrip("। "))
+    if critical:
+        text = Path(a.checklist).read_text(encoding="utf-8")
+        need = [label for tag, label in (("[পুরোনো APK]", "আগের version-এর APK"),
+                                         ("[login]", "login করা টেস্ট account")) if tag in text]
+        if need:
+            ask.append("**থাকলে দিন:** %s (না থাকলে ওই অংশটুকু শেষে যাবে)" % " আর ".join(need))
     if a.notion_pending:
         ask.append("**Notion লিংক** দিন, না লাগলে \"লাগবে না\" লিখুন")
     if ask:

@@ -73,6 +73,12 @@ def review_item(line, mark, rest, seen, issues, n):
         issues.append(f"{n}: {kind}: {hint} লিখুন")
 
 
+def is_critical(path):
+    """`critical` মোডের চেকলিস্ট: চেহারা আর ভাষা×theme-এর প্রমাণ লাগে না।"""
+    return any(x.startswith("> ক্রিটিক্যাল চেকলিস্ট")
+               for x in Path(path).read_text(encoding="utf-8").split("\n")[:12])
+
+
 def status_of(line):
     """আইটেমের অবস্থা: শেষ ' — ' এর পরের প্রথম চিহ্ন। নামের ভেতরের চিহ্ন ধরে না।"""
     for part in line.split(" — ")[1:]:
@@ -281,7 +287,7 @@ def hook():
         return
     checklist = temp / "checklist.md"
     if checklist.exists():
-        r = count(checklist, full=True)
+        r = count(checklist, full=not is_critical(checklist))
         left, text = pending(r), report(r)
         if not left:
             path.unlink()

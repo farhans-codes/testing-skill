@@ -15,7 +15,7 @@
 /bug-hunter full Home notion=<লিংক> branch=<নাম> apk=<path> device=<serial বা model>
 ```
 
-Mode A-তে শুধু Notion আর branch লাগে। `since`-এও এই চারটাই। `part`-এ সব part ফাইলের মাথা থেকে (`plan.md` ধাপ ৩)। `continue`-এ চারটাই `<temp>/run.md` থেকে নিন, নতুন করে চাইবেন না; শুধু Notion লিংক সেখানে `বাকি` থাকলে আবার চান।
+Mode A-তে শুধু Notion আর branch লাগে। `since` আর `critical`-এও এই চারটাই (`critical`-এ কোড ম্যাপ আর `inventory.md`-এর বদলে `critical.md` ধাপ ১)। `part`-এ সব part ফাইলের মাথা থেকে (`plan.md` ধাপ ৩)। `continue`-এ চারটাই `<temp>/run.md` থেকে নিন, নতুন করে চাইবেন না; শুধু Notion লিংক সেখানে `বাকি` থাকলে আবার চান।
 
 ## ক্রম: সামারি সবার আগে
 

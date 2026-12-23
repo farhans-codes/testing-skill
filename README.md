@@ -5,7 +5,7 @@
 - **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৯০টি বাগ রিপোর্ট, ১০ ধরনের বাগ, ৫৩টা টেস্ট কৌশল।
 - **যেখানে চলে:** Claude Code, Claude desktop/web অ্যাপ, OpenAI Codex, আর যেকোনো AI যে ফাইল পড়তে পারে।
 - **ভাষা:** উত্তর বাংলায়, বাগের title ইংরেজিতে।
-- **সংস্করণ:** v0.54 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
+- **সংস্করণ:** v0.55 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
 
 ---
 
@@ -169,6 +169,7 @@ rm -rf ~/.claude/skills/bug-hunter ~/.codex/skills/bug-hunter ~/.claude/skills/f
 | কমান্ড | যা হবে |
 |---|---|
 | `/bug-hunter full Tafseer` | পূর্ণ টেস্ট: কোড পড়া আর ফোনে চালানো একসাথে (কিছু না লিখলেও এটাই) |
+| `/bug-hunter critical` | Release-এর আগে শুধু জরুরি জিনিসগুলো, যেকোনো অ্যাপে: কোড দেখে বের করে অ্যাপে কী আছে (login, ডেটা, payment, সময়, audio, notification…), শুধু সেগুলোর চেকলিস্ট বানায়। শেষে বলে release দেওয়া যায় কিনা। `critical Audio` দিলে শুধু ওই অংশ |
 | `/bug-hunter since 15/12/26 3:30 PM` | শুধু ওই সময়ের পরের commit-এ যা বদলেছে সেই ফিচারগুলো টেস্ট; সময় না দিলে রাত 12:00 AM থেকে |
 | `/bug-hunter code lib/features/tafseer` | শুধু কোড রিভিউ, ফোন লাগে না |
 | `/bug-hunter device Tafseer` | শুধু ফোনে চালিয়ে টেস্ট |
