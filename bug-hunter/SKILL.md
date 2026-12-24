@@ -10,7 +10,7 @@ hooks:
           command: 'python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/run_gate.py" hook'
 ---
 
-# Bug Hunter (v0.55)
+# Bug Hunter (v0.56)
 
 এই skill-এর জ্ঞান এসেছে চারটা অ্যাপে (Quran Majeed, Dua & Ruqyah, One Ummah, Al Hadith) টেস্টারদের ধরা আসল বাগ থেকে (সংখ্যা আর build তারিখ `references/bug-taxonomy.md`-এর মাথায়)। সাধারণ "best practice" চেকলিস্টের বদলে এখানে আছে আমাদের টিমে যা সত্যিই বারবার ভেঙেছে।
 

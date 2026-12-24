@@ -5,7 +5,7 @@
 - **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৯০টি বাগ রিপোর্ট, ১০ ধরনের বাগ, ৫৩টা টেস্ট কৌশল।
 - **যেখানে চলে:** Claude Code, Claude desktop/web অ্যাপ, OpenAI Codex, আর যেকোনো AI যে ফাইল পড়তে পারে।
 - **ভাষা:** উত্তর বাংলায়, বাগের title ইংরেজিতে।
-- **সংস্করণ:** v0.55 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
+- **সংস্করণ:** v0.56 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
 
 ---
 
