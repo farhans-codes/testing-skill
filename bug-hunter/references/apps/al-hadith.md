@@ -1,6 +1,6 @@
 # Al Hadith
 
-> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-23, 490টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
+> ⚙️ `scripts/build_refs.py` দিয়ে তৈরি (2026-12-24, 490টা বাগ থেকে)। হাতে এডিট করবেন না: পরের build-এ মুছে যাবে। বদলাতে হলে উৎস repo-র `data/taxonomy_rules.json` বদলে স্ক্রিপ্ট চালান।
 
 বাগ: **253** (fixed 137, open 88, dropped 28)
 
