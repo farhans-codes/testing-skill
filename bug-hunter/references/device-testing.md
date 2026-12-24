@@ -52,7 +52,7 @@
 
 | কাজ | iOS Simulator | Android Emulator (`adb`) |
 |---|---|---|
-| চালু করা | `flutter run -d <udid>` (background), বা build করে `xcrun simctl install <d> <app>` + `xcrun simctl launch <d> <bundle>` | `flutter run -d emulator-5554` |
+| চালু করা (সবসময় window-সহ, `start.md` ধাপ ৪-এর ৫) | `open -a Simulator`, তারপর `flutter run -d <udid>` (background), বা build করে `xcrun simctl install <d> <app>` + `xcrun simctl launch <d> <bundle>` | `flutter run -d emulator-5554` |
 | স্ক্রিনশট / ট্যাপ / সোয়াইপ / টাইপ | স্ক্রিনশট: `xcrun simctl io <d> screenshot s.png`। ট্যাপ/সোয়াইপ/টাইপ: আপনার পরিবেশের simulator টুল (থাকলে) বা `idb ui tap x y`; কোনোটাই না থাকলে iOS-এ শুধু স্ক্রিনশট দেখা যায়, বাকিটা "হাতে দেখুন" | `adb exec-out screencap -p > s.png`, `adb shell input tap x y`, `input swipe`, `input text` |
 | dark mode | tool `set_appearance` বা `xcrun simctl ui <d> appearance dark` | `adb shell cmd uimode night yes` |
 | বড় সিস্টেম font | `xcrun simctl ui <d> content_size accessibility-extra-extra-extra-large` | `adb shell settings put system font_scale 2.0` |

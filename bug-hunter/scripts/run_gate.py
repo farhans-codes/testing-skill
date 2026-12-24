@@ -21,6 +21,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import notion_queue  # noqa: E402
+
 ACTIVE = Path.home() / ".bug-hunter" / "active"
 MAX_STUCK = 3  # এতবার আটকেও চেকলিস্ট একটুও না এগোলে ছেড়ে দেয় (অসীম চক্র নয়)
 
@@ -288,13 +291,16 @@ def hook():
     checklist = temp / "checklist.md"
     if checklist.exists():
         r = count(checklist, full=not is_critical(checklist))
-        left, text = pending(r), report(r)
+        unsent = notion_queue.pending(temp)
+        left, text = pending(r) + len(unsent), report(r)
+        if unsent:
+            text += "\n" + notion_queue.report(temp)
         if not left:
             path.unlink()
             return
     else:
         left, text = -1, "checklist.md এখনো বানানো হয়নি।"
-    size = checklist.stat().st_mtime if checklist.exists() else 0
+    size = sum(f.stat().st_mtime for f in (checklist, temp / notion_queue.NAME) if f.exists())
     same = state.get("left") == left and state.get("mtime") == size
     state["stuck"] = state.get("stuck", 0) + 1 if same else 1
     state["left"], state["mtime"] = left, size
@@ -350,6 +356,8 @@ def main():
             sys.exit("ফোল্ডার নেই: %s" % temp)
         save(state_file(a.session), {"temp": str(temp)})
         print("রান চালু: %s" % temp)
+        if notion_queue.pending(temp):
+            print("আগে এগুলো শেষ করুন, তারপর পরের আইটেম (notion.md ধাপ ৪-ক):\n" + notion_queue.report(temp))
     else:
         path = state_file(a.session)
         if not path.exists():
@@ -358,6 +366,8 @@ def main():
         state["paused" if a.cmd == "pause" else "wait"] = a.reason
         save(path, state)
         print("%s: %s" % ("রান থামানো" if a.cmd == "pause" else "একবার অপেক্ষা", a.reason))
+        if a.cmd == "pause" and state.get("temp") and notion_queue.pending(state["temp"]):
+            print(notion_queue.report(state["temp"]))
 
 
 if __name__ == "__main__":

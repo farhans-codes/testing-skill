@@ -2,7 +2,7 @@
 name: bug-hunter
 disable-model-invocation: true
 description: >-
-  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, a bug written in the team's Notion format, or check-fix (review only the change just made). Commands: full, critical (critical checks only, checklist built from whatever the app has), code, device, checklist, report, check-fix, since <date time> (test only what changed after that time), part, continue, status, learn. Keeps its files in a temp folder on the Desktop, not in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
+  Bug Hunter: Flutter অ্যাপের QA, টিমের আসল বাগের ইতিহাস থেকে শেখা প্যাটার্ন দিয়ে। Full test (code review + driving the app on an emulator/simulator/USB phone), code-only review, device-only test, pre-release test checklist, a bug written in the team's Notion format, or check-fix (review only the change just made). Commands: full, critical (critical checks only, checklist built from whatever the app has), code, device, checklist, report, check-fix, since <date time> (test only what changed after that time), part, pause (stop safely, nothing lost), continue, status, learn. Keeps its files in a temp folder on the Desktop, not in the app's project. Run only when the user invokes it by name (/bug-hunter or $bug-hunter).
 hooks:
   Stop:
     - hooks:
@@ -10,7 +10,7 @@ hooks:
           command: 'python3 -I "${CLAUDE_PLUGIN_ROOT}/scripts/run_gate.py" hook'
 ---
 
-# Bug Hunter (v0.57)
+# Bug Hunter (v0.58)
 
 এই skill-এর জ্ঞান এসেছে চারটা অ্যাপে (Quran Majeed, Dua & Ruqyah, One Ummah, Al Hadith) টেস্টারদের ধরা আসল বাগ থেকে (সংখ্যা আর build তারিখ `references/bug-taxonomy.md`-এর মাথায়)। সাধারণ "best practice" চেকলিস্টের বদলে এখানে আছে আমাদের টিমে যা সত্যিই বারবার ভেঙেছে।
 
@@ -43,7 +43,8 @@ references-এর প্রতিটা চেকের পাশে বাগ�
 | `checklist [স্ক্রিন]` | B. Test Checklist |
 | `report <বর্ণনা>` | D. Bug Report |
 | `check-fix [commit/range]` | Fix Check: এইমাত্র করা fix-এর বদলটুকুই দেখা |
-| `continue` | আগের রানের বাকি আইটেম থেকে, দ্বিতীয় চেষ্টা না হওয়া ⏭ সহ; আগে `run_gate.py start` (`inventory.md` ধাপ ৭-ক) |
+| `pause` | নিরাপদে থামা: হাতের বাগটা Notion-এ পুরো তুলে, অবস্থা সেভ করে থামে (`inventory.md` ধাপ ৭-খ) |
+| `continue` | আগে Notion-এ আধখানা থাকা বাগ মেলানো (`inventory.md` ধাপ ৭-খ), তারপর আগের রানের বাকি আইটেম থেকে, দ্বিতীয় চেষ্টা না হওয়া ⏭ সহ; আগে `run_gate.py start` (`inventory.md` ধাপ ৭-ক) |
 | `status` | `run_gate.py check <temp>/checklist.md`-এর সংখ্যা; নতুন টেস্ট নয় |
 | `learn` | Learn |
 
@@ -54,7 +55,7 @@ references-এর প্রতিটা চেকের পাশে বাগ�
 - **Notion লিংক, আবশ্যক:** ইউজার না দিয়ে থাকলে প্রতিবার চান, কিন্তু **উত্তরের জন্য টেস্ট থামাবেন না**। চ্যাটের লেখায় চান, সেশন আটকে রাখে এমন dialog দিয়ে নয়। বাগ জমতে থাকবে, লিংক এলেই উঠবে। আগেই দেওয়া থাকলে সরাসরি সেখানে।
 - **Branch:** না বললে প্রজেক্টে এখন যেটা checkout করা। ইউজারের checkout-এ branch বদলাবেন না।
 - **APK:** না দিলে ওই branch থেকে নিজে build করে `install -r`।
-- **ডিভাইস:** না বললে লাগানো আসল ফোন; একাধিক হলে যেটা ফ্রি; ফোন না থাকলে emulator চালু করে।
+- **ডিভাইস:** না বললে লাগানো আসল ফোন; একাধিক হলে যেটা ফ্রি; ফোন না থাকলে emulator চালু করে। **Emulator আর simulator সবসময় স্ক্রিনে দেখা যায় এমন window-তে; `-no-window` শুধু ইউজার নিজে চাইলে** (`start.md` ধাপ ৪)।
 
 **চেকলিস্টের পরে, টেস্টের আগে, প্রতিবার সামারি** (`references/plan.md` ধাপ ২): চ্যাটে, Notion-এ নয়। কতগুলো আইটেম, কত সময় লাগতে পারে, আর কয়টা সেশন ও ডিভাইস হলে ভালো। কাজ ছোট হলে সরাসরি শুরু; বড় হলে ভাগ করব কিনা জিজ্ঞেস করুন (**একসাথে সর্বোচ্চ ৩টা সেশন**, PC এর বেশি নিতে পারে না) আর উত্তর না এলে পরের turn-এ **ভাগ না করে এই সেশনেই পুরো টেস্ট** শুরু করুন (default)। ইউজার সাজেশন না মেনে নিজের মতো চাইলে তাই।
 
@@ -200,7 +201,7 @@ Notion-এর বাগগুলো আবার পড়ে দেখা গ�
    - `প্রমাণ: কোড + ডিভাইস` — দুই জায়গাতেই মিলেছে (কাজটা ফোনে করা গেছে কিন্তু ক্ষণিকের toast-এর ছবি ধরা যায়নি, অথচ কোডে মেসেজ নিশ্চিত: এটাও এই ঘরে, "ছবি নেই" লিখে); এগুলোই সবচেয়ে নির্ভরযোগ্য, তালিকায় আগে রাখুন।
    - `প্রমাণ: শুধু ডিভাইস` — দেখা গেছে, কারণ কোডে পাওয়া যায়নি।
    একটা বাগের অংশবিশেষ ডিভাইসে দেখা গেলে আর বাকিটা শুধু কোড থেকে হলে (যেমন "Android 14-এ দেখা গেছে; Android 12-এ কী হবে তা কোড থেকে") সেটা আলাদা করে বলুন।
-৪-ক. **বাগ নিশ্চিত হলেই লিখুন আর তুলুন:** প্রমাণ আর স্ক্রিনশট হাতে এলেই (স্ক্রিনশটে সমস্যার জায়গায় লাল বাক্স দিয়ে: `scripts/mark_screenshot.py`, নিয়ম `report-format.md`-এ) বাগটা `<temp>/<module>.md`-এ লিখুন, চেকলিস্টে 🐞 বসান, আর Notion-এর অনুমতি থাকলে তখনই তুলুন (`notion.md` ধাপ ৪)। তারপর পরের আইটেম। সব টেস্ট শেষ হওয়ার অপেক্ষা নয়।
+৪-ক. **বাগ নিশ্চিত হলেই লিখুন আর তুলুন:** প্রমাণ আর স্ক্রিনশট হাতে এলেই (স্ক্রিনশটে সমস্যার জায়গায় লাল বাক্স দিয়ে: `scripts/mark_screenshot.py`, নিয়ম `report-format.md`-এ) আগে বাগটা `<temp>/<module>.md`-এ লিখুন, **তারপর** চেকলিস্টে 🐞 বসান (উল্টো হলে মাঝে থামলে বাগটা হারায়), আর Notion-এর অনুমতি থাকলে তখনই তুলুন (`notion.md` ধাপ ৪)। তারপর পরের আইটেম। সব টেস্ট শেষ হওয়ার অপেক্ষা নয়।
 ৫. **কোডের সন্দেহ ডিভাইসে না মিললে, বা ডিভাইসে চালানোই না গেলে** (অনুমতি লাগে, iOS লাগে, সময়-নির্ভর) সেটা বাগের লাইন নয়। `হাতে দেখুন`-এ রাখুন: "কোডে X মনে হয়েছিল, <ডিভাইস>-এ <ধাপ> করে দেখা যায়নি"। ইনস্টল করা build repo-র কোডের চেয়ে পুরোনো বা নতুন হলে এমন অমিল স্বাভাবিক, তাই দুটোর ভার্সন মাথার লাইনে লিখুন।
 ৬. আউটপুট একটাই ফাইল, `<temp>/<module>.md`, মাথায় `> টেস্ট: <তারিখ> · পূর্ণ টেস্ট (কোড + ডিভাইস) · <ডিভাইস> · অ্যাপ v<…> · কোড <branch/commit>`। চ্যাটের সারাংশে বলুন কয়টা দুই দিক থেকে নিশ্চিত, কয়টা এক দিক থেকে, চেকলিস্টের কভারেজ ("৬২টার মধ্যে ৫৭টা টেস্ট হয়েছে…"), আর exception-এর জন্য কয়টা বাদ গেল।
 

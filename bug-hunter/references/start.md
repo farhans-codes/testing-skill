@@ -95,7 +95,17 @@ Mode A-তে শুধু Notion আর branch লাগে। `since` আর `
    mkdir -p ~/.bug-hunter/devices && mkdir ~/.bug-hunter/devices/<serial>.lock && echo "<temp>" > ~/.bug-hunter/devices/<serial>.lock/owner
    ```
    `mkdir` ব্যর্থ = অন্য সেশন নিয়েছে, পরেরটা দেখুন। `owner`-এর ফোল্ডারে ২ ঘণ্টায় কোনো ফাইল না বদলালে তালা পুরোনো: সেই `.lock` সরিয়ে নিন। emulator-এও একই তালা। **টেস্ট শেষ বা থামলে নিজের তালা সরান।**
-5. **ফোন নেই, বা সব ব্যস্ত:** emulator। চালু আর ফ্রি থাকলে সেটা; না থাকলে `emulator -list-avds` থেকে একটা background-এ চালু করুন (`emulator -avd <নাম>`), `adb -s <serial> shell getprop sys.boot_completed` = `1` পর্যন্ত অপেক্ষা। একই AVD দুবার চালু হয় না। কোনো AVD না থাকলে কোড রিভিউ চালান আর জানান।
+5. **ফোন নেই, বা সব ব্যস্ত:** emulator। চালু আর ফ্রি থাকলে সেটা; না থাকলে `emulator -list-avds` থেকে একটা background-এ চালু করুন, **window-সহ** (নিচে), `adb -s <serial> shell getprop sys.boot_completed` = `1` পর্যন্ত অপেক্ষা। একই AVD দুবার চালু হয় না। কোনো AVD না থাকলে কোড রিভিউ চালান আর জানান।
+   **Emulator সবসময় স্ক্রিনে দেখা যাবে, কড়া নিয়ম:** ইউজার চোখে দেখতে চান কী টেস্ট হচ্ছে।
+   ```bash
+   nohup emulator -avd <নাম> > "<temp>/work/emulator.log" 2>&1 &
+   ```
+   - `-no-window`, `-qt-hide-window` বা headless binary কখনো নয়; "দ্রুত হবে", "RAM কম" বা "দরকার নেই" কারণ নয়। চালুর পরে মিলান: `ps ax -o command | grep "[-]avd <নাম>"`-এ `-no-window` বা `headless` থাকবে না।
+   - **ব্যতিক্রম একটাই:** ইউজার এই রানে নিজে বলেছেন "no window"/"headless"/"window ছাড়া"। তখন `-no-window` দিন, আর `run.md`-এ লিখুন, যাতে `continue`-এও তাই থাকে। পরের রানে আবার window-সহ।
+   - window-সহ চালু না হলে (screen নেই এমন server বা SSH) নিজে থেকে window ছাড়া চালাবেন না; ইউজারকে জিজ্ঞেস করুন, ততক্ষণ কোডের কাজ।
+   - আগে থেকে চালু emulator window ছাড়া চললে: নিজের চালু করা হলে বন্ধ করে window-সহ আবার; অন্যের হলে ছোঁবেন না, অন্য AVD নিন।
+   - iOS simulator-ও: `xcrun simctl boot <udid>` একা window দেখায় না, সাথে `open -a Simulator`।
+   - subagent বা `part` সেশনকে ডিভাইসের কাজ দিলে এই নিয়মটাও বলে দিন।
 6. মাঝপথে ফোন খুলে গেলে ২ মিনিট অপেক্ষা, তারপর একই ধাপে পরের ডিভাইস; বাকি আইটেম সেখানে।
 
 iOS simulator শুধু ইউজার চাইলে বা চেকলিস্টের iOS অংশে; উপরের ক্রম Android-এর।
