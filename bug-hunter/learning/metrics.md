@@ -220,3 +220,20 @@ Notion-এর নতুন row সবসময় টেবিলের শে�
 - `pause` কমান্ড আর তোলার খাতা (`scripts/notion_queue.py`)। কারণ: ইউজার চ্যাট হঠাৎ থামালে Notion-এ তোলার মাঝের অবস্থা কোথাও লেখা থাকত না, `continue`-এ বাগটা বাদ পড়তে পারত। এখন প্রতিটা ধাপের আগে-পরে ফাইলে লেখা হয়; `start` আধখানা বাগ ছাপে, Stop hook সেগুলো বাকি রেখে শেষ মানে না।
 - Emulator/simulator সবসময় window-সহ। কারণ: ইউজার দেখতে চান; 24/12-র এক রানে `-no-window` দিয়ে চালু হয়েছিল। ইউজার চাইলে তবেই window ছাড়া।
 - নজরে রাখুন: আসল রানে agent `doing`/`done` নিয়মিত লেখে কিনা।
+
+## v0.59 (2026-12-24) · learn: Quran Majeed, Notion "22/12/26 - Opus 5.6 - Sayed (1)"
+
+| ভাগ | তোলা বাগ | টিক | কাটা (ভুল-হার) | কাজ চলছে | কেউ ধরেনি |
+|---|---|---|---|---|---|
+| UI | 66 | 58 | 5 (8%) | 0 | 3 |
+| Functional | 60 | 29 | 11 (18%) | 20 | 0 |
+| Database | 8 | 7 | 0 | 1 | 0 |
+| মোট | 134 | 94 | 16 (12%) | 21 | 3 |
+
+- আলাদা `❓ Probable Bug` ১৮টা: ১টায় উত্তর ("ঠিক আছে"), বাকি ১৭টায় কিছু লেখা নেই। হিসাবে ধরা হয়নি।
+- কাটা ১৬টার ৪টায় কারণ লেখা: টিমের পছন্দ ২, পরে সিদ্ধান্ত বা নতুন ছবি লাগবে ২। বাকি ১২টায় কারণ নেই, comment-এও না; কোডে (`origin/development`, 24/12) ১২টারই দায়ী অংশ আগের মতোই আছে (শুধু কোড দেখা, ফোনে চালানো হয়নি)। তাই ১২%-কে নিশ্চিত ভুল-হার ধরবেন না।
+- কারণ ছাড়া কাটা: App Spins While Opening, Ayah Count Equals Word Count, Tap to Expand Opens Word Sheet Instead, Next Button Does Nothing at End of Surah, Seek Bar Jumps to Another Surah When Paused, Wrong Ayahs Play When Start Is After End, Start and End Pickers Open on Wrong Surah, End of Last Word Cut Off When Playing One Ayah, Copy Slider Stuck When Both Ends Meet, Top and Bottom Bars Stay Hidden After Jump, Jump Is Undone While Audio Is Playing, Sadaqah Banner Covers Jump Sheet।
+- ভালো ধরা পড়ছে: অনুবাদ, বানান, একই জিনিসের আলাদা নাম, ইংরেজি অঙ্ক, রিমাইন্ডার, ডেটার বানান।
+- গৃহীত: `exceptions/quran-majeed.md` (নতুন, ৫টা নিয়ম); SKILL.md-তে রং আর ছবির উৎস দেখে 🎨, আর ফন্টের বাগে লাইনেই বলা যে ডেটা ঠিক আছে; `learning.md`-এ রং, কাটা-নয়-কিন্তু-comment আর কারণ ছাড়া কাটার মানে।
+- "Urdu Letters Missing…"-এ টিম ভেবেছে ডাটাবেসের বাগ। মিলিয়ে দেখা: `NaskhNastaleeq.ttf`-এ پ ٹ چ ڈ ڑ ژ, ব্র্যাকেট আর ١ ٢ ٩-এর ঘর খালি (০ byte), তাই কারণ ফন্ট।
+- পড়া হয়নি: fix হওয়া বা কাজ চলছে এমন বেশিরভাগ বাগের comment thread (কারণ ছাড়া কাটা ১২টার সবগুলো আর প্রথম ৩১টা পড়া)।
