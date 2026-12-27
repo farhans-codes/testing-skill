@@ -5,7 +5,7 @@
 - **যা জানে:** Quran Majeed, Al Hadith, Dua & Ruqyah আর One Ummah-র ৪৯০টি বাগ রিপোর্ট, ১০ ধরনের বাগ, ৫৩টা টেস্ট কৌশল।
 - **যেখানে চলে:** Claude Code, Claude desktop/web অ্যাপ, OpenAI Codex, আর যেকোনো AI যে ফাইল পড়তে পারে।
 - **ভাষা:** উত্তর বাংলায়, বাগের title ইংরেজিতে।
-- **সংস্করণ:** v0.59 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
+- **সংস্করণ:** v0.60 (`bug-hunter/SKILL.md`-এর মাথায় লেখা থাকে)।
 
 ---
 
@@ -353,7 +353,7 @@ testing-skill/
 │   │   └── apps/, bug-taxonomy.md, code-smells.md, test-playbook.md (data থেকে তৈরি; হাতে বদলাবেন না)
 │   ├── learning/              ← runs/<app>/<তারিখ>.md আর metrics.md
 │   ├── examples/              ← টিমের আসল বাগের উদাহরণ (তৈরি করা)
-│   └── scripts/               ← build_refs.py (data থেকে references বানায়), mark_screenshot.py (স্ক্রিনশটে লাল বাক্স), run_gate.py (চেকলিস্ট গোনে, বাকি থাকলে থামা আটকায়), notion_queue.py (কোন বাগ Notion-এ কতদূর উঠেছে)
+│   └── scripts/               ← build_refs.py (data থেকে references বানায়), mark_screenshot.py (স্ক্রিনশটে লাল বাক্স), run_gate.py (চেকলিস্ট গোনে, বাকি থাকলে থামা আটকায়), notion_queue.py (কোন বাগ Notion-এ কতদূর উঠেছে), notion_pages.py (১০০-র বেশি বাগ কোন পেজে যাবে)
 ├── data/                      ← সব জ্ঞানের উৎস
 │   ├── bugs.json              ← সব বাগ
 │   ├── raw_lines.json         ← Notion-এর হুবহু লাইন

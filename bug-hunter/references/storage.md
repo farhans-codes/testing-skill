@@ -11,7 +11,7 @@
   run.md              ← রানের তথ্য (নিচে)
   <module>.md         ← বাগ
   <module>.notion.md  ← যা Notion-এ উঠেছে
-  notion-queue.json   ← কোন বাগ Notion-এ কতদূর উঠেছে (notion_queue.py লেখে)
+  notion-queue.json   ← কোন বাগ Notion-এ কতদূর উঠেছে আর কোন পেজে (notion_queue.py, notion_pages.py লেখে)
   checklist.md        ← ফিচার চেকলিস্ট (পূর্ণ টেস্ট)
   changes.md          ← কী বদলেছে → কোন ফিচার (শুধু since)
   parts/              ← অন্য সেশনের জন্য ভাগ (plan.md)

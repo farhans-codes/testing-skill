@@ -119,6 +119,7 @@ def main():
             sent = "\n".join(f.read_text(encoding="utf-8") for f in temp.glob("*.notion.md"))
             q = {"bugs": {t: {"line": "done", "comment": "doing"}
                           for t in titles(temp) if "[%s]" % t in sent}}
+            q["split"] = not q["bugs"]  # পুরোনো রানের সাজানো বদলায় না (notion_pages.py)
         q["row"] = a.row
         save(temp, q)
         print("খাতা চালু: %s" % (temp / NAME))
