@@ -282,3 +282,33 @@ skill-এর রান 22/12 (v0.48, ৪৩৫ বাগ) শেষ হওয়
 - গৃহীত: `exceptions/one-ummah.md` (বাগ না ২৭টা নতুন, ঘড়িতে ১২ ঘণ্টা, icon-এ outline, নতুন অংশ "Fix-এর প্রস্তাব" ৫টা); `project-memory.md` আর `report-format.md`-এ সেই অংশের নিয়ম; `report-format.md`-এ লেখার বাগে উৎস লাইনেই; `learning.md`-এ টিকের পাশের লেখা পড়া।
 - নজরে রাখুন: কারণ ছাড়া কাটা যেগুলো দেখতে আসল ত্রুটির মতো (Subjectwise-এর শেষ সারি nav bar-এর পেছনে, 99 Names-এ Play Button শেষ নাম ঢাকে, Hindi শিরোনামের মাথা কাটা, Audio Settings ফিরে যাওয়া, Login Title "সেভ করুন যাত্রা"): নিয়ম শুধু ওই স্ক্রিনে বাঁধা, অন্য স্ক্রিনে একই ধরন বাগই থাকবে; "Notification Error Shows at the End of Setup…"-এ টিম বলেছে fix-এর আগে আবার টেস্ট করতে (একবার দেখা বাগ)।
 - পড়া হয়নি: টিক দেওয়া বাগের comment thread (UI-র বেশি comment-ওয়ালা ১৪টা আর Functional-এর ২৬টা দেখা, সব skill-এর নিজের লেখা)।
+
+## v0.62 (2026-12-29) · learn: Dua & Ruqyah, Notion "23/12/26 - Opus 5.6 - Abid" + মানুষের row "29/12/26 - farhan - manual test"
+
+| ভাগ | তোলা বাগ | টিক | কাটা (ভুল-হার) | কেউ ধরেনি |
+|---|---|---|---|---|
+| UI | 60 | 54 | 6 (10%) | 0 |
+| Functional | 33 | 27 | 6 (18%) | 0 |
+| Database | 32 | 0 | 0 | 32 |
+| মোট | 125 | 81 | 12 (10%) | 32 |
+
+- `❓ Probable Bug` ১০টা (হিসাবে ধরা হয়নি): UI-র ১টা টিক ("Settings Banner Takes Half The Screen On Tablet", টিম বলেছে fix করতে হবে), Functional-এর ৯টায় কিছু লেখা নেই।
+- row-এর মাথায় fix ৯৩ লেখা, কারণ কাটা ১২টাও সেখানে গোনা; আসল টিক ৮১।
+- কাটা ১২টার ১টায় কারণ লেখা (Audio Player-এর Back ইচ্ছা করে আলাদা); বাকি ১১টায় লাইনে বা thread-এ কারণ নেই (১২টা thread-ই পড়া)। ইউজারের কথায় সবই `exceptions/dua-ruqyah.md`-এ (নতুন ফাইল), প্রতিটা নিজের স্ক্রিনে বাঁধা।
+- কাটার ধরন: "একই জিনিসের দুই নাম/দুই চেহারা" ৫টা (Back Button, তিন ডট, মাঝারি/মধ্যম, বিষয়/টপিক, বুকমার্ক এডিট); এই ধরনের অমিল সব টিমের কাছে বাগ নয়। YouTube-এর দিকের সমস্যা ২টা।
+- ৯টা বাগের লাইনের শেষে টিমের লেখা। নিয়ম হয়েছে: লেখা এক লাইনে, ছোট শব্দ (২টা; One Ummah-র সাথে মেলে); ইউজারের লেখা ঘরের অঙ্ক বদলানো নয় (১টা, বাগ না); প্রমাণ লাইনেই (২টা, সাথে One Ummah-র ১টা → `report-format.md`)। একবার করে আসা, নিয়ম হয়নি: loading-এ shimmer, Tablet-এ Al Hadith অ্যাপের মতো দুই ভাগ, select-এর চেহারা সর্বশেষ পেজের মতো, "সার্চ করুন" শব্দটাই ঠিক।
+
+### মানুষের ১১টা বাগ (29/12/26), সব স্ক্রিনেই skill-এর বাগ আছে, মানে স্ক্রিন দেখা হয়েছিল
+
+| ভাগ | সংখ্যা | কোনগুলো |
+|---|---|---|
+| মিস, রানের কোডে ছিল (যাচাই করা) | 2 | Bangla Date Display in Other Languages; Schedule Creation Toast Message Copy |
+| মিস, কোডে যাচাই হয়নি | 5 | Bottom Button Text Size Mismatch; Tab Selection & Transition Glitch; Hasanta Font Rendering Issue; Schedule Notification Off Toast Duration; Date Picker Calendar & Manual Input Icon |
+| টিমের সিদ্ধান্তের জিনিস, তোলা হয়নি | 2 | Search Bar UI Design; Missing Notification Off Notice on Schedule Page |
+| অনিশ্চিত (রানের পরের বদল হতে পারে) | 2 | Default Folder Name Localization; Audio Player Progress Bar Visibility |
+
+- মিস-হার হিসাব হয়নি: রানের চেকলিস্ট Abid-এর PC-তে, এখানে নেই; রানও শেষ হয়নি (৪৮০ বাকি)।
+- "Hasanta Font Rendering Issue": skill একই জায়গায় "Search Suggestion Text Uses Another Font" তুলেছিল, কিন্তু ভাঙা অক্ষরটা লেখেনি।
+- গৃহীত: `device-testing.md` মিস-চেক ২৫ (toast-এর সময়, পথের সাথে মিল, setting বন্ধে পেজ চুপ), ২৬ (ঢোকার প্রথম মুহূর্ত), ২৭ (এক ভাষার জিনিস অন্য ভাষায়, হসন্ত); ২৩-এ পরপর দুই ধাপের button; ৫-এ picker-এ আজকে ফেরা।
+- নজরে রাখুন: কারণ ছাড়া কাটা যেগুলো আসল ত্রুটির মতো দেখায় ("উচ্চারণ দেখান" আজকের দোয়ায় খাটে না, ব্যাকআপে আজ/গতকাল, #১-এর পরে #১০, অডিওর শেষ ফোল্ডার navigation-এর নিচে, Playlist খালি)।
+- পরীক্ষা হয়নি: মিস-চেক ২৫-২৭ কোনো আসল রানে। ভিডিও দেখা হয়নি (manual row-এর দুটো Drive লিংক)।
